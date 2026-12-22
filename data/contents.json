@@ -109,7 +109,6 @@
           }
         ]
       },
-      
       {
         "title": "딥러닝",
         "isCategory": true,
@@ -117,6 +116,16 @@
           {
             "title": "인트로",
             "href": "/page/blog.html?post=/blog/algorithm/01.intro"
+          }
+        ]
+      },
+      {
+        "title": "논문 리뷰",
+        "isCategory": true,
+        "children": [
+          {
+            "title": "RAG가 엉뚱한 답을 내놓으면 어디부터 살펴볼까?",
+            "href": "/page/blog.html?post=/blog/papers/396a0fadeb4cd40f"
           }
         ]
       }
