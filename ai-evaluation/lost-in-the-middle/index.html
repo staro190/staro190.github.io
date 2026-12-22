@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>근거를 가운데로 옮기면 답이 달라질까? · AI 평가 방법론</title>
+<meta name="description" content="Lost in the Middle로 살펴보는 문서 순서와 답변 정확도">
+<meta property="og:type" content="article">
+<meta property="og:title" content="근거를 가운데로 옮기면 답이 달라질까?">
+<meta property="og:description" content="Lost in the Middle로 살펴보는 문서 순서와 답변 정확도">
+<link rel="canonical" href="https://staro190.github.io/ai-evaluation/lost-in-the-middle/">
+<style>*{box-sizing:border-box}
+:root{--ink:#192b42;--paper:#fcfdff;--muted:#50627a;--rule:#ced9e6;--navy:#06357a;--lime:#78a22f;--pass:#466c14;--focus:#06357a;--tint:#f1f5fa;--rust:#a63e23;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.94 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.024em}
+h1,h2,h3,p,ul,figure{margin:0}
+h1,h2,h3{font-weight:750;line-height:1.38;text-wrap:balance}
+h1{letter-spacing:-.063em;line-height:1.28}
+a{color:var(--navy);text-underline-offset:4px;text-decoration-color:#92acd2}
+a:hover{text-decoration-color:currentColor}
+button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--focus)}
+button{background:transparent;border:0;padding:0;letter-spacing:inherit}
+:focus-visible{outline:3px solid #78a22f;outline-offset:4px}
+::selection{background:#e2f0c8;color:#052454}
+strong{font-weight:700;color:var(--navy)}
+small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.wrap{width:min(100% - 40px,960px);margin:auto}
+.mast,.foot,.brand,.mast nav,.series,.link,.folio{display:flex;align-items:center}
+.mast,.foot{justify-content:space-between;font-size:14px}
+.mast{min-height:72px;border-bottom:1px solid var(--rule);gap:18px}
+.mast a,.foot a,.link{text-decoration:none;color:inherit}
+.mast a:hover,.foot a:hover,.link:hover{color:var(--navy);text-decoration:underline}
+.brand{gap:9px;letter-spacing:-.045em;font-size:18px;font-weight:750;color:var(--ink)}
+.brand svg{width:28px;height:28px;flex-shrink:0}
+.mast nav{gap:26px;color:var(--muted);font-weight:600}
+.mast .inside{color:var(--navy)}
+.folio{gap:18px}
+.folio .category{border-left:1px solid var(--rule);padding-left:18px;color:var(--muted);line-height:1.2}
+.link{gap:6px;white-space:nowrap}
+.arr{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.series{gap:10px;font:600 13px/1.5 var(--mono);letter-spacing:.05em;color:var(--navy)}
+.series i{width:25px;height:2px;background:var(--lime)}
+.foot{border-top:1px solid var(--rule);padding:24px 0 48px;color:var(--muted);gap:12px;flex-wrap:wrap}
+.foot .arr{transform:rotate(-45deg)}
+.graph{background-image:radial-gradient(#5a81b338 .72px,transparent .8px);background-size:15px 15px;background-position:center}
+.rack{display:block;width:100%;height:auto;overflow:visible;--top:#fff;--s0:#a1b5d1;--s1:#bccde0;--s2:#dce6f0;--s3:#f0f6fc;--line:#466788}
+.rack .iso-halo{fill:#305077;opacity:.22;filter:blur(7px);transform:translateY(4px)}
+.rack .iso-fill{fill:#fbfdff}
+.rack .iso-top{fill:var(--top)}
+.rack [data-shade="0"]{fill:var(--s0)}
+.rack [data-shade="1"]{fill:var(--s1)}
+.rack [data-shade="2"]{fill:var(--s2)}
+.rack [data-shade="3"]{fill:var(--s3)}
+.rack .iso-line{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
+.rack .iso-edge{stroke-width:1.45}
+.rack [data-tone="hi"]{stroke:#173d68}
+.rack [data-tone="lo"]{stroke:#7392b1;stroke-width:.9}
+.rack .iso-dots{fill:#103461}
+.rack .base{--top:#d9e5f3;--s0:#5876a2;--s1:#7b92b8;--s2:#97afc9;--s3:#b6c5dc}
+.rack .rubber{--top:#5080a9;--s0:#162e53;--s1:#314e73;--s2:#42648f;--s3:#6886ad}
+.rack .liquid{--top:#e1f0b9;--s0:#6e9226;--s1:#94b54a;--s2:#b6d173;--s3:#d3e89b;--line:#52750e}
+.rack .label{--s0:#cad8e7;--s1:#dce5f0;--s2:#f1f7f9;--s3:#fff;--line:#173a66}
+.rack .cap,.rack .seal{--top:#305f9e;--s0:#062659;--s1:#06357a;--s2:#164884;--s3:#2a5893;--line:#8baaca}
+.rack .seal{--s0:#496613;--s1:#78a22f;--s2:#98bc42;--s3:#c0dc70}
+.rack .iso-line.iso-crease,.rack .iso-line.iso-bevel{stroke-width:.7}
+.rack .removable{transition:transform .32s cubic-bezier(.2,.75,.3,1),opacity .2s ease}
+[data-count="2"] .removable{transform:translateY(-28px);opacity:0}
+@media(max-width:575px){
+ body{font-size:16px;line-height:1.84}
+ .mast{min-height:60px;gap:8px;font-size:13px}
+ .brand{font-size:16px;gap:6px}
+ .brand svg{width:23px;height:23px}
+ .mast nav,.folio{gap:14px}
+ .folio .category{padding-left:12px}
+ .foot{font-size:13px;padding-bottom:32px}
+}
+@media(max-width:390px){.mast .category{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.mast .brand,.lead h1,.lead h2,.intro h1,.collection h1,.copy h2,.score b{color:var(--navy)}
+.mast .brand{white-space:nowrap}
+.mast{border-bottom-color:#bfcee0}
+.meter{background:var(--lime)}
+.files{display:block;width:100%;overflow:visible;--edge:#123561;--cover:#164987;--lit:#6089b4;--side:#0c336a}
+.volumes>g{transform-box:fill-box;transition:translate .28s ease}
+.volumes text{fill:#06357a;font:bold 15px var(--mono);text-anchor:middle;letter-spacing:0}
+[data-pos="1"] .volumes>g:nth-child(1),[data-pos="3"] .volumes>g:nth-child(3),[data-pos="5"] .volumes>g:nth-child(5),.drawing .volumes>g:nth-child(3){--edge:#47660e;--cover:#78a22f;--lit:#b9d67b;--side:#597f1c;translate:0 -25px}
+.drawing .files{max-width:400px;transition:transform .25s ease}
+.lead:hover .files{transform:translateY(-4px)}
+.series{flex-wrap:wrap;row-gap:4px}
+.middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
+.middle .compare button:last-child em{color:var(--pass)}
+.middle .compare button:nth-child(2) em{color:var(--rust)}
+.middle .compare button[aria-pressed=true] em{color:#fff}
+.middle .explain{min-height:3.2em}
+.legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
+.legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
+.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
+.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
+.position tbody th{background:transparent;font-weight:500}
+.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
+.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
+.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
+.position tbody td{padding:3px 2px;background:none}
+.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
+.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
+.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
+.position .score{margin-bottom:6px}
+.position .note{margin-top:8px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
+.next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
+.next a:last-child{text-align:right;grid-column:2}
+.next small{display:block;font:13px/2 var(--mono);color:var(--muted)}
+.next a:hover{text-decoration:underline}
+@media(max-width:660px){
+ .middle .compare button{display:flex}
+ .middle .explain{min-height:auto}
+ .position tr>:first-child{padding-left:6px}
+ .position .presets button{font-size:13px;padding:7px 3px}
+ .next a{font-size:14px}
+ .intro .series{font-size:12px}
+ .position tfoot td{font-size:12px}
+}
+@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+
+@media(max-width:575px){
+ .position .outcome{order:0;margin:0 0 12px}
+ .position table{order:1;margin-bottom:4px}
+ .position #reason{font-size:14px;min-height:3.4em}
+ .note-middle .intro .series{gap:7px;font-size:11px}
+ .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
+}
+@media(max-width:365px){
+ .note-middle .intro .series i{display:none}
+ .note-middle .intro .series{font-size:10.5px}
+}
+.intro h1 span{display:block}
+
+
+.wrap{max-width:728px}
+.meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
+.intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
+.intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
+.intro .series{letter-spacing:.01em}
+.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
+.meta span+span:before{content:'·';margin-right:12px}
+.meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
+.contents{display:none}
+@media(min-width:1250px){
+ .contents{display:grid;position:fixed;top:152px;left:calc(50% + 408px);width:188px;gap:3px;border-left:1px solid var(--rule);padding:0 0 0 15px}
+ .contents a{font-size:13px;line-height:1.4;padding:7px 0;text-decoration:none;color:var(--muted)}
+ .contents a.current,.contents a:hover{color:var(--navy);font-weight:bold}
+ .contents a.current:before{content:"";position:absolute;left:-1.5px;width:2px;height:18px;background:var(--lime)}
+}
+.copy>p{margin:16px 0}
+.copy h2{margin:56px 0 18px;font-size:27px;letter-spacing:-.05em}
+.copy h3{margin:30px 0 8px;font-size:20px;color:var(--navy);letter-spacing:-.04em}
+.copy h3+p{margin-top:6px}
+.copy h3 small{font-size:15px;margin-right:12px;padding-right:12px;border-right:1px solid var(--rule)}
+.rule{margin:28px 0}
+.sheet,.lab{border:1px solid #cbd9e8;background:var(--tint);border-radius:12px}
+.sheet{overflow:hidden}
+.fig-name{display:flex;gap:13px;align-items:center;padding:17px 23px 0;font-size:15px}
+.num{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.apparatus{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:16px;padding:6px 24px 18px 16px}
+.graphic{mask-image:radial-gradient(ellipse closest-side,#000 75%,#000b 92%,transparent 131%)}
+.readout{padding-top:8px}
+.compare{display:grid;gap:5px}
+.compare button{display:grid;grid-template-columns:1.1fr .93fr .65fr;gap:6px;align-items:center;border:1px solid transparent;border-radius:6px;padding:10px 13px;text-align:left;line-height:1.5;background:#ffffffa8;transition:background .15s}
+.compare button:hover{border-color:#86a1c9}
+.compare span{font-size:14px;color:var(--muted)}
+.compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
+.compare button:last-child em{color:var(--rust)}
+.compare button[aria-pressed=true]{background:var(--focus);color:white}
+.compare button[aria-pressed=true] :is(span,em){color:white}
+.explain{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0;min-height:1.6em}
+figcaption{font-size:14px;line-height:1.75;color:var(--muted);margin:10px 0}
+.lab{padding:22px 24px;margin:24px 0}
+.lab header,.score,.row,.actions,.taskhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lab header strong,.score{font-size:18px;letter-spacing:-.04em}
+.lab header button,.taskhead button{color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.presets,.choices{display:flex;gap:6px}
+.presets{margin:13px 0 19px}
+.lab :is(.presets,.choices) button{border:1px solid #b0c4db;border-radius:6px;padding:7px 14px;min-height:40px;font-size:14px;line-height:1.5;background:#fff}
+.lab :is(.presets,.choices) button:hover{border-color:var(--focus)}
+.lab :is(.presets,.choices) button[aria-pressed=true]{color:white;background:var(--focus);border-color:var(--focus);font-weight:600}
+.row{padding:14px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.6}
+.row span{font-size:13px;display:block;color:var(--muted)}
+.choices{flex-shrink:0}
+.outcome{background:#fff;padding:16px 19px;margin:7px 0 11px;border:1px solid var(--rule);border-radius:8px}
+.tests{display:grid;grid-template-columns:repeat(3,1fr);margin:11px 0;padding:13px 0;border-block:1px solid #dbe4ee;gap:10px}
+.tests span{display:block;font:13px/1.64 var(--mono);color:var(--muted)}
+.tests strong{color:var(--pass);font-size:18px}
+.tests .fail{color:var(--rust)}
+.outcome p{font-size:15px;line-height:1.7}
+.note{color:var(--muted);font-size:13px;line-height:1.6}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;margin:23px 0}
+th,td{border-bottom:1px solid var(--rule);padding:13px 11px}
+th{background:#ebf1f8}
+td:last-child,th:last-child{font:600 15px var(--mono);white-space:nowrap}
+td:last-child{background:linear-gradient(to right,#abc970 var(--value),transparent var(--value)) no-repeat right 12px bottom 6px / calc(100% - 22px) 4px}
+.tasks{padding:0;list-style:none;margin:0}
+.tasks li{border-bottom:1px solid var(--rule);font-size:16px}
+.tasks label{display:flex;align-items:baseline;cursor:pointer;gap:12px;padding:11px 0}
+.tasks input{width:18px;height:18px;margin:0;transform:translateY(3px);flex:none}
+.tasks label:has(:checked){color:var(--muted);text-decoration:line-through}
+.taskhead{border-bottom:1px solid var(--rule);padding:0 0 10px;font-size:14px;color:var(--muted)}
+.taskhead output{font:14px var(--mono)}
+#sources~p{font-size:15px;line-height:1.75}
+.foot{margin-top:46px}
+@media(max-width:660px){
+ .apparatus{grid-template-columns:1fr;gap:0;padding:0 15px 14px}
+ .graphic{width:min(290px,100%);margin:auto}
+ .fig-name{font-size:14px;padding:16px 15px 0;gap:10px}
+ .readout{padding-top:0}
+ .compare{grid-template-columns:repeat(3,1fr)}
+ .compare button{display:flex;flex-direction:column;gap:3px;padding:8px 2px}
+ .compare span,.compare em{font-size:13px}
+ .explain{text-align:center;margin-top:10px}
+}
+@media(max-width:575px){
+ .intro{padding:30px 0 20px;margin-bottom:22px}
+ .intro h1{margin-top:12px}
+ .subtitle{font-size:17px}
+ .meta{font-size:12px;gap:8px;margin-top:15px}
+ .meta span+span:before{margin-right:8px}
+ .copy h2{font-size:23px;margin-top:40px}
+ .copy h3{font-size:18px}
+ .lab{padding:15px;display:flex;flex-direction:column}
+ .outcome{order:1;margin:0 0 10px}
+ .questions{order:2}
+ .note{order:3}
+ .presets{margin-bottom:12px}
+ .lab header strong{font-size:16px}
+ .row{flex-direction:column;align-items:stretch}
+ .choices button{flex:1}
+ .presets{display:grid;grid-template-columns:1fr 1fr}
+ .outcome{padding:13px}
+ .tests{gap:4px}
+ .tests span{font-size:12px;letter-spacing:-.04em}
+ .tests strong{font-size:16px}
+ .score{font-size:16px}
+ table,td:last-child,th:last-child{font-size:14px}
+ td,th{padding:12px 6px}
+ td:first-child{width:28%}
+ .tasks li{font-size:15px}
+}
+@media print{
+ .meter,.mast,.foot,.lab,.contents,.taskhead{display:none}
+ body{font-size:11pt;background:#fff}
+ .intro{padding:15px 0}
+ h2,h3{break-after:avoid}
+ .rule,table{break-inside:avoid}
+ .compare button[aria-pressed=true],.compare button[aria-pressed=true] :is(span,em){color:var(--ink);background:none}
+ .removable{opacity:1!important;transform:none!important}
+ .explain{display:none}
+}
+</style>
+</head>
+<body id="top">
+<div class="meter" aria-hidden="true"></div>
+<div class="wrap">
+<header class="mast">
+ <div class="folio"><a class="brand" href="/" aria-label="연구 노트 홈">
+<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M2 5.5 14.8 9v20L2 25.2zm15.2 3.6L30 5.5v19.7L17.2 29Z" fill="#06357a"/>
+<path d="m6.2 2 9.5 4.2L25.4 2v3l-9.7 2.7L6.2 5z" fill="#416795"/>
+<path d="M22 7.7 26.3 6.5v10l-2.2-1.2-2.1 2.4z" fill="#78a22f"/>
+</svg>연구 노트</a><a class="category" href="/ai-evaluation/">AI 평가 방법론</a></div>
+ <nav><a class="link" href="https://aclanthology.org/2024.tacl-1.9/">논문 원문 <svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
+<path d="M5 15 15 5M5 5h10v10"/></svg></a></nav>
+</header>
+<main>
+<article class="note-middle">
+ <header class="intro">
+  <div class="series">AI 평가 논문 노트 <i></i> 02 &nbsp; LOST IN THE MIDDLE</div>
+  <h1>근거를 가운데로 옮기면 <span>답이 달라질까?</span></h1>
+  <p class="subtitle">Lost in the Middle로 살펴보는 문서 순서와 답변 정확도</p>
+  <div class="meta"><span>Liu et al.</span><span>TACL 2024</span><time datetime="2026-12-23">2026-12-23</time></div>
+ </header>
+ <nav class="contents" aria-label="이 글의 목차"><a href="#criterion">규정의 위치 바꾸기</a><a href="#input">최종 입력 확인하기</a><a href="#try">여섯 문항 비교하기</a><a href="#study">논문의 실험 조건</a><a href="#apply">다음 시험의 기록</a><a href="#sources">원문과 구현</a></nav>
+ <div class="copy middle"><p>“시료는 최소 몇 개를 내야 하나요?” 접수 안내 챗봇이 “3개입니다”라고 답했다. 같은 자료 다섯 건에서 접수 규정만 첫 번째에서 세 번째로 옮겨 다시 물었다. 이번에는 “자료에서 확인할 수 없습니다”라고 했다.</p>
+<p>검색 기록을 열어 보니 두 번 다 규정이 있었다. <strong>챗봇에 보낸 최종 입력에도 ‘시료를 3개 이상 제출한다’는 문장이 그대로 남아 있었다.</strong> 검색한 문서 수를 늘리면 이 문제가 풀릴까?</p>
+<figure class="rule" id="criterion">
+<div class="sheet">
+ <div class="fig-name"><span class="num">FIG. 01</span><strong>접수 규정의 위치만 바꿔 보기</strong></div>
+ <div class="apparatus">
+  <div class="graphic graph" data-pos="1"><svg class="files" viewBox="0 0 420 346" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <g id="binder" stroke-width="1.05" stroke="var(--edge)" stroke-linejoin="round">
+   <path d="M3 1 121 -66 161 -56 161 89 43 156 3 146Z" fill="var(--side)"/>
+   <path d="M48 14 156 -48V82L48 146Z" fill="none" stroke="var(--lit)"/>
+   <path d="M59 19 148 -32V77L59 128Z" fill="none" stroke="var(--edge)"/>
+   <path d="M60 20 148 -31M64 117 145 70M64 114 145 67" stroke="var(--lit)"/>
+   <g transform="matrix(1 .25 -1 .57 3 1)">
+    <rect width="40" height="118" y="-118" fill="var(--lit)"/>
+    <rect x="3" y="-114" width="34" height="113" fill="#fff" stroke-width=".8"/>
+    <path d="M8 -111V-3M12 -111V-3M19 -111V-3M22 -111V-3M30 -111V-3M33 -111V-3" stroke="#afc0d2" stroke-width=".72"/>
+    <path d="M0 0H40M0 -3H40" stroke-width="2" stroke="var(--cover)"/>
+    <path d="M24 -114v26h7v-26Z" fill="var(--lit)"/>
+   </g>
+   <g transform="skewY(14.04)">
+    <rect x="1" y="0" width="43" height="146" rx="3.5" fill="var(--cover)"/>
+    <path d="M4 3v139M41 3v139M2 130h41M2 134h41" fill="none" stroke="var(--lit)" stroke-width="1.25"/>
+    <path d="M7 2v140M39 2v140" opacity=".5"/>
+    <rect x="8" y="12" width="29" height="70" rx="1.6" fill="#eaf2fa"/>
+    <rect x="10" y="14" width="25" height="65" fill="white" stroke="#bdcde1" stroke-width=".7"/>
+    <path d="M13 24h19M13 46h19M13 62h19M13 65h16M13 68h19M13 71h8" stroke="#8497ad"/>
+    <path d="M14 19h12M13 54h19" stroke="var(--cover)" stroke-width="3"/>
+    <circle cx="22.5" cy="106" r="11.2" fill="#c8d6e3"/>
+    <circle cx="22.5" cy="106" r="8.4" fill="#0e284a"/>
+    <path d="M15 102q8 -10 15 0" stroke="#fff" stroke-width="1.5" fill="none"/>
+    <path d="M17 110q5 6 11 0" fill="none" stroke="var(--lit)"/>
+   </g>
+  </g>
+ </defs>
+ <path d="M19 246 281 310 410 235 151 171Z" fill="#1d3d65" opacity=".23" style="filter:blur(8px)" transform="translate(0 13)"/>
+ <g stroke="#426386" stroke-width="1.2" stroke-linejoin="round">
+  <path d="M19 247 277 311 403 239V250L277 323 19 258Z" fill="#d3e0ee"/>
+  <path d="M277 311 403 239V250L277 323Z" fill="#7791ae"/>
+  <path d="M19 247 277 311 403 239 145 175Z" fill="#f2f7fb"/>
+  <path d="M31 245 276 305 390 240 147 180Z" fill="#b0c1d6"/>
+  <path d="M20 250 277 314" stroke="#fff"/>
+  <path d="M35 256 86 269M92 270 101 272" stroke-width="2"/>
+  <path d="M246 308 268 313" stroke="#78a22f" stroke-width="3"/>
+ </g>
+ <g class="volumes">
+  <g transform="translate(38 96)"><use href="#binder"/><text transform="skewY(14.04)" x="22" y="41">01</text></g>
+  <g transform="translate(86 108)"><use href="#binder"/><text transform="skewY(14.04)" x="22" y="41">02</text></g>
+  <g transform="translate(134 120)"><use href="#binder"/><text transform="skewY(14.04)" x="22" y="41">03</text></g>
+  <g transform="translate(182 132)"><use href="#binder"/><text transform="skewY(14.04)" x="22" y="41">04</text></g>
+  <g transform="translate(230 144)"><use href="#binder"/><text transform="skewY(14.04)" x="22" y="41">05</text></g>
+ </g>
+</svg>
+</div>
+  <div class="readout">
+   <div class="compare" role="group" aria-label="규정이 놓인 위치와 모의 답변">
+    <button aria-pressed="true"><span>맨 앞</span><b>1번째</b><em>3개</em></button>
+    <button aria-pressed="false"><span>가운데</span><b>3번째</b><em>확인 불가</em></button>
+    <button aria-pressed="false"><span>맨 뒤</span><b>5번째</b><em>3개</em></button>
+   </div>
+   <p role="status" class="explain">첫 문서에서 최소 수량을 찾아 답했다.</p>
+  </div>
+ </div>
+ <p class="legend">연두색은 접수 규정이다. 기대 답은 항상 3개다.</p>
+</div>
+<figcaption>그림 1. 접수 규정의 위치를 바꾼 세 가지 입력이다. 다른 네 문서의 상대 순서와 질문은 고정했다. 규정과 답변은 설명을 위해 만든 예시다.</figcaption>
+</figure>
+
+<h2 id="input">검색에 성공한 다음부터 살펴보자</h2>
+<p><a href="/ai-evaluation/checklist/">1편</a>에서는 ‘3개’를 ‘세 개’로 바꿨다. 이번에는 질문을 한 글자도 고치지 않는다. 바꾸는 것은 질문과 함께 건네는 자료의 순서다. 어느 문서에도 다른 최소 수량이 적혀 있지 않으므로 세 번 모두 ‘3개’가 정답이다.</p>
+<p>여기서 먼저 확인할 것은 모델이 실제로 받은 문장이다. <a href="/papers/rag-survey/">검색 증강 생성(RAG)</a> 시스템은 문서를 찾은 다음에도 문단을 자르고, 중복을 지우고, 입력 길이에 맞춰 뒷부분을 덜어낼 수 있다. 그 과정에서 규정이 빠졌다면 모델이 규정을 보고도 놓쳤는지 판단할 수 없다.</p>
+<p>그래서 먼저 검색 결과를 한 번 저장한다. 이 예시에서는 포장, 운송, 결제, 결과 통지 안내 사이에 접수 규정을 끼워 넣는다. 각 입력을 별도 대화에서 실행하고, 최종 입력에 규정이 온전히 있는지 확인한다. <strong>검색을 다시 실행하지 않아야 문서 순서만 바꾼 비교가 된다.</strong></p>
+<h2 id="try">여섯 질문에서 네 개씩 맞히면 안심해도 될까?</h2>
+<p>세 위치에서 각각 여섯 문항 중 네 문항을 맞혔다고 하자. 위치별 정답률은 똑같다. 그렇다면 첫 문서에서 맞힌 질문은 가운데 문서에서도 맞혔을까?</p>
+<p>먼저 ‘같은 문항에서 실패’를 보고 ‘실패 문항이 바뀜’을 눌러 보자. 열의 합계를 확인한 뒤 한 행을 왼쪽에서 오른쪽으로 읽어 본다. 셀을 누르면 직접 채점 결과를 바꿀 수 있다.</p>
+<div class="lab position" role="group" aria-label="위치별 모의 평가">
+<header><strong>정답 수가 같은 두 기록</strong><button id="reset">초기화</button></header>
+<div class="presets" role="group" aria-label="모의 기록 선택"><button>같은 문항에서 실패</button><button>실패 문항이 바뀜</button></div>
+
+<div class="outcome" aria-live="polite" aria-atomic="true">
+<div class="score">세 위치 모두 정답 <b id="score"></b></div>
+<p id="reason"></p></div>
+<table aria-label="문항별 모의 채점 결과"><thead><tr><th scope="col">질문</th><th scope="col">맨 앞</th><th scope="col">가운데</th><th scope="col">맨 뒤</th></tr></thead>
+<tbody></tbody>
+<tfoot><tr><th scope="row">정답 수</th><td></td><td></td><td></td></tr></tfoot></table>
+<p class="note">✓ 정답　× 오답　·　칸을 누르면 정오가 바뀐다. 교육용 모의 기록이며 실제 모델을 호출하지 않는다.</p>
+</div>
+
+<p>첫 기록에서는 네 질문을 어디에서나 맞히고, 나머지 둘은 매번 틀린다. 두 번째 기록에서는 여섯 질문이 각자 한 번씩 틀린다. 전체 정답 수는 둘 다 18회 중 12회다. 그런데 <strong>세 위치에서 모두 맞힌 문항은 4개에서 0개로 줄어든다.</strong></p>
+<p>첫 기록에서는 두 문항의 정답 기준이나 근거 문장부터 다시 읽어 볼 만하다. 두 번째 기록에서는 같은 질문의 답이 어느 순서에서 바뀌는지 추적하는 편이 낫다. 어느 쪽도 이 여섯 문항만으로 원인을 확정할 수는 없다.</p>
+<h2 id="study">논문에서는 문서를 어떻게 옮겼을까?</h2>
+<p>Liu와 동료들은 <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=3">NaturalQuestions-Open에서 뽑은 질문 2,655개</a>를 사용했다. 질문마다 정답이 담긴 위키백과 문단 하나를 두고, 나머지 자리는 주제와 관련이 있지만 등록된 정답이 없는 문단으로 채웠다. 생성한 답에 등록된 정답 중 하나라도 들어 있으면 정답으로 셌다.</p>
+<p><a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=4">그림 3과 4</a>를 나란히 보면 두 실험의 차이가 드러난다. 하나는 문서 수를 유지한 채 정답 문서를 옮긴다. 다른 하나는 정답이 없는 문서를 추가해 입력을 늘린다. 한 번에 둘 다 바꾸면 어떤 변화가 영향을 주었는지 가려내기 어렵다.</p>
+<h3>문서가 한 건일 때와 스무 건일 때</h3>
+<p>연구진은 문서가 10건, 20건, 30건인 조건에서 위치에 따른 변화를 살폈다. <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=5">그림 5와 표 1</a>에서 GPT-3.5-Turbo의 결과를 읽을 때는 두 기준점을 먼저 잡아 두면 좋다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">질문에 함께 준 자료</th>
+<th style="text-align:left">확인할 수 있는 것</th>
+<th style="text-align:right">정답률</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">문서 없음</td>
+<td style="text-align:left">질문만으로 맞힌 비율</td>
+<td style="text-align:right;--value:56.1%">56.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">정답 문서 한 건</td>
+<td style="text-align:left">다른 문서가 없을 때 맞힌 비율</td>
+<td style="text-align:right;--value:88.3%">88.3%</td>
+</tr>
+</tbody>
+</table>
+<p>이 두 수치는 문서의 위치를 옮겨 얻은 차이가 아니다. 위치별 비교는 그림 5의 같은 곡선 위에서 해야 한다. 여러 모델에서 정답 문서가 처음이나 끝에 있을 때 높고 가운데에서 낮아지는 경향이 보였다. 특히 당시 GPT-3.5-Turbo는 <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=6">20건과 30건 조건에서 가장 낮은 정답률</a>이 문서를 전혀 주지 않았을 때의 56.1%보다도 낮았다.</p>
+<p>이 시험은 영어 위키백과 문단과 당시 모델을 사용했다. 정답 문자열을 포함하면서 틀린 설명을 덧붙인 답도 통과할 수 있다. 우리말 접수 규정에 대한 답변이나 인용의 정확도는 따로 측정해야 한다. 위 여섯 문항의 비교도 이 글에서 제안한 점검 방법이다.</p>
+<h2 id="apply">다음 시험에는 무엇을 남길까?</h2>
+<p>접수 기록에 ‘정답 3개’만 적으면 한 가지를 놓친다. 챗봇이 “<strong>최대</strong> 3개까지 받습니다”라고 해도 같은 숫자가 들어간다. 이 사례라면 최소 수량, 부등호의 방향, 인용 문장이 모두 맞아야 통과하도록 먼저 정해 두겠다.</p>
+<p>문서에 개정 전후 규정이 함께 있다면 최신본을 정하는 기준부터 명시해야 한다. ‘첫 문서를 우선한다’는 지시가 있는 시스템에서는 순서를 바꾸는 순간 기대 답변까지 달라질 수 있다. 그런 문항은 순서와 무관하게 같은 답을 기대하는 시험에서 분리한다.</p>
+<div class="taskhead"><output id="done" aria-label="완료한 항목"></output><button type="button" id="clear">초기화</button></div><ul class="tasks">
+<li><label><input type="checkbox"/>세 입력에서 질문, 문서 집합, 지시문과 모델 설정을 같게 두었는가?</label></li>
+<li><label><input type="checkbox"/>최종 입력에서 정답 문서의 순번과 근거 문장의 실제 위치를 확인했는가?</label></li>
+<li><label><input type="checkbox"/>답의 수량과 조건, 인용한 문장을 나눠 기록했는가?</label></li>
+<li><label><input type="checkbox"/>위치별 정답률과 세 위치에서 모두 맞힌 문항 수를 함께 계산했는가?</label></li>
+<li><label><input type="checkbox"/>같은 순서로 반복해도 답이 흔들리는 정도를 먼저 측정했는가?</label></li>
+</ul>
+<p>다음에 “자료에서 찾을 수 없습니다”라는 답이 나오면 검색 건수를 늘리기 전에 한 번만 더 물어보자. <strong>이미 찾은 그 문단을 맨 앞으로 옮겨도 같은 답이 나오는가?</strong></p>
+<h2 id="sources">원문과 구현</h2>
+<p>Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang. 2024. <a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle: How Language Models Use Long Contexts</a>. Transactions of the Association for Computational Linguistics, 12, 157–173. <a href="https://doi.org/10.1162/tacl_a_00638">DOI 10.1162/tacl_a_00638</a>.</p>
+<p><a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=3">실험 설계 §2.1</a> · <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=5">위치별 정답률과 대조 조건 §2.3</a> · <a href="https://github.com/nelson-liu/lost-in-the-middle">저자 공개 코드와 평가 데이터</a></p>
+</div>
+</article>
+<nav class="next" aria-label="이어 읽기"><a href="/ai-evaluation/checklist/"><small>← 이전 글</small>같은 오답을 두 번 내면 통과할까?</a><span></span></nav>
+</main>
+<footer class="foot"><a href="/ai-evaluation/">← AI 평가 방법론</a><a class="link" href="#top">맨 위로 <svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
+<path d="M5 15 15 5M5 5h10v10"/></svg></a></footer>
+</div>
+<script>(() => {
+  const all = selector => [...document.querySelectorAll(selector)];
+  const get = selector => document.querySelector(selector);
+  const tasks=all(".tasks input");
+  function count(){
+    get("#done").textContent=tasks.filter(input=>input.checked).length+" / "+tasks.length;
+  }
+  if(tasks.length){
+  tasks.forEach(input=>input.onchange=count);
+  get("#clear").onclick=()=>{ tasks.forEach(input=>input.checked=false); count(); };
+  count();
+  }
+  const links=all(".contents a");
+  const sections=links.map(link=>get(link.hash));
+  function locate(){
+    let active=0;
+    sections.forEach((el,i)=>{ if(el.getBoundingClientRect().top<115) active=i; });
+    const max=document.documentElement.scrollHeight-innerHeight;
+    if(scrollY>=max-4)active=links.length-1;
+    links.forEach((link,i)=>link.classList.toggle("current",i===active));
+    get(".meter").style.transform="scaleX("+Math.min(1,Math.max(0,scrollY/(max||1)))+")";
+  }
+  addEventListener("scroll",locate,{passive:true});
+  addEventListener("resize",locate);
+  locate();
+})();
+
+(() => {
+  const data = {"labels":["최소 수량","포장 단위","운송 조건","결제 기한","통지 방식","접수 시간"],"presets":[["111","111","111","111","000","000"],["101","011","110","101","011","110"]]};
+  const get = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const select = (button,yes) => button.setAttribute("aria-pressed",String(yes));
+  const places = ["맨 앞","가운데","맨 뒤"];
+  const explanations = [
+    "첫 문서에서 최소 수량을 찾아 답했다.",
+    "규정이 그대로 있는데도 근거가 없다고 답했다.",
+    "규정을 마지막에 놓자 다시 3개라고 답했다."
+  ];
+  const moves = all(".compare button");
+  moves.forEach((button,i)=>button.onclick=()=>{
+    moves.forEach((other,j)=>select(other,j===i));
+    get(".graphic").dataset.pos=String(i*2+1);
+    get(".explain").textContent=explanations[i];
+  });
+  const presets=all(".presets button");
+  let results;
+  const cells=data.labels.map((name,i)=>{
+    const row=get(".position tbody").insertRow();
+    const head=document.createElement("th");
+    head.scope="row";
+    head.textContent=name;
+    row.append(head);
+    return places.map((place,j)=>{
+      const button=document.createElement("button");
+      button.onclick=()=>{
+        results[i][j]=1-results[i][j];
+        show();
+      };
+      row.insertCell().append(button);
+      return button;
+    });
+  });
+  function show(){
+    const count=results.length;
+    const totals=[0,0,0];
+    let perfect=0, unstable=0;
+    results.forEach((row,i)=>{
+      if(row.every(Boolean))perfect++;
+      if(row.some(v=>v!==row[0]))unstable++;
+      row.forEach((v,j)=>{
+        totals[j]+=v;
+        const b=cells[i][j];
+        b.textContent=v?"✓":"×";
+        select(b,!!v);
+        b.setAttribute("aria-label",data.labels[i]+" "+places[j]+" "+(v?"정답":"오답"));
+      });
+    });
+    all(".position tfoot td").forEach((td,j)=>td.textContent=totals[j]+" / "+count);
+    presets.forEach((b,i)=>select(b,data.presets[i].every((s,k)=>results[k].join("")===s)));
+    get("#score").textContent=perfect+" / "+count;
+    const sum=totals.reduce((a,b)=>a+b);
+    const summary=new Set(totals).size===1?"세 위치의 정답 수는 같다. ":"위치에 따라 정답 수가 다르다. ";
+    const change=unstable===0?"정오가 달라진 문항은 없다.":unstable+"개 문항에서 위치에 따라 정오가 바뀌었다.";
+    get("#reason").textContent="총 "+(count*3)+"회 중 "+sum+"회 정답. "+summary+change;
+  }
+  function load(i){
+    results=data.presets[i].map(pattern=>[...pattern].map(Number));
+    show();
+  }
+  presets.forEach((b,i)=>b.onclick=()=>load(i));
+  get("#reset").onclick=()=>load(0);
+  load(0);
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>같은 오답을 두 번 내면 통과할까? · AI 평가 방법론</title>
-<meta name="description" content="CheckList로 살펴보는 정확성과 일관성의 차이. 모의 챗봇의 답 세 개를 바꾸며 최소 기능, 불변성, 방향성 기대 시험을 비교한다.">
+<meta name="description" content="CheckList로 살펴보는 정확성과 일관성의 차이">
 <meta property="og:type" content="article">
 <meta property="og:title" content="같은 오답을 두 번 내면 통과할까?">
 <meta property="og:description" content="CheckList로 살펴보는 정확성과 일관성의 차이">
@@ -33,42 +33,42 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 *{box-sizing:border-box}
-:root{--ink:#1c302e;--paper:#fcfbf7;--muted:#546b63;--rule:#cbd4ce;--green:#0d6250;--focus:#175949;--tint:#f1f5f1;--rust:#a63e23;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+:root{--ink:#192b42;--paper:#fcfdff;--muted:#50627a;--rule:#ced9e6;--navy:#06357a;--lime:#78a22f;--pass:#466c14;--focus:#06357a;--tint:#f1f5fa;--rust:#a63e23;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
 html{scroll-behavior:smooth;scroll-padding-top:28px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.94 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.024em}
 h1,h2,h3,p,ul,figure{margin:0}
 h1,h2,h3{font-weight:750;line-height:1.38;text-wrap:balance}
 h1{letter-spacing:-.063em;line-height:1.28}
-a{color:var(--green);text-underline-offset:4px;text-decoration-color:#93b6a8}
+a{color:var(--navy);text-underline-offset:4px;text-decoration-color:#92acd2}
 a:hover{text-decoration-color:currentColor}
 button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--focus)}
 button{background:transparent;border:0;padding:0;letter-spacing:inherit}
-:focus-visible{outline:3px solid #cf7942;outline-offset:4px}
-::selection{background:#c5e8d8;color:#0c372e}
-strong{font-weight:700;color:var(--green)}
+:focus-visible{outline:3px solid #78a22f;outline-offset:4px}
+::selection{background:#e2f0c8;color:#052454}
+strong{font-weight:700;color:var(--navy)}
 small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .wrap{width:min(100% - 40px,960px);margin:auto}
 .mast,.foot,.brand,.mast nav,.series,.link,.folio{display:flex;align-items:center}
 .mast,.foot{justify-content:space-between;font-size:14px}
 .mast{min-height:72px;border-bottom:1px solid var(--rule);gap:18px}
 .mast a,.foot a,.link{text-decoration:none;color:inherit}
-.mast a:hover,.foot a:hover,.link:hover{color:var(--green);text-decoration:underline}
+.mast a:hover,.foot a:hover,.link:hover{color:var(--navy);text-decoration:underline}
 .brand{gap:9px;letter-spacing:-.045em;font-size:18px;font-weight:750;color:var(--ink)}
 .brand svg{width:28px;height:28px;flex-shrink:0}
 .mast nav{gap:26px;color:var(--muted);font-weight:600}
-.mast .inside{color:var(--green)}
+.mast .inside{color:var(--navy)}
 .folio{gap:18px}
 .folio .category{border-left:1px solid var(--rule);padding-left:18px;color:var(--muted);line-height:1.2}
 .link{gap:6px;white-space:nowrap}
 .arr{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
-.series{gap:10px;font:600 13px/1.5 var(--mono);letter-spacing:.05em;color:var(--green)}
-.series i{width:25px;height:1px;background:currentColor}
+.series{gap:10px;font:600 13px/1.5 var(--mono);letter-spacing:.05em;color:var(--navy)}
+.series i{width:25px;height:2px;background:var(--lime)}
 .foot{border-top:1px solid var(--rule);padding:24px 0 48px;color:var(--muted);gap:12px;flex-wrap:wrap}
 .foot .arr{transform:rotate(-45deg)}
-.graph{background-image:radial-gradient(#5f897337 .72px,transparent .8px);background-size:15px 15px;background-position:center}
-.rack{display:block;width:100%;height:auto;overflow:visible;--top:#fffefa;--s0:#a8bbb5;--s1:#c4d3cb;--s2:#e0e8e0;--s3:#f3f7ef;--line:#597c71}
-.rack .iso-halo{fill:#4a7166;opacity:.22;filter:blur(7px);transform:translateY(4px)}
-.rack .iso-fill{fill:#fbfffc}
+.graph{background-image:radial-gradient(#5a81b338 .72px,transparent .8px);background-size:15px 15px;background-position:center}
+.rack{display:block;width:100%;height:auto;overflow:visible;--top:#fff;--s0:#a1b5d1;--s1:#bccde0;--s2:#dce6f0;--s3:#f0f6fc;--line:#466788}
+.rack .iso-halo{fill:#305077;opacity:.22;filter:blur(7px);transform:translateY(4px)}
+.rack .iso-fill{fill:#fbfdff}
 .rack .iso-top{fill:var(--top)}
 .rack [data-shade="0"]{fill:var(--s0)}
 .rack [data-shade="1"]{fill:var(--s1)}
@@ -76,15 +76,15 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .rack [data-shade="3"]{fill:var(--s3)}
 .rack .iso-line{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
 .rack .iso-edge{stroke-width:1.45}
-.rack [data-tone="hi"]{stroke:#154d42}
-.rack [data-tone="lo"]{stroke:#749988;stroke-width:.9}
-.rack .iso-dots{fill:#135045}
-.rack .base{--top:#d8e4dc;--s0:#63867a;--s1:#86a497;--s2:#91b4a5;--s3:#b0c9bb}
-.rack .rubber{--top:#628378;--s0:#153a31;--s1:#345f53;--s2:#4e7767;--s3:#739084}
-.rack .liquid{--top:#c5e8cf;--s0:#438c78;--s1:#62af93;--s2:#93d0b3;--s3:#c1ead1;--line:#24795f}
-.rack .label{--s0:#d3d9cd;--s1:#e4e8dc;--s2:#fbfcf3;--s3:#fffefa;--line:#254f40}
-.rack .cap,.rack .seal{--top:#4b9276;--s0:#124538;--s1:#165544;--s2:#217760;--s3:#39886c;--line:#96c6ad}
-.rack .seal{--s0:#a45229;--s1:#cc7840;--s2:#ef9954;--s3:#efb975}
+.rack [data-tone="hi"]{stroke:#173d68}
+.rack [data-tone="lo"]{stroke:#7392b1;stroke-width:.9}
+.rack .iso-dots{fill:#103461}
+.rack .base{--top:#d9e5f3;--s0:#5876a2;--s1:#7b92b8;--s2:#97afc9;--s3:#b6c5dc}
+.rack .rubber{--top:#5080a9;--s0:#162e53;--s1:#314e73;--s2:#42648f;--s3:#6886ad}
+.rack .liquid{--top:#e1f0b9;--s0:#6e9226;--s1:#94b54a;--s2:#b6d173;--s3:#d3e89b;--line:#52750e}
+.rack .label{--s0:#cad8e7;--s1:#dce5f0;--s2:#f1f7f9;--s3:#fff;--line:#173a66}
+.rack .cap,.rack .seal{--top:#305f9e;--s0:#062659;--s1:#06357a;--s2:#164884;--s3:#2a5893;--line:#8baaca}
+.rack .seal{--s0:#496613;--s1:#78a22f;--s2:#98bc42;--s3:#c0dc70}
 .rack .iso-line.iso-crease,.rack .iso-line.iso-bevel{stroke-width:.7}
 .rack .removable{transition:transform .32s cubic-bezier(.2,.75,.3,1),opacity .2s ease}
 [data-count="2"] .removable{transform:translateY(-28px);opacity:0}
@@ -100,12 +100,72 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:390px){.mast .category{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
+.mast .brand,.lead h1,.lead h2,.intro h1,.collection h1,.copy h2,.score b{color:var(--navy)}
+.mast .brand{white-space:nowrap}
+.mast{border-bottom-color:#bfcee0}
+.meter{background:var(--lime)}
+.files{display:block;width:100%;overflow:visible;--edge:#123561;--cover:#164987;--lit:#6089b4;--side:#0c336a}
+.volumes>g{transform-box:fill-box;transition:translate .28s ease}
+.volumes text{fill:#06357a;font:bold 15px var(--mono);text-anchor:middle;letter-spacing:0}
+[data-pos="1"] .volumes>g:nth-child(1),[data-pos="3"] .volumes>g:nth-child(3),[data-pos="5"] .volumes>g:nth-child(5),.drawing .volumes>g:nth-child(3){--edge:#47660e;--cover:#78a22f;--lit:#b9d67b;--side:#597f1c;translate:0 -25px}
+.drawing .files{max-width:400px;transition:transform .25s ease}
+.lead:hover .files{transform:translateY(-4px)}
+.series{flex-wrap:wrap;row-gap:4px}
+.middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
+.middle .compare button:last-child em{color:var(--pass)}
+.middle .compare button:nth-child(2) em{color:var(--rust)}
+.middle .compare button[aria-pressed=true] em{color:#fff}
+.middle .explain{min-height:3.2em}
+.legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
+.legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
+.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
+.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
+.position tbody th{background:transparent;font-weight:500}
+.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
+.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
+.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
+.position tbody td{padding:3px 2px;background:none}
+.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
+.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
+.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
+.position .score{margin-bottom:6px}
+.position .note{margin-top:8px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
+.next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
+.next a:last-child{text-align:right;grid-column:2}
+.next small{display:block;font:13px/2 var(--mono);color:var(--muted)}
+.next a:hover{text-decoration:underline}
+@media(max-width:660px){
+ .middle .compare button{display:flex}
+ .middle .explain{min-height:auto}
+ .position tr>:first-child{padding-left:6px}
+ .position .presets button{font-size:13px;padding:7px 3px}
+ .next a{font-size:14px}
+ .intro .series{font-size:12px}
+ .position tfoot td{font-size:12px}
+}
+@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+
+@media(max-width:575px){
+ .position .outcome{order:0;margin:0 0 12px}
+ .position table{order:1;margin-bottom:4px}
+ .position #reason{font-size:14px;min-height:3.4em}
+ .note-middle .intro .series{gap:7px;font-size:11px}
+ .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
+}
+@media(max-width:365px){
+ .note-middle .intro .series i{display:none}
+ .note-middle .intro .series{font-size:10.5px}
+}
+.intro h1 span{display:block}
+
+
 .wrap{max-width:728px}
-.meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--green);z-index:2}
+.meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
 .intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
 .intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
 .intro .series{letter-spacing:.01em}
-.subtitle{color:#49645a;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
 .meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
 .meta span+span:before{content:'·';margin-right:12px}
 .meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
@@ -113,16 +173,16 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(min-width:1250px){
  .contents{display:grid;position:fixed;top:152px;left:calc(50% + 408px);width:188px;gap:3px;border-left:1px solid var(--rule);padding:0 0 0 15px}
  .contents a{font-size:13px;line-height:1.4;padding:7px 0;text-decoration:none;color:var(--muted)}
- .contents a.current,.contents a:hover{color:var(--green);font-weight:bold}
- .contents a.current:before{content:"";position:absolute;left:-1.5px;width:2px;height:18px;background:var(--green)}
+ .contents a.current,.contents a:hover{color:var(--navy);font-weight:bold}
+ .contents a.current:before{content:"";position:absolute;left:-1.5px;width:2px;height:18px;background:var(--lime)}
 }
 .copy>p{margin:16px 0}
 .copy h2{margin:56px 0 18px;font-size:27px;letter-spacing:-.05em}
-.copy h3{margin:30px 0 8px;font-size:20px;color:var(--green);letter-spacing:-.04em}
+.copy h3{margin:30px 0 8px;font-size:20px;color:var(--navy);letter-spacing:-.04em}
 .copy h3+p{margin-top:6px}
 .copy h3 small{font-size:15px;margin-right:12px;padding-right:12px;border-right:1px solid var(--rule)}
 .rule{margin:28px 0}
-.sheet,.lab{border:1px solid #c7dacf;background:var(--tint);border-radius:12px}
+.sheet,.lab{border:1px solid #cbd9e8;background:var(--tint);border-radius:12px}
 .sheet{overflow:hidden}
 .fig-name{display:flex;gap:13px;align-items:center;padding:17px 23px 0;font-size:15px}
 .num{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:600}
@@ -131,9 +191,9 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .readout{padding-top:8px}
 .compare{display:grid;gap:5px}
 .compare button{display:grid;grid-template-columns:1.1fr .93fr .65fr;gap:6px;align-items:center;border:1px solid transparent;border-radius:6px;padding:10px 13px;text-align:left;line-height:1.5;background:#ffffffa8;transition:background .15s}
-.compare button:hover{border-color:#80ab99}
+.compare button:hover{border-color:#86a1c9}
 .compare span{font-size:14px;color:var(--muted)}
-.compare em{font-size:14px;font-weight:700;text-align:right;color:var(--green);font-style:normal}
+.compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
 .compare button:last-child em{color:var(--rust)}
 .compare button[aria-pressed=true]{background:var(--focus);color:white}
 .compare button[aria-pressed=true] :is(span,em){color:white}
@@ -145,24 +205,24 @@ figcaption{font-size:14px;line-height:1.75;color:var(--muted);margin:10px 0}
 .lab header button,.taskhead button{color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .presets,.choices{display:flex;gap:6px}
 .presets{margin:13px 0 19px}
-.lab :is(.presets,.choices) button{border:1px solid #b3cbbf;border-radius:6px;padding:7px 14px;min-height:40px;font-size:14px;line-height:1.5;background:#fffefa}
+.lab :is(.presets,.choices) button{border:1px solid #b0c4db;border-radius:6px;padding:7px 14px;min-height:40px;font-size:14px;line-height:1.5;background:#fff}
 .lab :is(.presets,.choices) button:hover{border-color:var(--focus)}
 .lab :is(.presets,.choices) button[aria-pressed=true]{color:white;background:var(--focus);border-color:var(--focus);font-weight:600}
 .row{padding:14px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.6}
 .row span{font-size:13px;display:block;color:var(--muted)}
 .choices{flex-shrink:0}
-.outcome{background:#fffefa;padding:16px 19px;margin:7px 0 11px;border:1px solid var(--rule);border-radius:8px}
-.tests{display:grid;grid-template-columns:repeat(3,1fr);margin:11px 0;padding:13px 0;border-block:1px solid #e0e8e2;gap:10px}
+.outcome{background:#fff;padding:16px 19px;margin:7px 0 11px;border:1px solid var(--rule);border-radius:8px}
+.tests{display:grid;grid-template-columns:repeat(3,1fr);margin:11px 0;padding:13px 0;border-block:1px solid #dbe4ee;gap:10px}
 .tests span{display:block;font:13px/1.64 var(--mono);color:var(--muted)}
-.tests strong{color:#13674d;font-size:18px}
+.tests strong{color:var(--pass);font-size:18px}
 .tests .fail{color:var(--rust)}
 .outcome p{font-size:15px;line-height:1.7}
 .note{color:var(--muted);font-size:13px;line-height:1.6}
 table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;margin:23px 0}
 th,td{border-bottom:1px solid var(--rule);padding:13px 11px}
-th{background:#eaf1eb}
+th{background:#ebf1f8}
 td:last-child,th:last-child{font:600 15px var(--mono);white-space:nowrap}
-td:last-child{background:linear-gradient(to right,#f5e5d9 var(--value),transparent var(--value)) no-repeat right 12px bottom 6px / calc(100% - 22px) 4px}
+td:last-child{background:linear-gradient(to right,#abc970 var(--value),transparent var(--value)) no-repeat right 12px bottom 6px / calc(100% - 22px) 4px}
 .tasks{padding:0;list-style:none;margin:0}
 .tasks li{border-bottom:1px solid var(--rule);font-size:16px}
 .tasks label{display:flex;align-items:baseline;cursor:pointer;gap:12px;padding:11px 0}
@@ -227,15 +287,15 @@ td:last-child{background:linear-gradient(to right,#f5e5d9 var(--value),transpare
 <header class="mast">
  <div class="folio"><a class="brand" href="/" aria-label="연구 노트 홈">
 <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-<path d="M2 5.5 14.8 9v20L2 25.2zm15.2 3.6L30 5.5v19.7L17.2 29Z" fill="#176250"/>
-<path d="m6.2 2 9.5 4.2L25.4 2v3l-9.7 2.7L6.2 5z" fill="#71a492"/>
-<path d="M22 7.7 26.3 6.5v10l-2.2-1.2-2.1 2.4z" fill="#efac67"/>
+<path d="M2 5.5 14.8 9v20L2 25.2zm15.2 3.6L30 5.5v19.7L17.2 29Z" fill="#06357a"/>
+<path d="m6.2 2 9.5 4.2L25.4 2v3l-9.7 2.7L6.2 5z" fill="#416795"/>
+<path d="M22 7.7 26.3 6.5v10l-2.2-1.2-2.1 2.4z" fill="#78a22f"/>
 </svg>연구 노트</a><a class="category" href="/ai-evaluation/">AI 평가 방법론</a></div>
  <nav><a class="link" href="https://aclanthology.org/2020.acl-main.442/">논문 원문 <svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></nav>
 </header>
 <main>
-<article>
+<article class="note-checklist">
  <header class="intro">
   <div class="series">AI 평가 논문 노트 <i></i> 01 &nbsp; CHECKLIST</div>
   <h1>같은 오답을 두 번 내면 통과할까?</h1>
@@ -243,7 +303,7 @@ td:last-child{background:linear-gradient(to right,#f5e5d9 var(--value),transpare
   <div class="meta"><span>Ribeiro et al.</span><span>ACL 2020</span><time datetime="2026-12-22">2026-12-22</time></div>
  </header>
  <nav class="contents" aria-label="이 글의 목차"><a href="#criterion">세 가지 질문</a><a href="#accuracy">같은 점수, 다른 실패</a><a href="#methods">CheckList의 시험 유형</a><a href="#try">모의 판정 실험</a><a href="#study">논문에서 발견한 실패</a><a href="#apply">생성형 AI에 적용하기</a><a href="#sources">원문과 구현</a></nav>
- <div class="copy"><p>접수 안내 챗봇에 “시료 3개면 접수할 수 있나요?”라고 물었다. 챗봇은 안 된다고 답했다. ‘3개’를 ‘세 개’로 바꿔 물었더니 또 안 된다고 했다. <strong>두 답은 일관적이다. 그런데 둘 다 틀렸다.</strong></p>
+ <div class="copy checklist"><p>접수 안내 챗봇에 “시료 3개면 접수할 수 있나요?”라고 물었다. 챗봇은 안 된다고 답했다. ‘3개’를 ‘세 개’로 바꿔 물었더니 또 안 된다고 했다. <strong>두 답은 일관적이다. 그런데 둘 다 틀렸다.</strong></p>
 <p>이 글에서 쓰는 가상 규정은 딱 하나다. 시료를 <strong>3개 이상</strong> 제출하면 접수할 수 있다. 이 짧은 문장으로 챗봇이 수량 기준을 이해했는지, 표현이 달라져도 같은 판단을 내리는지 따로 확인해 보자.</p>
 <figure class="rule" id="criterion">
 <div class="sheet">
@@ -333,12 +393,40 @@ td:last-child{background:linear-gradient(to right,#f5e5d9 var(--value),transpare
 <p><a href="https://aclanthology.org/2020.acl-main.442.pdf#page=2">그림 1 · 시험 행렬</a> · <a href="https://aclanthology.org/2020.acl-main.442.pdf#page=3">2.2절 · 시험 유형</a> · <a href="https://github.com/marcotcr/checklist">저자 공개 코드</a></p>
 </div>
 </article>
+<nav class="next" aria-label="이어 읽기"><span></span><a href="/ai-evaluation/lost-in-the-middle/"><small>다음 글 →</small>근거를 가운데로 옮기면 답이 달라질까?</a></nav>
 </main>
 <footer class="foot"><a href="/ai-evaluation/">← AI 평가 방법론</a><a class="link" href="#top">맨 위로 <svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></footer>
 </div>
 <script>(() => {
-  const data = {"rule": "시료 3개 이상이면 접수 가능", "type": "가상 규정 및 모의 응답", "questions": ["시료 3개면 접수할 수 있나요?", "시료 세 개면 접수할 수 있나요?", "시료 2개면 접수할 수 있나요?"], "expected": [true, true, false], "labels": ["기준 문항", "표기 변경", "수량 변경"], "presets": {"모두 불가": [false, false, false], "표기에 민감": [true, false, false], "수량 무시": [true, true, true], "모두 정답": [true, true, false]}, "checks": ["MFT = A가 가능", "INV = A와 B의 판정이 같음", "DIR = A는 가능, C는 불가"]};
+  const all = selector => [...document.querySelectorAll(selector)];
+  const get = selector => document.querySelector(selector);
+  const tasks=all(".tasks input");
+  function count(){
+    get("#done").textContent=tasks.filter(input=>input.checked).length+" / "+tasks.length;
+  }
+  if(tasks.length){
+  tasks.forEach(input=>input.onchange=count);
+  get("#clear").onclick=()=>{ tasks.forEach(input=>input.checked=false); count(); };
+  count();
+  }
+  const links=all(".contents a");
+  const sections=links.map(link=>get(link.hash));
+  function locate(){
+    let active=0;
+    sections.forEach((el,i)=>{ if(el.getBoundingClientRect().top<115) active=i; });
+    const max=document.documentElement.scrollHeight-innerHeight;
+    if(scrollY>=max-4)active=links.length-1;
+    links.forEach((link,i)=>link.classList.toggle("current",i===active));
+    get(".meter").style.transform="scaleX("+Math.min(1,Math.max(0,scrollY/(max||1)))+")";
+  }
+  addEventListener("scroll",locate,{passive:true});
+  addEventListener("resize",locate);
+  locate();
+})();
+
+(() => {
+  const data = {"rule":"시료 3개 이상이면 접수 가능","type":"가상 규정 및 모의 응답","questions":["시료 3개면 접수할 수 있나요?","시료 세 개면 접수할 수 있나요?","시료 2개면 접수할 수 있나요?"],"expected":[true,true,false],"labels":["기준 문항","표기 변경","수량 변경"],"presets":{"모두 불가":[false,false,false],"표기에 민감":[true,false,false],"수량 무시":[true,true,true],"모두 정답":[true,true,false]},"checks":["MFT = A가 가능","INV = A와 B의 판정이 같음","DIR = A는 가능, C는 불가"]};
   const get = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
   const setPressed = (button, state) => button.setAttribute("aria-pressed", String(state));
@@ -417,27 +505,6 @@ td:last-child{background:linear-gradient(to right,#f5e5d9 var(--value),transpare
   get("#reset").onclick=()=>render(data.presets["모두 불가"]);
   get("#reset").onclick();
 
-  const tasks=all(".tasks input");
-  function count(){
-    get("#done").textContent=tasks.filter(input=>input.checked).length+" / "+tasks.length;
-  }
-  tasks.forEach(input=>input.onchange=count);
-  get("#clear").onclick=()=>{ tasks.forEach(input=>input.checked=false); count(); };
-  count();
-
-  const links=all(".contents a");
-  const sections=links.map(link=>get(link.hash));
-  function locate(){
-    let active=0;
-    sections.forEach((el,i)=>{ if(el.getBoundingClientRect().top<115) active=i; });
-    const max=document.documentElement.scrollHeight-innerHeight;
-    if(scrollY>=max-4)active=links.length-1;
-    links.forEach((link,i)=>link.classList.toggle("current",i===active));
-    get(".meter").style.transform="scaleX("+Math.min(1,Math.max(0,scrollY/(max||1)))+")";
-  }
-  addEventListener("scroll",locate,{passive:true});
-  addEventListener("resize",locate);
-  locate();
 })();
 </script>
 </body>
