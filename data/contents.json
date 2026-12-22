@@ -40,6 +40,16 @@
     "isCategory": true,
     "children": [
       {
+        "title": "AI 평가 방법론",
+        "isCategory": true,
+        "children": [
+          {
+            "title": "같은 오답을 두 번 내면 통과할까?",
+            "href": "/ai-evaluation/checklist/"
+          }
+        ]
+      },
+      {
         "title": "Algorithm",
         "isCategory": true,
         "children": [
