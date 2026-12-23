@@ -44,11 +44,15 @@
         "isCategory": true,
         "children": [
           {
-            "title": "근거를 가운데로 옮기면 답이 달라질까?",
+            "title": "100만 원을 정말 돌려받았을까?",
+            "href": "/ai-evaluation/squad-2/"
+          },
+          {
+            "title": "입금 기록이 중간에 있으면 AI가 놓칠까?",
             "href": "/ai-evaluation/lost-in-the-middle/"
           },
           {
-            "title": "같은 오답을 두 번 내면 통과할까?",
+            "title": "두 번 다 ‘입금 완료’라면 믿어도 될까?",
             "href": "/ai-evaluation/checklist/"
           }
         ]
