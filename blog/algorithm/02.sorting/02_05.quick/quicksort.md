@@ -1,107 +1,52 @@
-# 퀵 정렬(Quick sorting)
+# 퀵 정렬
 
-퀵 정렬은 분할 정복 방식을 사용하며 전체 데이터를 피벗 기준으로 분할(Partition/Devide)하고 분할된 데이터를 다시 퀵 정렬하는 것을 반복(Conquer)합니다.
-<br>
-일반적으로 마지막 요소를 피벗으로 지정합니다. 또한 low, high가 교차(분할된 데이터가 1개 이하)되면 재귀를 종료합니다.
-<br>
-<br>
-실질적인 Swap 부분은 Partition 부분에 존재합니다.
-<br>
-커서/포인터를 올려가면서 피벗보다 작은 값들을 모두 왼쪽으로 옮깁니다.
-<br>
-모든 요소에 대해 수행한 후 마지막 커서/포인터 다음 위치로 피벗값을 옮깁니다.
-<br>
-이 경우 데이터를 시프트할 필요 없이 Swap합니다(우측도 다시 정렬될 예정).
-<br>
+`[6, 3, 5, 2, 4, 1]`에서 마지막 숫자 1을 골랐습니다. 다른 숫자는 모두 1보다 큽니다. 덕분에 1을 어디에 둘지 금방 정할 수 있습니다. 맨 앞입니다.
 
+그런데 남은 일은 얼마나 줄었을까요? 여섯 개 중 다섯 개가 여전히 한쪽에 몰려 있습니다. 퀵 정렬에서는 기준이 되는 숫자, 즉 **피벗** 하나가 다음에 처리할 두 구간의 크기를 결정합니다.
 
-<br>
+## 두 번째 피벗은 6입니다
 
-## 파이썬 코드
+1을 맨 앞으로 보낼 때 원래 그 자리에 있던 6이 맨 뒤로 갑니다. 같은 규칙을 다시 적용하면 이번 피벗은 6입니다. 또 한 번 한쪽 구간이 비게 됩니다.
+
+[단계별 실습](https://staro190.github.io/algorithms/sorting/quick/)
+
+세 번째 피벗 4에서는 비로소 양쪽에 숫자가 남습니다. 왼쪽에는 3과 2, 오른쪽에는 5가 놓입니다. 3과 2의 순서는 아직 뒤집혀 있어도 4의 자리는 확정됐습니다.
+
+## 한 번 훑으며 경계 옮기기
+
+아래 코드는 로무토 분할 방식을 씁니다. `boundary` 왼쪽에는 피벗 이하의 수만 모입니다. 숫자를 하나 읽을 때마다 이 구간을 늘릴지 결정하고, 마지막에 피벗을 경계에 놓습니다.
 
 ```python
-def quick_sort(arr, low, high):
-  """
-  배열의 특정 부분을 정렬하는 퀵 정렬 알고리즘입니다. (수도코드 수준)
-  arr: 정렬할 배열
-  low: 정렬할 부분의 시작 인덱스
-  high: 정렬할 부분의 끝 인덱스
-  """
-  # 1. 재귀 호출의 기본 조건: 정렬할 부분이 1개 이하의 원소를 가질 때
-  if low < high:
-    # 2. 파티션(분할)을 수행하고 피벗(pivot)의 최종 위치를 받음
-    #    - 피벗을 기준으로 왼쪽에는 피벗보다 작은 값들,
-    #      오른쪽에는 피벗보다 큰 값들이 위치하게 됨
-    pivot_index = partition(arr, low, high)
-
-    # 3. 정복 (Conquer): 피벗을 기준으로 나누어진 두 개의 하위 배열에 대해
-    #    재귀적으로 퀵 정렬을 호출함
-    quick_sort(arr, low, pivot_index - 1)  # 피벗 왼쪽 부분 정렬
-    quick_sort(arr, pivot_index + 1, high) # 피벗 오른쪽 부분 정렬
-
 def partition(arr, low, high):
-  """
-  배열의 한 부분을 분할하고 피벗의 최종 위치를 반환합니다.
-  (로무토 파티션 방식)
-  """
-  # 1. 피벗(pivot)을 정렬할 부분의 가장 오른쪽 원소로 선택
-  pivot = arr[high]
-  
-  # i는 피벗보다 작은 원소들이 들어갈 위치를 가리키는 포인터
-  i = low - 1
+    pivot = arr[high]
+    boundary = low
+    for i in range(low, high):
+        if arr[i] <= pivot:
+            arr[boundary], arr[i] = arr[i], arr[boundary]
+            boundary += 1
+    arr[boundary], arr[high] = arr[high], arr[boundary]
+    return boundary
 
-  # 2. low부터 high-1까지 모든 원소를 순회하며 피벗과 비교
-  for j in range(low, high):
-    # 현재 원소(arr[j])가 피벗보다 작거나 같으면
-    if arr[j] <= pivot:
-      # i를 1 증가시키고, arr[i]와 arr[j]의 위치를 교환(swap)
-      i += 1
-      arr[i], arr[j] = arr[j], arr[i]
 
-  # 3. 순회가 끝난 후, 피벗(arr[high])을 i+1 위치의 원소와 교환
-  #    - 이렇게 하면 arr[i+1]에 피벗이 위치하게 됨
-  arr[i + 1], arr[high] = arr[high], arr[i + 1]
+def quick_sort(arr, low, high):
+    if low >= high:
+        return
+    pivot = partition(arr, low, high)
+    quick_sort(arr, low, pivot - 1)
+    quick_sort(arr, pivot + 1, high)
 
-  # 4. 피벗의 최종 위치 인덱스를 반환
-  return i + 1
 
+numbers = [6, 3, 5, 2, 4, 1]
+quick_sort(numbers, 0, len(numbers) - 1)
+print(numbers)
 ```
 
-## 정렬 동작
+## 이미 정렬된 배열에서 느려지는 이유
 
-<div id="solarsys-sort-visualization"></div>
+길이 $n$인 구간을 한 번 분할하는 데는 $\Theta(n)$ 시간이 듭니다. 매번 절반에 가깝게 나뉘면 재귀 깊이가 $\Theta(\log n)$이므로 전체 시간은 $\Theta(n\log n)$입니다. 서로 다른 값의 모든 입력 순서가 똑같이 나올 때의 평균 시간도 이와 같습니다.
 
-## 시간 복잡도
+오름차순 배열에서 마지막 값을 고르면 매번 가장 큰 숫자가 피벗이 됩니다. 비교 횟수는 $(n-1)+(n-2)+\cdots+1$이 되어 최악의 경우 $\Theta(n^2)$ 시간이 듭니다.
 
-- **점화식(재귀)**          
-$
-T(n) = 
-\begin{cases} 
-  2T(n/2) + \Theta(n) & \text{if }\ split \ equally, \\\\
-  2T(n-1) + \Theta(n) & \text{if }\ split \ extremely \ equally \ (worst)
-\end{cases}
-$
+그래서 저는 피벗을 고르는 규칙과 **같은 값이 많은지**를 함께 확인합니다. 무작위로 피벗을 고르면 정렬된 입력에 대한 쏠림을 줄일 수 있습니다. 하지만 위 코드에 같은 숫자만 넣으면 어느 숫자를 고르든 왼쪽으로 몰립니다. 이때는 피벗과 같은 값을 별도 구간으로 묶는 세 방향 분할을 고려할 수 있습니다.
 
-
-- **Θ-notation** = $Θ(n\log(n))$          
-알고리즘을 분석해보면 Partition, 재귀 분할로 나누어 분석할 수 있습니다.          
-   - Partition은 부분 배열을 순환하므로 $Θ(n)$입니다.
-   - 재귀 분할은 병합 정렬과 달리 분할 위치에 따라 달라질 수 있습니다.          
-한쪽으로 치우치며 피벗이 지정될 경우 최악의 경우로 $Θ(n)$에 가까워지고 가운데로 잘 분할되는 경우 평균적으로 $Θ(\log(n))$가 됩니다.
-   - 최종적으로 분할 이후 부분 배열에 모두 Partition을 수행해야 하므로 아래와 같습니다.          
-평균/기대치 : $Θ(n\log(n))$          
-최악 : $Θ(n^2)$          
-- **회피 전략**          
-최악의 경우가 발생하는 확률을 낮추기 위해 피벗을 무작위로 선택하는 전략(Randomized Quicksort)도 있습니다.
-
-## 공간 복잡도 및 특징
-
-- **공간 복잡도**          
-입력 배열에서 Swap만을 수행하므로 $O(1)$ 입니다.          
-재귀 호출로 인한 스택 영역의 공간 사용의 경우 평균 $O(\log(n))$, 최악의 경우 $O(n)$ 입니다.
-
-- **In-place**          
-입력 데이터 공간 자체에서 Swap을 통해 정렬이 가능하므로 In-place합니다.          
-
-- **Unstable**          
-Partition 과정 중 순서가 뒤바뀔 수 있으므로 Stable 하지 않습니다.
+분할에 쓰는 보조 공간은 $O(1)$입니다. 재귀 호출까지 포함하면 평균 $O(\log n)$, 최악에는 $O(n)$ 공간이 듭니다. 떨어진 두 값을 교환하므로 동점자의 순서도 보장되지 않습니다.

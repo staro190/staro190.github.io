@@ -63,24 +63,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -89,18 +75,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -110,22 +91,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -155,9 +152,14 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .lead{display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:22px;text-decoration:none;color:inherit;padding:48px 0 54px}
 .lead h1{font-size:clamp(36px,4.45vw,48px);margin:19px 0 14px}
@@ -241,7 +243,7 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></nav>
 </header>
 <main>
-<div class="collection"><h1>알고리즘</h1><p>알고리즘의 기초부터 정렬과 동적 계획법까지, 코드와 실행 단계를 함께 살펴본다.</p></div><nav class="directory" aria-label="알고리즘 분류"><a href="/algorithms/sorting/">정렬 </a><a href="/algorithms/dynamic-programming/">동적 계획법 </a></nav>
+<div class="collection"><h1>알고리즘</h1><p>정렬과 동적 계획법을 파이썬 코드로 읽고 실행 과정을 한 단계씩 살펴봅니다.</p></div><nav class="directory" aria-label="알고리즘 분류"><a href="/algorithms/sorting/">정렬 </a><a href="/algorithms/dynamic-programming/">동적 계획법 </a></nav>
 
 <section id="archive" aria-label="글 목록">
 <header><h2>글 목록 <small id="count" aria-live="polite">14편</small></h2><div class="filters" role="group" aria-label="주제 선택"><button value="" aria-pressed="true">전체</button><button value="알고리즘" aria-pressed="false">기초</button><button value="정렬" aria-pressed="false">정렬</button><button value="동적 계획법" aria-pressed="false">동적 계획법</button></div></header>

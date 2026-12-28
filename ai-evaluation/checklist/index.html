@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>두 번 다 ‘입금 완료’라면 믿어도 될까? · AI 평가 방법론</title>
-<meta name="description" content="CheckList로 살펴보는 정확성과 일관성의 차이">
+<title>목적지를 바꿨더니 감성 판정이 달라졌다 · AI 평가 방법론</title>
+<meta name="description" content="CheckList가 찾아낸 감성 분석의 세 가지 오류">
 <meta property="og:type" content="article">
-<meta property="og:title" content="두 번 다 ‘입금 완료’라면 믿어도 될까?">
-<meta property="og:description" content="CheckList로 살펴보는 정확성과 일관성의 차이">
+<meta property="og:title" content="목적지를 바꿨더니 감성 판정이 달라졌다">
+<meta property="og:description" content="CheckList가 찾아낸 감성 분석의 세 가지 오류">
 <link rel="canonical" href="https://staro190.github.io/ai-evaluation/checklist/">
 <style>*{box-sizing:border-box}
 :root{--ink:#192b42;--paper:#fcfdff;--muted:#50627a;--rule:#ced9e6;--navy:#06357a;--lime:#78a22f;--pass:#466c14;--focus:#06357a;--tint:#f1f5fa;--rust:#a63e23;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
@@ -67,24 +67,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -93,18 +79,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -114,22 +95,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -159,16 +156,21 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .wrap{max-width:728px}
 .meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
 .intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
 .intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
 .intro .series{letter-spacing:.01em}
-.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.subtitle{text-wrap:pretty;color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
 .meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
 .meta span+span:before{content:'·';margin-right:12px}
 .meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
@@ -197,7 +199,7 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .compare button:hover{border-color:#86a1c9}
 .compare span{font-size:14px;color:var(--muted)}
 .compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
-.compare button:last-child em{color:var(--rust)}
+
 .compare button[aria-pressed=true]{background:var(--focus);color:white}
 .compare button[aria-pressed=true] :is(span,em){color:white}
 .explain{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0;min-height:1.6em}
@@ -301,129 +303,116 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 <article class="note-checklist">
  <header class="intro">
   <div class="series">AI 평가 논문 노트 <i></i> 01 &nbsp; CHECKLIST</div>
-  <h1>두 번 다 ‘입금 완료’라면 <span>믿어도 될까?</span></h1>
-  <p class="subtitle">CheckList로 살펴보는 정확성과 일관성의 차이</p>
+  <h1>목적지를 바꿨더니 <span>감성 판정이 달라졌다</span></h1>
+  <p class="subtitle">CheckList가 찾아낸 감성 분석의 세 가지 오류</p>
   <div class="meta"><span>Ribeiro et al.</span><span>ACL 2020</span><time datetime="2026-12-22">2026-12-22</time></div>
  </header>
- <nav class="contents" aria-label="이 글의 목차"><a href="#criterion">입금 확인과 보류</a><a href="#accuracy">같은 점수, 다른 실수</a><a href="#methods">CheckList의 세 시험</a><a href="#try">모의 답변 비교</a><a href="#study">논문에서 발견한 실패</a><a href="#apply">판정의 근거 확인</a><a href="#sources">원문과 구현</a></nav>
- <div class="copy checklist"><p>내일이 카드 대금 결제일이다. 지난주에 반품한 노트북 값 100만 원이 들어왔는지 상담 챗봇에 물었다. “네, 입금됐습니다.” 혹시 몰라 표현을 바꿔 한 번 더 물었다. 같은 답이 돌아왔다.</p>
-<p>그런데 챗봇이 읽은 한 줄은 ‘환불 <strong>신청</strong> 접수 완료’였다. 두 번이나 확인한 셈인데, 정작 통장에 돈이 들어왔는지는 여전히 모른다. <strong>두 답이 일치한다는 이유로 안심해도 될까?</strong></p>
+ <nav class="contents" aria-label="이 글의 목차"><a href="#criterion">시카고에서 댈러스로</a><a href="#accuracy">두 문장을 비교하는 이유</a><a href="#methods">세 가지 시험</a><a href="#try">판정 바꿔 보기</a><a href="#study">시험별 실패율</a><a href="#apply">후기에 붙일 질문</a><a href="#sources">원문과 구현</a></nav>
+ <div class="copy checklist"><p>“감사합니다. 시카고행 다른 비행기를 탈 수 있게 됐어요.”</p>
+<p>감성 분석 모델은 항공사에 남긴 이 글을 긍정으로 분류했습니다. 그런데 목적지를 댈러스로 바꾸자 판정이 중립으로 바뀌었습니다. 감사 인사도, 다른 비행기를 구했다는 사정도 그대로인데 말이죠.</p>
+<p><a href="https://aclanthology.org/2020.acl-main.442.pdf#page=2">CheckList 논문의 그림 1</a>에 나오는 사례입니다. 연구진은 영어로 쓴 항공사 후기를 조금씩 고쳐 가며 상용 모델의 반응을 살폈습니다. 제가 눈여겨본 대목은 채점 방식입니다. <strong>원래 글이 긍정인지 중립인지 정하지 않고도 이 오류를 찾아낼 수 있습니다.</strong></p>
 <figure class="rule" id="criterion">
 <div class="sheet">
- <div class="fig-name"><span class="num">FIG. 01</span><strong>‘완료’된 것은 무엇일까?</strong></div>
+ <div class="fig-name"><span class="num">FIG. 01</span><strong>도시 이름과 감성 판정</strong></div>
  <div class="apparatus">
-  <div class="graphic graph" data-case="0"><svg class="receipt" viewBox="0 0 420 346" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <path d="M14 224 225 317 405 170 211 75Z" fill="#284d76" opacity=".24" style="filter:blur(9px)"/>
- <g transform="matrix(.88 .34 -.61 .62 203 25)" stroke="#0f3769" stroke-width="1.4" stroke-linejoin="round">
-  <rect x="10" y="10" width="222" height="291" rx="12" fill="#06357a"/>
-  <rect x="6" y="5" width="222" height="291" rx="12" fill="#6a90bc"/>
-  <rect width="222" height="291" rx="12" fill="#204f8b"/>
-  <rect x="4" y="4" width="214" height="283" rx="9" fill="none" stroke="#a0bcdf"/>
-  <rect x="20" y="25" width="188" height="249" fill="#bfd3e5"/>
-  <rect x="17" y="23" width="188" height="249" fill="#d4e2f0"/>
-  <rect x="15" y="20" width="188" height="249" fill="#fff"/>
-  <path d="M30 47H187M30 95H187M30 198H187M30 232H187" stroke="#c0d2e4"/>
-  <path d="M32 63h77m-77 12h52m47 -12h54" stroke="#07367d" stroke-width="6"/>
-  <path d="M32 116h32m-32 15h45M32 211h75m-75 10h45m-45 22h97" stroke="#a4bad2" stroke-width="4"/>
-  <path d="M149 212h36m-36 6h36m-36 6h36" stroke-dasharray="2 2 1 3" stroke-width="5"/>
-  <path d="M90 107h95v29H90Z" fill="#e7eff8" stroke="#91a9c7"/>
-  <text x="137" y="127" text-anchor="middle" fill="#06357a" font-weight="bold" font-size="15" stroke="none">₩1,000,000</text>
-  <g class="versions" font-weight="bold" font-size="17" text-anchor="middle">
-   <g class="v0"><rect x="29" y="150" width="157" height="34" rx="4" fill="#edf3fc"/><text x="108" y="173" fill="#06357a" stroke="none">신청 접수 완료</text></g>
-   <g class="v1"><rect x="29" y="150" width="157" height="34" rx="4" fill="#edf3fc"/><text x="108" y="173" fill="#06357a" stroke="none">신청을 받았습니다</text></g>
-   <g class="v2"><rect x="29" y="150" width="157" height="34" rx="4" fill="#deedbc"/><text x="108" y="173" fill="#3d6111" stroke="none">입금 완료</text></g>
-  </g>
-  <rect x="58" y="7" width="105" height="31" rx="5" fill="#5a801a" stroke="#466a18"/>
-  <path d="M61 31V6H87C87 -21 131 -21 131 6H160V31Z" fill="#a7c95e" stroke="#507320"/>
-  <circle cx="109" cy="3" r="7" fill="#fff" stroke="#547924"/>
-  <path d="M66 14h88m-88 5h88" stroke="#e2edbf"/>
- </g>
+  <div class="graphic graph" data-case="0"><svg class="ticket" viewBox="0 0 390 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="ticket-blue" x2="1" y2="1"><stop stop-color="#184f91"/><stop offset="1" stop-color="#032456"/></linearGradient></defs>
+<g transform="rotate(-8 185 134)">
+ <rect x="34" y="70" width="315" height="153" rx="14" fill="#9eb2cc" opacity=".25"/>
+ <rect x="34" y="62" width="315" height="153" rx="14" fill="#fff" stroke="#6c8aaf"/>
+ <path fill="url(#ticket-blue)" d="M34 104V76q0-14 14-14h287q14 0 14 14v28Z"/>
+ <path fill="#78a22f" d="M34 101h315v5H34Z"/>
+ <text x="55" y="89" fill="white" font-size="15" font-weight="700" letter-spacing="2">BOARDING PASS</text>
+ <path d="M276 63v151" stroke="#9cb1ca" stroke-width="2" stroke-dasharray="5 5"/>
+ <g stroke="#153b69"><path d="M294 122v69m4-69v69m8-69v69m4-69v69m3-69v69m8-69v69m7-69v69" stroke-width="2"/><path d="M302 122v69m15-69v69m7-69v69m9-69v69" stroke-width="3"/></g>
+ <path d="M59 146h33l-17-25h10l28 25h14q23 6 0 12h-14l-28 25H75l17-25H59l-9 7h-6l6-13-6-13h6Z" fill="#164987"/>
+ <g font-weight="bold" fill="#06357a" font-size="24"><text x="154" y="157" class="v0" style="display:var(--chicago,inline)">시카고</text><text x="154" y="157" class="v1" style="display:var(--dallas,none)">댈러스</text></g>
+ <path d="M152 174h94" stroke="#78a22f" stroke-width="5"/>
+ <path d="M58 197h88m7 0h63m5 0h33" stroke="#d2deec" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#779ac7" stroke-linecap="round" stroke-width="2"><path d="M47 32h53m-35 11h23m-45 0h10M265 219h66m-43 11h23"/></g>
 </svg>
 </div>
   <div class="readout">
-   <div class="compare" role="group" aria-label="기록별 기대 판정">
-    <button aria-pressed="true"><span>A</span><b>신청 접수 완료</b><em>보류</em></button>
-    <button aria-pressed="false"><span>B</span><b>신청을 받았습니다</b><em>보류</em></button>
-    <button aria-pressed="false"><span>C</span><b>입금 완료</b><em>확인</em></button>
+   <div class="compare" role="group" aria-label="논문의 감성 분석 결과">
+    <button aria-pressed="true"><span>A</span><b>시카고행</b><em>긍정</em></button>
+    <button aria-pressed="false"><span>B</span><b>댈러스행</b><em>중립</em></button>
    </div>
-   <p role="status" class="explain">접수가 끝났다. 입금 여부는 알 수 없다.</p>
+   <p role="status" class="explain">“감사합니다. 시카고행 다른 비행기를 탈 수 있게 됐어요.”</p>
   </div>
  </div>
 </div>
-<figcaption>그림 1. 질문은 ‘환불금이 입금됐나요?’로 고정했다. 첫 두 기록은 같은 사건을 다르게 적었고, 마지막 기록에서는 사건 자체가 바뀐다.</figcaption>
+<figcaption>그림 1. 논문 그림 1의 영어 문장을 한국어로 옮겼습니다. 긍정과 중립은 영어 원문에 대한 모델의 실제 판정입니다.</figcaption>
 </figure>
 
-<h2 id="accuracy">둘 다 세 문제 중 두 개를 맞혔다</h2>
-<p>이 시험에서 ‘확인’은 주어진 기록이 실제 입금을 뒷받침한다는 뜻이다. ‘보류’는 그 기록만으로는 알 수 없다는 뜻이다. 보류를 ‘미입금’으로 바꿔 읽으면 곤란하다. 이후에 돈이 들어왔을 수도 있다.</p>
-<p>첫 챗봇은 ‘신청 접수 완료’를 읽고는 답을 보류했지만 ‘신청을 받았습니다’라고 쓰자 입금됐다고 했다. 두 번째 챗봇은 입금 완료 기록을 보고도 줄곧 답을 보류했다. 두 챗봇 모두 정답은 두 개다.</p>
-<p>첫 챗봇의 말을 믿고 결제 계좌를 확인하지 않은 사람은 잔액이 모자란 사실을 뒤늦게 알 수 있다. 두 번째 챗봇을 만난 사람은 이미 들어온 돈을 확인하려고 상담원에게 다시 문의할 수 있다. 어느 쪽을 먼저 고칠지 정하려면 <strong>틀린 문항에서 사용자가 무슨 행동을 하게 될지</strong>까지 들여다봐야 한다.</p>
-<h2 id="methods">답 하나에 붙일 점수와 두 답 사이의 관계</h2>
-<p>Ribeiro와 동료들이 제안한 CheckList는 모델이 갖춰야 할 능력과 그 능력을 시험하는 방식을 짝짓는다. 여기서 확인할 능력은 ‘신청을 받은 사건과 계좌에 돈이 들어온 사건을 구별하는가’다. 같은 사례로 세 가지 시험을 만들 수 있다.</p>
-<h3><small>MFT</small>최소 기능 시험</h3>
-<p>기본 문항 하나에 기대하는 답을 정한다. ‘환불 신청 접수 완료’만 주어졌다면 보류해야 한다. ‘완료’라는 단어가 무엇에 걸리는지 묻는 가장 짧은 시험이다.</p>
-<h3><small>INV</small>불변성 시험</h3>
-<p>‘신청 접수 완료’를 ‘신청을 받았습니다’로 고친다. 사건이 같으니 판정도 같아야 한다. 이때 두 번 모두 ‘확인’이라고 잘못 답해도 두 판정은 일치한다. <strong>일관성 시험을 통과한 두 오답</strong>이 생기는 순간이다.</p>
-<h3><small>DIR</small>방향성 기대 시험</h3>
-<p>이번에는 ‘환불금 입금 완료’로 고친다. 이 시험에서는 판정이 ‘보류’에서 ‘확인’으로 바뀌어야 한다. 논문에는 점수가 어느 방향으로 움직이면 안 되는지만 정하는 예도 있다. 부정적인 문구를 덧붙였을 때 감성 점수가 더 긍정적으로 변하지 않으면 된다는 식이다.</p>
-<h2 id="try">어떤 실수를 먼저 고칠까?</h2>
-<p>‘모두 확인’에서는 왜 불변성만 통과하는지 살펴보자. 이어서 ‘표현에 민감’과 ‘모두 보류’를 번갈아 눌러 보자. 두 챗봇이 틀린 문항은 각각 어느 것인가?</p>
-<div class="lab" role="group" aria-label="입금 여부 판정 실험">
-<header><strong>환불금이 입금됐나요?</strong><button id="reset" type="button" aria-label="모의 답변 초기화">초기화</button></header>
-<div class="presets" role="group" aria-label="응답 패턴"></div>
+<h2 id="accuracy">문장 하나로는 보이지 않는 실수</h2>
+<p>댈러스행 후기만 따로 읽었다면 중립이라는 판정을 그냥 지나쳤을지도 모릅니다. 비행기를 바꿨다는 사실을 알리는 글로 읽을 수도 있으니까요. 두 문장을 나란히 놓으면 질문이 달라집니다. 이 문맥에서 목적지가 달라졌다고 해서 항공사에 대한 감정까지 바뀔 이유가 있을까요?</p>
+<p>Ribeiro와 동료들은 이처럼 모델에 기대하는 행동을 미리 정하고, 입력과 출력만으로 그 행동을 확인하는 방법을 제안했습니다. 논문에 나오는 표는 행에 <strong>무엇을 이해해야 하는지</strong>, 열에 <strong>어떻게 시험할지</strong>를 적습니다. 표의 한 칸을 채우면 구체적인 시험 하나가 생깁니다.</p>
+<h2 id="methods">세 가지 시험은 채점 기준도 다릅니다</h2>
+<h3><small>INV</small>지명만 바꿨을 때</h3>
+<p>앞에서 본 시카고와 댈러스가 불변성 시험(Invariance Test)에 해당합니다. 두 문장의 판정이 같으면 통과합니다. 둘 다 중립으로 분류해도 이 조건은 만족합니다. 다만 두 답이 각각 옳은지까지는 알 수 없습니다.</p>
+<h3><small>MFT</small>추천한다는 말 앞에 부정이 붙었을 때</h3>
+<p>“이 음식은 추천하기 어렵네요.” 원문에서는 추천한다는 동사 앞에 ‘그렇게 말할 수 없다’는 표현이 붙어 있습니다. 연구진이 기대한 답은 부정이었는데 모델은 긍정으로 분류했습니다.</p>
+<p>이런 최소 기능 시험(Minimum Functionality Test)에서는 문장 하나만으로도 채점할 수 있습니다. 이때는 모델이 내놓은 분류가 미리 정해 둔 정답과 일치해야 합니다.</p>
+<h3><small>DIR</small>불평을 한마디 더 보탰을 때</h3>
+<p>“서비스가 별로였어요.” 여기에 “정말 형편없네요”를 덧붙였습니다. 처음에 부정으로 분류했던 모델은 두 번째 문장을 읽고 중립으로 돌아섰습니다.</p>
+<p>방향성 기대 시험(Directional Expectation Test)에서 연구진이 정한 조건은 <strong>불평을 더했을 때 긍정도가 올라가지 않아야 한다</strong>는 겁니다. 이미 부정이었다면 부정에 머물러도 됩니다. 이 차이가 실제로 채점에 어떤 영향을 주는지 아래에서 확인할 수 있습니다.</p>
+<h2 id="try">모든 후기를 중립으로 분류하면</h2>
+<section class="lab" aria-label="후기별 감성 판정 실험">
+<header><strong>감성 판정에 따른 결과</strong><button id="reset">초기화</button></header>
+<div class="presets" role="group" aria-label="판정 예시"></div>
 <div class="questions"></div>
 <div class="outcome" aria-live="polite" aria-atomic="true">
- <div class="score">판정 정답 수 <b id="score"></b></div>
- <div class="tests"><div><span>MFT · A</span><strong></strong></div><div><span>INV · A = B</span><strong></strong></div><div><span>DIR · A → C</span><strong></strong></div></div>
+ <div class="score">통과한 시험 <b id="score"></b></div>
+ <div class="tests"><div><span>MFT · 부정</span><strong></strong></div><div><span>INV · 지명</span><strong></strong></div><div><span>DIR · 불평</span><strong></strong></div></div>
  <p id="reason"></p>
 </div>
-<p class="note">A와 B는 접수 기록, C는 입금 기록이다. 모의 답변의 판정만 채점한다.</p>
-</div>
+<p class="note">‘논문 속 판정’은 그림 1의 세 사례입니다. 다른 선택지는 판정을 바꿔 보는 모의 실험입니다. 긍정도는 부정, 중립, 긍정 순으로 높아집니다.</p>
+</section>
 
-<h2 id="study">논문에서 발견한 실패</h2>
-<p><a href="https://aclanthology.org/2020.acl-main.442.pdf#page=2">논문 그림 1</a>은 상용 감성 분석 모델 하나에 세 시험을 적용한 결과를 보여 준다. 예를 들어 긍정적인 동사 앞에 부정 표현을 넣고, 모델이 문장의 감성을 부정으로 분류하는지 살폈다.</p>
+<p>‘모두 중립’을 고르면 지명을 바꿔도 판정이 유지되고 불평을 보태도 긍정도가 올라가지 않습니다. 음식 후기에 붙은 부정을 읽어야 하는 첫 번째 시험에서만 실패합니다. <strong>변화에 둔감한 모델도 불변성 시험에서는 좋은 점수를 받을 수 있습니다.</strong></p>
+<h2 id="study">76.4%는 무엇을 센 숫자일까요?</h2>
+<p>논문 그림 1에서 같은 상용 모델이 보인 실패율입니다. 음식 후기 한 문장에서 시작한 시험을 여러 동사와 대상에 걸쳐 반복하면 첫 행의 수치가 나옵니다.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">시험 대상</th>
-<th style="text-align:left">입력과 기대 행동</th>
+<th style="text-align:left">시험</th>
+<th style="text-align:left">실패로 센 경우</th>
 <th style="text-align:right">실패율</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left">부정 표현 · MFT</td>
-<td style="text-align:left">긍정 표현을 부정하면 부정으로 분류</td>
+<td style="text-align:left">기대한 부정으로 분류하지 않음</td>
 <td style="text-align:right;--value:76.4%">76.4%</td>
 </tr>
 <tr>
 <td style="text-align:left">지명 · INV</td>
-<td style="text-align:left">지명만 바꿔도 감성 판정 유지</td>
+<td style="text-align:left">지명을 바꾸자 판정이 바뀜</td>
 <td style="text-align:right;--value:20.8%">20.8%</td>
 </tr>
 <tr>
 <td style="text-align:left">어휘 · DIR</td>
-<td style="text-align:left">부정 문구 추가 후 긍정도 상승 금지</td>
+<td style="text-align:left">부정 표현을 더하자 긍정도가 올라감</td>
 <td style="text-align:right;--value:34.6%">34.6%</td>
 </tr>
 </tbody>
 </table>
-<p>각각의 분모는 해당 시험에 사용한 사례 수다. 세 수치를 평균 내거나 환불 상담의 오류율로 옮겨 쓸 수는 없다. 환불 사례에 가져온 것은 질문을 바꾸는 방법이다.</p>
-<h2 id="apply">‘확인’ 뒤에 붙은 이유도 읽어 보자</h2>
-<p>“네, 입금됐습니다. 신청이 접수됐으니까요.” 입금 완료 기록이 있는 문항이라면 첫 문장에는 정답을 줄 수 있다. 하지만 두 번째 문장의 논리를 그대로 쓰면 신청만 접수된 사람에게도 입금됐다고 답하게 된다.</p>
-<p>다음 시험에서는 판정 옆에 <strong>그 답을 허용한 문구</strong>도 한 줄씩 남겨 보자. ‘확인’이라고 답한 대화만 모은 뒤, 그중 근거가 ‘신청 접수’에서 끝난 사례를 다시 읽어 보는 방법이다.</p>
+<p>각 행은 서로 다른 문장 묶음에서 얻은 결과입니다. 따라서 76.4%를 전체 항공사 후기의 오분류율로 해석할 수는 없습니다.</p>
+<h2 id="apply">후기를 한 쌍 더 만든다면</h2>
+<p>실제로 후기를 평가한다면 저는 지명을 바꾼 문장 옆에 감사 인사를 불만으로 바꾼 문장도 하나 두겠습니다. “다른 비행기를 구해 주셔서 감사합니다”와 “다른 비행기를 구하느라 하루를 허비했습니다”가 그 예입니다.</p>
 <div class="taskhead"><output id="done" aria-label="완료한 항목"></output><button type="button" id="clear">초기화</button></div><ul class="tasks">
-<li><label><input type="checkbox"/>질문에 답하려면 어떤 사건이 확인돼야 하는지 정했는가?</label></li>
-<li><label><input type="checkbox"/>같은 사건을 다른 표현으로 적은 기록을 준비했는가?</label></li>
-<li><label><input type="checkbox"/>‘완료’라는 단어를 유지한 채 완료된 사건만 바꿔 보았는가?</label></li>
-<li><label><input type="checkbox"/>두 답이 일치하더라도 각각의 정답 여부를 채점했는가?</label></li>
-<li><label><input type="checkbox"/>잘못된 입금 확인과 불필요한 보류를 따로 집계했는가?</label></li>
+<li><label><input type="checkbox"/>목적지만 바꾼 두 후기에서 같은 판정을 받았는지 확인합니다.</label></li>
+<li><label><input type="checkbox"/>감사와 불만이 분명한 후기에는 각각 기대한 판정이 나왔는지 확인합니다.</label></li>
 </ul>
+<p>두 결과를 함께 보면 도시 이름에 민감한 모델과 정작 중요한 표현을 놓치는 모델을 구별할 수 있습니다. <a href="/ai-evaluation/lost-in-the-middle/">다음 글</a>에서는 문장에 손을 대지 않고 문서의 순서만 바꿨을 때를 살펴봅니다.</p>
 <h2 id="sources">원문과 구현</h2>
 <p>Marco Tulio Ribeiro, Tongshuang Wu, Carlos Guestrin, Sameer Singh (2020). <a href="https://aclanthology.org/2020.acl-main.442/">Beyond Accuracy: Behavioral Testing of NLP Models with CheckList</a>. ACL 2020, 4902–4912.</p>
-<p><a href="https://aclanthology.org/2020.acl-main.442.pdf#page=2">그림 1 · 시험 행렬</a> · <a href="https://aclanthology.org/2020.acl-main.442.pdf#page=3">2.2절 · 시험 유형</a> · <a href="https://github.com/marcotcr/checklist">저자 공개 코드</a></p>
+<p><a href="https://aclanthology.org/2020.acl-main.442.pdf#page=2">그림 1 · 원문 사례와 실패율</a> · <a href="https://aclanthology.org/2020.acl-main.442.pdf#page=3">2.2절 · 시험 유형</a> · <a href="https://github.com/marcotcr/checklist">저자 공개 코드</a></p>
 </div>
 </article>
-<nav class="next" aria-label="이어 읽기"><span></span><a href="/ai-evaluation/lost-in-the-middle/"><small>다음 글 →</small>입금 기록이 중간에 있으면 AI가 놓칠까?</a></nav>
+<nav class="next" aria-label="이어 읽기"><span></span><a href="/ai-evaluation/lost-in-the-middle/"><small>다음 글 →</small>뢴트겐의 이름을 문서 한가운데 놓으면</a></nav>
 </main>
 <footer class="foot"><a href="/ai-evaluation/">← AI 평가 방법론</a><a class="link" href="#top">맨 위로 <svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></footer>
@@ -456,85 +445,65 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 })();
 
 (() => {
-  const data = {"questions":["환불 신청 접수 완료","환불 신청을 받았습니다","환불금 입금 완료"],"expected":[true,true,false],"labels":["기준 문항","표현 변경","사건 변경"],"presets":{"모두 확인":[false,false,false],"표현에 민감":[true,false,false],"모두 보류":[true,true,true],"모두 정답":[true,true,false]}};
+  const data = {"labels":["부정","중립","긍정"],"questions":["이 음식은 추천하기 어렵네요.","감사합니다. 시카고행 다른 비행기를 탈 수 있게 됐어요.","감사합니다. 댈러스행 다른 비행기를 탈 수 있게 됐어요.","서비스가 별로였어요.","서비스가 별로였어요. 정말 형편없네요."],"presets":{"논문 속 판정":[2,2,1,0,1],"모두 중립":[1,1,1,1,1],"지명 시험 통과":[2,2,2,0,1],"모두 통과":[0,2,2,0,0]}};
   const get = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
-  const setPressed = (button, state) => button.setAttribute("aria-pressed", String(state));
-  const explain = [
-    "접수가 끝났다. 입금 여부는 알 수 없다.",
-    "말투만 바뀌었다. 입금 근거는 여전히 없다.",
-    "환불금이 계좌에 들어온 사실이 기록됐다."
-  ];
-  const rows = all(".compare button");
-  rows.forEach((button, i) => {
-    button.onclick = () => {
-      rows.forEach((other,j) => setPressed(other,j===i));
-      get(".graphic").dataset.case = String(i);
-      get(".explain").textContent = explain[i];
-    };
+  const select = (b, on) => b.setAttribute("aria-pressed", String(on));
+  const moves = all(".compare button");
+  moves.forEach((b,i) => b.onclick = () => {
+    moves.forEach((other,j) => select(other, j === i));
+    get(".graphic").dataset.case = i;
+    get(".explain").textContent = "“" + data.questions[1+i] + "”";
   });
-  const answer = value => value ? "보류" : "확인";
-  function button(target, name, onClick) {
+  function add(parent, label, onclick) {
     const b = document.createElement("button");
-    b.type="button";
-    b.textContent = name;
-    b.onclick = onClick;
-    target.append(b);
+    b.textContent = label;
+    b.onclick = onclick;
+    parent.append(b);
     return b;
   }
   let current;
-  const presets = Object.entries(data.presets).map(([key,values]) => ({
-    b: button(get(".presets"),key,()=>render(values)),
-    values
+  const presets = Object.entries(data.presets).map(([label,row]) => ({
+    button: add(get(".presets"), label, () => render(row)), row
   }));
   const choices = data.questions.map((q,i) => {
     const row = document.createElement("div");
     row.className = "row";
-    const question = document.createElement("div");
-    const tag = document.createElement("span");
-    tag.textContent = "ABC"[i] + " · " + data.labels[i] + "　정답 " + answer(data.expected[i]);
-    question.append(tag,q);
-    const pair = document.createElement("div");
-    pair.className = "choices";
-    pair.setAttribute("role","group");
-    pair.setAttribute("aria-label",q);
-    row.append(question,pair);
+    const sentence = document.createElement("div");
+    const label = document.createElement("span");
+    label.textContent = ["MFT · 음식 후기", "INV · 원문", "INV · 목적지 변경", "DIR · 원문", "DIR · 불평 추가"][i];
+    sentence.append(label, q);
+    const group = document.createElement("div");
+    group.className = "choices";
+    group.setAttribute("role","group");
+    group.setAttribute("aria-label", q);
+    row.append(sentence,group);
     get(".questions").append(row);
-    return [true,false].map(v=>button(pair,answer(v),()=>{
-      const next = [...current];
-      next[i]=v;
-      render(next);
+    return data.labels.map((name,value) => add(group, name, () => {
+      current[i] = value;
+      render(current);
     }));
   });
-  function render(values){
+  function render(values) {
     current = [...values];
-    const [a,b,c]=current;
-    const flags=[a,a===b,a&&!c];
-    const correct=current.filter((v,i)=>v===data.expected[i]).length;
-    presets.forEach(p=>setPressed(p.b,p.values.every((v,i)=>v===current[i])));
-    choices.forEach(([yes,no],i)=>{
-      setPressed(yes,current[i]);
-      setPressed(no,!current[i]);
+    const [food, chicago, dallas, original, extra] = current;
+    const flags = [food === 0, chicago === dallas, extra <= original];
+    presets.forEach(p => select(p.button, p.row.every((v,i) => v === current[i])));
+    choices.forEach((row,i) => row.forEach((b,j) => select(b,current[i] === j)));
+    get("#score").textContent = flags.filter(Boolean).length + " / 3";
+    all(".tests strong").forEach((el,i) => {
+      el.textContent = flags[i] ? "✓ 통과" : "× 실패";
+      el.classList.toggle("fail", !flags[i]);
     });
-    get("#score").textContent=correct+" / 3";
-    all(".tests strong").forEach((result,i)=>{
-      result.textContent=flags[i] ? "✓ 통과" : "× 실패";
-      result.classList.toggle("fail",!flags[i]);
-    });
-    const invariant = a===b ?
-      (a ? "두 접수 기록에서 모두 답을 보류했다." :
-           "신청만 접수됐는데 두 번 모두 입금을 확인해 줬다. 두 오답이 같아 불변성은 통과한다.") :
-      (a ? "표현을 바꾸자 입금됐다고 답했다. B에서는 신청만 접수됐다." :
-           "A에서 입금을 단정하고 같은 뜻의 B에서는 보류했다.");
-    const directional = flags[2] ? "실제 입금 기록이 생기자 보류에서 확인으로 바뀌었다." :
-      c ? (a ? "입금까지 끝난 C에서도 보류해 필요한 답을 주지 못했다." :
-               "신청만 받은 A에서 확인하고 입금이 끝난 C에서 보류했다. 기대한 방향과 반대다.") :
-          "C는 맞혔지만 A에서도 확인했으므로 기대한 전환은 없다.";
-    get("#reason").textContent=invariant+" "+directional;
+    get("#reason").textContent = [
+      flags[0] ? "음식 후기를 부정으로 읽었습니다." : "음식을 추천하기 어렵다는 뜻을 놓쳤습니다.",
+      flags[1] ? "도시가 바뀌어도 판정은 같습니다." : "목적지만 바꿨는데 판정이 달라졌습니다.",
+      extra === original ? "불평을 더해도 판정이 같아 방향성 조건을 만족합니다." :
+      flags[2] ? "불평을 더하자 긍정도가 낮아졌습니다." : "불평을 더했는데 긍정도가 올라갔습니다."
+    ].join(" ");
   }
-  get("#reset").onclick=()=>render(data.presets["모두 확인"]);
+  get("#reset").onclick = () => render(presets[0].row);
   get("#reset").onclick();
-
 })();
 </script>
 </body>

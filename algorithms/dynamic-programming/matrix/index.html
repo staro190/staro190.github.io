@@ -67,24 +67,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -93,18 +79,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -114,22 +95,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -159,16 +156,21 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .wrap{max-width:728px}
 .meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
 .intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
 .intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
 .intro .series{letter-spacing:.01em}
-.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.subtitle{text-wrap:pretty;color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
 .meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
 .meta span+span:before{content:'·';margin-right:12px}
 .meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
@@ -197,7 +199,7 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .compare button:hover{border-color:#86a1c9}
 .compare span{font-size:14px;color:var(--muted)}
 .compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
-.compare button:last-child em{color:var(--rust)}
+
 .compare button[aria-pressed=true]{background:var(--focus);color:white}
 .compare button[aria-pressed=true] :is(span,em){color:white}
 .explain{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0;min-height:1.6em}
@@ -287,6 +289,7 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 .legacy li ul{margin:6px 0}
 .legacy li li{font-size:.96em}
 .legacy li::marker{color:var(--navy);font-weight:bold}
+.legacy table:has(th:nth-child(7)) :is(td,th){width:auto;padding-inline:4px;text-align:center;white-space:nowrap}
 .legacy :is(td,th):last-child{font:inherit;white-space:normal;background:none}
 .legacy th:last-child{background:#ebf1f8;font-weight:bold}
 .legacy .formula{display:block;max-width:100%;overflow-x:auto;margin:12px 0;padding:14px 12px;background:var(--tint);border-left:3px solid var(--lime)}
@@ -352,68 +355,35 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
   <p class="subtitle">곱셈 횟수가 가장 적은 괄호 순서 찾기</p>
 
  </header>
- <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">파이썬 코드</a><a href="#part-2">알고리즘 동작</a><a href="#part-3">점화식</a><a href="#part-4">시간 복잡도</a><a href="#part-5">공간 복잡도 및 특징</a></nav>
- <div class="copy legacy"><p><span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>개의 행렬 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>A</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mo>&#x02026;</mo><mo>&#x0002C;</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></math></span>을 순서대로 곱할 때, <strong>어떤 순서로 괄호를 묶느냐</strong>에 따라 필요한 스칼라 곱셈 횟수가 크게 달라집니다.</p>
-<p>행렬 곱셈은 결합 법칙이 성립하므로 순서를 바꿔 계산할 수 있으며, DP를 사용하여 최소 연산 횟수를 구합니다.</p>
-<h2 id="part-1">파이썬 코드</h2>
-<details class="snippet" open><summary>Python</summary><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">matrix_chain_order</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
-<span class="w">  </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">  DP(상향식)를 이용한 행렬 연쇄 곱셈 문제입니다. (수도코드 수준)</span>
-
-<span class="sd">  p: 행렬 크기를 나타내는 리스트</span>
-<span class="sd">     행렬 Ai의 크기는 p[i-1] x p[i]</span>
-<span class="sd">     예) p = [30, 35, 15, 5, 10, 20, 25] → 행렬 6개</span>
-<span class="sd">  &quot;&quot;&quot;</span>
-  <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>  <span class="c1"># 행렬의 개수</span>
-
-  <span class="c1"># 1. DP 테이블 초기화</span>
-  <span class="c1"># m[i][j] = 행렬 Ai...Aj를 곱하는 데 필요한 최소 스칼라 곱셈 횟수</span>
-  <span class="c1"># s[i][j] = 최적 분할 위치 k (경로 추적용)</span>
-  <span class="n">m</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
-  <span class="n">s</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
-
-  <span class="c1"># 2. 체인 길이(l)를 2부터 n까지 늘려가며 계산</span>
-  <span class="c1"># l: 현재 계산하는 행렬 체인의 길이</span>
-  <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">l</span> <span class="o">+</span> <span class="mi">2</span><span class="p">):</span>
-      <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">l</span> <span class="o">-</span> <span class="mi">1</span>  <span class="c1"># 체인의 끝 인덱스</span>
-      <span class="n">m</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">)</span>
-
-      <span class="c1"># 3. 점화식 계산: 분할 위치 k를 i부터 j-1까지 탐색</span>
-      <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
-        <span class="c1"># Ai...Ak를 먼저 곱하고, Ak+1...Aj를 나중에 곱하는 경우의 비용</span>
-        <span class="c1"># p[i-1] * p[k] * p[j]: 두 결과 행렬을 곱하는 비용</span>
-        <span class="n">cost</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="n">m</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">cost</span> <span class="o">&lt;</span> <span class="n">m</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]:</span>
-          <span class="n">m</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">cost</span>
-          <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">k</span>  <span class="c1"># 최적 분할 위치 기록</span>
-
-  <span class="c1"># 4. 최종 결과: m[1][n]이 전체 행렬을 곱하는 최소 비용</span>
-  <span class="k">return</span> <span class="n">m</span><span class="p">,</span> <span class="n">s</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">print_optimal_parens</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
-<span class="w">  </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">  s 테이블을 이용해 최적 괄호 묶음 순서를 출력합니다.</span>
-<span class="sd">  &quot;&quot;&quot;</span>
-  <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">j</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;A</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
-  <span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
-    <span class="n">print_optimal_parens</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">])</span>
-    <span class="n">print_optimal_parens</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;)&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
-
-
-<span class="c1"># --- 예시 사용법 ---</span>
-<span class="c1"># 행렬 6개: A1(30x35), A2(35x15), A3(15x5), A4(5x10), A5(10x20), A6(20x25)</span>
-<span class="n">p</span> <span class="o">=</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
-<span class="n">m</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">matrix_chain_order</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;최소 스칼라 곱셈 횟수: </span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 15125</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;최적 괄호 순서: &quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
-<span class="n">print_optimal_parens</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-</code></pre></details>
-<h2 id="part-2">알고리즘 동작</h2>
+ <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">중간 행렬의 크기가 달라집니다</a><a href="#part-2">여섯 행렬의 답을 표에 담기</a><a href="#part-3">마지막으로 곱할 두 묶음</a><a href="#part-4">여섯 개가 세 개보다 저렴한 경우</a></nav>
+ <div class="copy legacy"><p>행렬 세 개의 크기가 차례로 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>30</mn><mo>&#x000D7;</mo><mn>35</mn></mrow></math></span>, <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>35</mn><mo>&#x000D7;</mo><mn>15</mn></mrow></math></span>, <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>15</mn><mo>&#x000D7;</mo><mn>5</mn></mrow></math></span>입니다. 이 세 행렬을 왼쪽부터 곱하면 숫자끼리 18,000번을 곱해야 합니다. 뒤의 두 개부터 묶으면 7,875번이면 됩니다.</p>
+<p>행렬을 놓은 순서는 그대로입니다. 괄호 하나를 옮기는 것만으로 10,125번의 곱셈을 줄인 셈입니다.</p>
+<h2 id="part-1">중간 행렬의 크기가 달라집니다</h2>
+<p>일반적인 행렬 곱셈에서 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x000D7;</mo><mi>b</mi></mrow></math></span> 행렬과 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x000D7;</mo><mi>c</mi></mrow></math></span> 행렬을 곱하면 결과는 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x000D7;</mo><mi>c</mi></mrow></math></span>입니다. 결과의 각 칸을 구하는 데 곱셈이 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>번 필요하므로 총 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>b</mi><mi>c</mi></mrow></math></span>번입니다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">괄호 위치</th>
+<th style="text-align:left">먼저 만든 행렬</th>
+<th style="text-align:right">스칼라 곱셈 횟수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mn>1</mn></msub><msub><mi>A</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><msub><mi>A</mi><mn>3</mn></msub></mrow></math></span></td>
+<td style="text-align:left"><span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>30</mn><mo>&#x000D7;</mo><mn>15</mn></mrow></math></span></td>
+<td style="text-align:right">15,750 + 2,250</td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mn>2</mn></msub><msub><mi>A</mi><mn>3</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td style="text-align:left"><span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>35</mn><mo>&#x000D7;</mo><mn>5</mn></mrow></math></span></td>
+<td style="text-align:right">2,625 + 5,250</td>
+</tr>
+</tbody>
+</table>
+<p>뒤의 두 행렬을 먼저 곱하면 열이 5개만 남습니다. 이 작은 중간 결과 덕분에 전체 연산 횟수가 크게 줄었습니다.</p>
+<h2 id="part-2">여섯 행렬의 답을 표에 담기</h2>
+<p>세 행렬 뒤에 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x000D7;</mo><mn>10</mn></mrow></math></span>, <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mo>&#x000D7;</mo><mn>20</mn></mrow></math></span>, <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>20</mn><mo>&#x000D7;</mo><mn>25</mn></mrow></math></span> 행렬을 더하겠습니다. 아래 표의 1행 3열이 처음에 계산한 7,875입니다. 대각선에는 행렬 하나만 있는 구간의 비용인 0이 놓입니다.</p>
 <section class="lab steps" aria-label="행렬 연쇄 곱셈 단계별 실습">
 <header><strong>행렬 연쇄 곱셈 따라가기</strong><button class="restart">초기화</button></header>
 <div class="grid"></div>
@@ -422,47 +392,42 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 <div class="step-buttons"><button class="prev">← 이전</button><button class="play">재생</button><button class="advance">다음 →</button></div>
 </section>
 
-<h2 id="part-3">점화식</h2>
-<ul>
-<li>
-<p><strong>기저 조건</strong>
-행렬이 하나일 때(자기 자신과의 곱)는 연산이 필요 없으므로 0으로 설정
-<span class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>m</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></p>
-</li>
-<li>
-<p><strong>점화식</strong>
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></span>는 행렬 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>&#x022EF;</mo><msub><mi>A</mi><mi>j</mi></msub></mrow></math></span>를 곱하는 최소 스칼라 곱셈 횟수,
-분할 위치 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>에서 두 구간으로 나눈 뒤 결합하는 비용을 계산합니다.
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x000D7;</mo><msub><mi>p</mi><mi>k</mi></msub><mo>&#x000D7;</mo><msub><mi>p</mi><mi>j</mi></msub></mrow></math></span>는 두 결과 행렬을 곱할 때 드는 비용입니다.
-<span class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>m</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><msub><mo>min</mo><mrow><mi>i</mi><mo>&#x02264;</mo><mi>k</mi><mo>&#x0003C;</mo><mi>j</mi></mrow></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>m</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mi>m</mi><mo stretchy="false">[</mo><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>&#x0002B;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x000B7;</mo><msub><mi>p</mi><mi>k</mi></msub><mo>&#x000B7;</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></span></p>
-</li>
-<li>
-<p><strong>최적 분할 위치</strong>
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></span>에 최적 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>를 저장하여 나중에 괄호 순서를 복원합니다.
-<span class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>\arg</mi><msub><mo>min</mo><mrow><mi>i</mi><mo>&#x02264;</mo><mi>k</mi><mo>&#x0003C;</mo><mi>j</mi></mrow></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>m</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mi>m</mi><mo stretchy="false">[</mo><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>&#x0002B;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x000B7;</mo><msub><mi>p</mi><mi>k</mi></msub><mo>&#x000B7;</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></span></p>
-</li>
-</ul>
-<h2 id="part-4">시간 복잡도</h2>
-<ul>
-<li><strong>O-notation</strong> = <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>
-체인 길이 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi></mrow></math></span>을 2부터 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>까지 반복하고 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>,
-각 길이에 대해 시작 위치 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>를 순회하며 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>,
-각 구간 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></span>에서 분할 위치 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>를 탐색합니다 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span>.
-따라서 전체 반복 횟수는 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>입니다.</li>
-</ul>
-<h2 id="part-5">공간 복잡도 및 특징</h2>
-<ul>
-<li>
-<p><strong>공간 복잡도</strong>
-최소 비용을 저장하는 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math></span> 테이블과 최적 분할 위치를 저장하는 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 테이블이 각각 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 크기로 필요합니다.
-<span class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
-</li>
-<li>
-<p><strong>특징</strong>
-행렬 곱셈의 교환 법칙은 성립하지 않으므로 순서는 고정되어 있고, 오직 <strong>괄호를 어디서 묶느냐</strong>만 결정합니다.
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 테이블을 재귀적으로 읽으면 최적 괄호 순서를 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>에 복원할 수 있습니다.</p>
-</li>
-</ul>
+<p>표를 채울 때는 두 행렬짜리 구간부터 시작합니다. 세 행렬짜리 구간을 채울 때는 두 행렬을 먼저 묶는 비용이 이미 적혀 있습니다.</p>
+<h2 id="part-3">마지막으로 곱할 두 묶음</h2>
+<p><span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>번째부터 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span>번째까지의 최소 비용을 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub></mrow></math></span>라고 하겠습니다. 마지막 곱셈에서 왼쪽 묶음이 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>번째에서 끝나면 오른쪽 묶음은 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>번째부터 시작합니다. 각 행렬의 크기를 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x000D7;</mo><msub><mi>p</mi><mi>i</mi></msub></mrow></math></span>로 쓰면 계산은 세 부분으로 나뉩니다.</p>
+<span class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>m</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mo>min</mo><mrow><mi>i</mi><mo>&#x02264;</mo><mi>k</mi><mo>&#x0003C;</mo><mi>j</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>m</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>m</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>j</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><msub><mi>p</mi><mi>k</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>
+<p>앞의 두 항은 각 묶음을 완성하는 비용입니다. 마지막 항은 완성된 두 결과를 곱하는 비용입니다. 이 합이 가장 작은 분할 위치를 <code>split</code>에 적어 두면 나중에 괄호까지 복원할 수 있습니다.</p>
+<details class="snippet" open><summary>Python</summary><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">matrix_chain_order</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="n">cost</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="n">split</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">size</span> <span class="o">+</span> <span class="mi">2</span><span class="p">):</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">size</span> <span class="o">-</span> <span class="mi">1</span>
+            <span class="n">cost</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">],</span> <span class="n">split</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">cost</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="n">cost</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">cost</span><span class="p">,</span> <span class="n">split</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parentheses</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">j</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;A</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">split</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span>
+    <span class="n">left</span> <span class="o">=</span> <span class="n">parentheses</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+    <span class="n">right</span> <span class="o">=</span> <span class="n">parentheses</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">left</span><span class="si">}{</span><span class="n">right</span><span class="si">}</span><span class="s2">)&quot;</span>
+
+
+<span class="n">p</span> <span class="o">=</span> <span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
+<span class="n">cost</span><span class="p">,</span> <span class="n">split</span> <span class="o">=</span> <span class="n">matrix_chain_order</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cost</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">6</span><span class="p">])</span>          <span class="c1"># 15125</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">parentheses</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+</code></pre></details>
+<h2 id="part-4">여섯 개가 세 개보다 저렴한 경우</h2>
+<p>표의 오른쪽 위에 적힌 최소 비용은 15,125입니다. 여섯 개를 모두 곱해도 처음 세 개를 왼쪽부터 곱한 18,000번보다 적습니다. 괄호를 정하기 전에 중간 행렬의 크기를 살펴볼 만한 이유입니다.</p>
+<p>행렬이 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>개라면 구간은 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>개입니다. 각 구간에서 가능한 분할 위치를 모두 비교하는 데 전체 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>3</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> 시간이 들고 두 표에는 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> 공간이 필요합니다. 이 비용은 괄호를 정하는 데 드는 비용입니다. 실제 행렬을 곱하는 비용은 표에서 구한 15,125회처럼 별도로 계산합니다.</p>
 </div>
 </article>
 <nav class="next" aria-label="이어 읽기"><a href="/algorithms/dynamic-programming/rod/"><small>← 이전 글</small>막대 자르기</a><a href="/algorithms/dynamic-programming/lcs/"><small>다음 글 →</small>최장 공통 부분 수열</a></nav>
@@ -498,7 +463,7 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 })();
 
 (()=>{
- const frames=[{"table":[["구간",1,2,3,4,5,6],[1,0,"·","·","·","·","·"],[2,"",0,"·","·","·","·"],[3,"","",0,"·","·","·"],[4,"","","",0,"·","·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행 번호에서 열 번호까지의 최소 곱셈 횟수다. 행렬이 하나면 곱셈이 필요 없다.","active":[]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,"·","·","·","·"],[3,"","",0,"·","·","·"],[4,"","","",0,"·","·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행렬 1~2에서 1번째 뒤를 나누면 곱셈 횟수가 가장 적다. 0 + 0 + 30×35×15 = 15,750회다.","active":[9]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,"·","·","·"],[4,"","","",0,"·","·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행렬 2~3에서 2번째 뒤를 나누면 곱셈 횟수가 가장 적다. 0 + 0 + 35×15×5 = 2,625회다.","active":[17]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,"·","·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행렬 3~4에서 3번째 뒤를 나누면 곱셈 횟수가 가장 적다. 0 + 0 + 15×5×10 = 750회다.","active":[25]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,1000,"·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행렬 4~5에서 4번째 뒤를 나누면 곱셈 횟수가 가장 적다. 0 + 0 + 5×10×20 = 1,000회다.","active":[33]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,1000,"·"],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 5~6에서 5번째 뒤를 나누면 곱셈 횟수가 가장 적다. 0 + 0 + 10×20×25 = 5,000회다.","active":[41]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,"·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,1000,"·"],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 1~3에서 1번째 뒤를 나누면 곱셈 횟수가 가장 적다. 0 + 2625 + 30×35×5 = 7,875회다.","active":[10]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,"·","·","·"],[2,"",0,2625,4375,"·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,1000,"·"],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 2~4에서 3번째 뒤를 나누면 곱셈 횟수가 가장 적다. 2625 + 0 + 35×5×10 = 4,375회다.","active":[18]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,"·","·","·"],[2,"",0,2625,4375,"·","·"],[3,"","",0,750,2500,"·"],[4,"","","",0,1000,"·"],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 3~5에서 3번째 뒤를 나누면 곱셈 횟수가 가장 적다. 0 + 1000 + 15×5×20 = 2,500회다.","active":[26]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,"·","·","·"],[2,"",0,2625,4375,"·","·"],[3,"","",0,750,2500,"·"],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 4~6에서 5번째 뒤를 나누면 곱셈 횟수가 가장 적다. 1000 + 0 + 5×20×25 = 3,500회다.","active":[34]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,"·","·"],[2,"",0,2625,4375,"·","·"],[3,"","",0,750,2500,"·"],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 1~4에서 3번째 뒤를 나누면 곱셈 횟수가 가장 적다. 7875 + 0 + 30×5×10 = 9,375회다.","active":[11]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,"·","·"],[2,"",0,2625,4375,7125,"·"],[3,"","",0,750,2500,"·"],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 2~5에서 3번째 뒤를 나누면 곱셈 횟수가 가장 적다. 2625 + 1000 + 35×5×20 = 7,125회다.","active":[19]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,"·","·"],[2,"",0,2625,4375,7125,"·"],[3,"","",0,750,2500,5375],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 3~6에서 3번째 뒤를 나누면 곱셈 횟수가 가장 적다. 0 + 3500 + 15×5×25 = 5,375회다.","active":[27]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,11875,"·"],[2,"",0,2625,4375,7125,"·"],[3,"","",0,750,2500,5375],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 1~5에서 3번째 뒤를 나누면 곱셈 횟수가 가장 적다. 7875 + 1000 + 30×5×20 = 11,875회다.","active":[12]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,11875,"·"],[2,"",0,2625,4375,7125,10500],[3,"","",0,750,2500,5375],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 2~6에서 3번째 뒤를 나누면 곱셈 횟수가 가장 적다. 2625 + 3500 + 35×5×25 = 10,500회다.","active":[20]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,11875,15125],[2,"",0,2625,4375,7125,10500],[3,"","",0,750,2500,5375],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 1~6에서 3번째 뒤를 나누면 곱셈 횟수가 가장 적다. 7875 + 3500 + 30×5×25 = 15,125회다.","active":[13]}];
+ const frames=[{"table":[["구간",1,2,3,4,5,6],[1,0,"·","·","·","·","·"],[2,"",0,"·","·","·","·"],[3,"","",0,"·","·","·"],[4,"","","",0,"·","·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행 번호부터 열 번호까지의 최소 곱셈 횟수를 적습니다. 행렬이 하나면 곱셈이 필요 없습니다.","active":[]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,"·","·","·","·"],[3,"","",0,"·","·","·"],[4,"","","",0,"·","·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행렬 1~2 구간은 1번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 0 + 0 + 30×35×15 = 15,750회입니다.","active":[9]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,"·","·","·"],[4,"","","",0,"·","·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행렬 2~3 구간은 2번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 0 + 0 + 35×15×5 = 2,625회입니다.","active":[17]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,"·","·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행렬 3~4 구간은 3번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 0 + 0 + 15×5×10 = 750회입니다.","active":[25]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,1000,"·"],[5,"","","","",0,"·"],[6,"","","","","",0]],"label":"행렬 4~5 구간은 4번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 0 + 0 + 5×10×20 = 1,000회입니다.","active":[33]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,"·","·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,1000,"·"],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 5~6 구간은 5번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 0 + 0 + 10×20×25 = 5,000회입니다.","active":[41]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,"·","·","·"],[2,"",0,2625,"·","·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,1000,"·"],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 1~3 구간은 1번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 0 + 2625 + 30×35×5 = 7,875회입니다.","active":[10]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,"·","·","·"],[2,"",0,2625,4375,"·","·"],[3,"","",0,750,"·","·"],[4,"","","",0,1000,"·"],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 2~4 구간은 3번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 2625 + 0 + 35×5×10 = 4,375회입니다.","active":[18]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,"·","·","·"],[2,"",0,2625,4375,"·","·"],[3,"","",0,750,2500,"·"],[4,"","","",0,1000,"·"],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 3~5 구간은 3번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 0 + 1000 + 15×5×20 = 2,500회입니다.","active":[26]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,"·","·","·"],[2,"",0,2625,4375,"·","·"],[3,"","",0,750,2500,"·"],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 4~6 구간은 5번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 1000 + 0 + 5×20×25 = 3,500회입니다.","active":[34]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,"·","·"],[2,"",0,2625,4375,"·","·"],[3,"","",0,750,2500,"·"],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 1~4 구간은 3번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 7875 + 0 + 30×5×10 = 9,375회입니다.","active":[11]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,"·","·"],[2,"",0,2625,4375,7125,"·"],[3,"","",0,750,2500,"·"],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 2~5 구간은 3번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 2625 + 1000 + 35×5×20 = 7,125회입니다.","active":[19]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,"·","·"],[2,"",0,2625,4375,7125,"·"],[3,"","",0,750,2500,5375],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 3~6 구간은 3번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 0 + 3500 + 15×5×25 = 5,375회입니다.","active":[27]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,11875,"·"],[2,"",0,2625,4375,7125,"·"],[3,"","",0,750,2500,5375],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 1~5 구간은 3번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 7875 + 1000 + 30×5×20 = 11,875회입니다.","active":[12]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,11875,"·"],[2,"",0,2625,4375,7125,10500],[3,"","",0,750,2500,5375],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 2~6 구간은 3번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 2625 + 3500 + 35×5×25 = 10,500회입니다.","active":[20]},{"table":[["구간",1,2,3,4,5,6],[1,0,15750,7875,9375,11875,15125],[2,"",0,2625,4375,7125,10500],[3,"","",0,750,2500,5375],[4,"","","",0,1000,3500],[5,"","","","",0,5000],[6,"","","","","",0]],"label":"행렬 1~6 구간은 3번째 행렬 뒤에서 나누는 것이 가장 저렴합니다. 7875 + 3500 + 30×5×25 = 15,125회입니다.","active":[13]}];
  const root=document.querySelector(".steps");
  const $=s=>root.querySelector(s);
  let i=0,timer=null;

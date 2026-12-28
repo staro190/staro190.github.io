@@ -67,24 +67,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -93,18 +79,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -114,22 +95,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -159,16 +156,21 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .wrap{max-width:728px}
 .meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
 .intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
 .intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
 .intro .series{letter-spacing:.01em}
-.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.subtitle{text-wrap:pretty;color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
 .meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
 .meta span+span:before{content:'·';margin-right:12px}
 .meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
@@ -197,7 +199,7 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .compare button:hover{border-color:#86a1c9}
 .compare span{font-size:14px;color:var(--muted)}
 .compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
-.compare button:last-child em{color:var(--rust)}
+
 .compare button[aria-pressed=true]{background:var(--focus);color:white}
 .compare button[aria-pressed=true] :is(span,em){color:white}
 .explain{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0;min-height:1.6em}
@@ -287,6 +289,7 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 .legacy li ul{margin:6px 0}
 .legacy li li{font-size:.96em}
 .legacy li::marker{color:var(--navy);font-weight:bold}
+.legacy table:has(th:nth-child(7)) :is(td,th){width:auto;padding-inline:4px;text-align:center;white-space:nowrap}
 .legacy :is(td,th):last-child{font:inherit;white-space:normal;background:none}
 .legacy th:last-child{background:#ebf1f8;font-weight:bold}
 .legacy .formula{display:block;max-width:100%;overflow-x:auto;margin:12px 0;padding:14px 12px;background:var(--tint);border-left:3px solid var(--lime)}
@@ -352,51 +355,22 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
   <p class="subtitle">분할 정복과 비교 정렬의 하한</p>
 
  </header>
- <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">분할 정복(Divide-and-Conquer)</a><a href="#part-2">정렬 하한</a></nav>
- <div class="copy legacy"><p>정렬은 데이터나 항목을 특정 기준에 따라 오름차순 또는 내림차순으로 나열하는 문제입니다.</p>
-<p>여기서 <strong>입력</strong>은 데이터나 항목이고 <strong>출력</strong>은 특정 기준에 따라 오름차순 또는 내림차순으로 나열된 데이터나 항목입니다.</p>
-<h2 id="part-1">분할 정복(Divide-and-Conquer)</h2>
-<p>데이터를 분할하고 분할된 데이터에 대해 정복(정렬)하는 방식을 의미합니다.</p>
-<p>분할은 일반적으로 재귀(Recursive) 호출을 사용하며 이로 인해 실행 시간은 점화식(Recurrence)으로 기술합니다.</p>
-<p>분할 정복 알고리즘의 시간 복잡도는 아래 3가지 방법을 통해 구할 수 있습니다.</p>
-<ol>
-<li>
-<p><strong>대체 방법(Substitution Method)</strong> : 해를 추측하고 이를 귀납법으로 증명.</p>
-<ul>
-<li>시간 복잡도를 추측합니다.</li>
-<li>추측한 시간 복잡도가 맞는지 수학적 귀납법을 통해 검증합니다.</li>
-</ul>
-</li>
-<li>
-<p><strong>재귀 트리(Recursion-tree)</strong> : 점화식을 트리 형태로 변환하여 구함</p>
-<ul>
-<li>해를 추측할 때 주로 사용합니다.</li>
-<li>불균형 트리의 경우 깊은 쪽의 Level을 구하고 이를 기준으로 사용합니다.</li>
-</ul>
-</li>
-<li>
-<p><strong>마스터 방법(Master Method)</strong> : 일반화된 형태의 점화식을 사용함</p>
-<ul>
-<li>형태의 점화식을 사용하여 시간 복잡도를 구합니다.</li>
-<li><span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mi>T</mi><mo stretchy="false">&#x00028;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></li>
-</ul>
-</li>
-</ol>
-<p>위 방법들 사용 시 편의를 위해 아래의 추가 가정을 사용합니다.</p>
-<ol>
-<li>
-<p><strong>정수 인수 가정</strong><br />
-점화식 풀이 시 인수는 항상 정수라는 가정입니다.
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>⌈</mi><mi>n</mi><mo>&#x0002F;</mo><mn>2</mn><mi>⌉</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>⌊</mi><mi>n</mi><mo>&#x0002F;</mo><mn>2</mn><mi>⌋</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
-</li>
-<li>
-<p><strong>경계 조건 생략</strong><br />
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 이 작을 경우 시간 복잡도는 상수[O(1)]이므로 조건을 생략합니다.</p>
-</li>
-</ol>
-<h2 id="part-2">정렬 하한</h2>
-<p>일반적인 비교 기반 정렬 알고리즘은 시간 복잡도의 하한이 존재합니다.<br />
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A9;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
+ <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">여섯 숫자를 나누는 두 방식</a><a href="#part-2">한 단계의 비용을 전체 비용으로 바꾸기</a><a href="#part-3">비교만으로 얼마나 빨리 정렬할 수 있을까?</a></nav>
+ <div class="copy legacy"><p>점수가 80점인 민지, 70점인 지수, 80점인 현수 순으로 신청서를 받았습니다. 점수순으로 정렬하면 지수가 맨 앞에 옵니다. 동점인 민지와 현수 중 누가 먼저 올지는 아직 정하지 않았습니다.</p>
+<p>신청 순서를 유지하고 싶다면 동점자끼리의 순서를 보존하는 <strong>안정 정렬</strong>이 편리합니다. 정렬 알고리즘을 고를 때 저는 이 조건과 함께 입력의 크기, 값의 범위, 추가 메모리를 얼마나 쓸 수 있는지 확인합니다.</p>
+<h2 id="part-1">여섯 숫자를 나누는 두 방식</h2>
+<p>이 연재에서 자주 쓸 배열은 <code>[6, 3, 5, 2, 4, 1]</code>입니다. 이 숫자들을 작은 순서대로 놓기 위해 <a href="/algorithms/sorting/merge/">병합 정렬</a>은 우선 배열을 세 개씩 나눕니다. 왼쪽과 오른쪽을 각각 정렬한 다음 두 묶음에서 작은 값부터 꺼내 합칩니다.</p>
+<p><a href="/algorithms/sorting/quick/">퀵 정렬</a>은 먼저 기준값을 고릅니다. 마지막 값 1을 고르면 왼쪽에 들어갈 값이 하나도 없습니다. 같은 여섯 숫자에서 시작해도 이번에는 한쪽에 다섯 개가 몰립니다.</p>
+<p>큰 문제를 작은 문제로 나눠 각자 해결하고 그 결과로 전체 답을 구하는 방식을 분할 정복이라고 합니다. 이때 <strong>얼마나 고르게 나뉘는지</strong>가 실행 시간에 영향을 줍니다.</p>
+<h2 id="part-2">한 단계의 비용을 전체 비용으로 바꾸기</h2>
+<p>병합 정렬에서 입력 크기가 2의 거듭제곱이라고 두면 두 하위 문제의 크기는 정확히 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>입니다. 두 묶음을 합치는 데는 원소 수에 비례하는 시간이 듭니다. 이 관계를 점화식으로 쓰면 다음과 같습니다.</p>
+<span class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>2</mn><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>T</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>
+<p>재귀 호출을 나무처럼 그리면 한 층에 있는 모든 구간의 길이를 합해도 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>입니다. 한 층의 비용이 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>이고 층수가 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>log</mi><mn>2</mn></msub><mi>n</mi></mrow></math></span>에 비례하므로 전체 시간은 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>입니다. 홀수 길이는 한쪽이 하나 더 많아도 같은 결론을 얻습니다.</p>
+<p>이렇게 층별 비용을 더하는 방법을 <strong>재귀 트리 방법</strong>이라고 합니다. 답을 먼저 추측하고 귀납법으로 확인하는 대체 방법도 있습니다. 크기가 같은 하위 문제를 반복해서 푸는 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mi>T</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002F;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 꼴이라면 마스터 정리의 적용 조건을 확인할 수 있습니다.</p>
+<h2 id="part-3">비교만으로 얼마나 빨리 정렬할 수 있을까?</h2>
+<p>서로 다른 숫자 세 개의 순서는 여섯 가지입니다. 두 숫자 중 어느 쪽이 더 큰지 두 번만 물어보면 최대 네 가지 결과를 구별할 수 있습니다. 어떤 입력에서는 세 번째 비교가 필요합니다.</p>
+<p>숫자가 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>개이면 구분할 순서는 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x00021;</mo></mrow></math></span>가지로 늘어납니다. 비교 한 번이 두 갈래로 나뉘므로 최악의 경우 적어도 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02308;</mi><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x00021;</mo><mo stretchy="false">&#x00029;</mo><mi>&#x02309;</mi></mrow></math></span>번은 비교해야 합니다. 여기서 비교 정렬의 하한 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A9;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>이 나옵니다.</p>
+<p>점수가 0점부터 100점 사이의 정수라면 이야기가 달라집니다. 점수별로 몇 명이 있는지 바로 셀 수 있으니까요. <a href="/algorithms/sorting/counting/">계수 정렬</a>이 값의 범위를 활용하는 방식입니다.</p>
 </div>
 </article>
 <nav class="next" aria-label="이어 읽기"><a href="/algorithms/introduction/"><small>← 이전 글</small>알고리즘의 성능 비교</a><a href="/algorithms/sorting/insertion/"><small>다음 글 →</small>삽입 정렬</a></nav>

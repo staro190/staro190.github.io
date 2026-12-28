@@ -1,115 +1,64 @@
-# 최장 공통 부분 수열(Longest Common Subsequence)
+# 최장 공통 부분 수열
 
-두 수열 $X$와 $Y$가 있을 때, 둘 모두에 공통으로 포함되는 **가장 긴 부분 수열**을 찾는 문제입니다.
-<br>
-부분 수열(Subsequence)은 원래 순서를 유지하되 연속하지 않아도 되며, DP를 사용하여 $O(mn)$ 시간에 해결합니다.
+`ABCD`와 `ACDB`에 들어 있는 문자는 똑같습니다. 첫 문자열의 두 번째 글자인 B가 둘째 문자열에서는 맨 끝에 있습니다. 두 문자열에서 순서를 유지하면서 가장 길게 같은 글자를 읽으려면 어느 글자를 건너뛰면 될까요?
 
+양쪽에서 B를 건너뛰면 `ACD`가 남습니다. 길이는 3입니다. 네 글자를 모두 쓰려면 두 문자열이 완전히 같아야 하므로 이보다 긴 답은 없습니다.
 
-<br>
+## 붙어 있지 않아도 되는 세 글자
 
-## 파이썬 코드
+부분 수열은 중간에 문자를 건너뛸 수 있습니다. 연속된 문자열만 허용했다면 이 예에서 가장 긴 공통 문자열은 `CD`가 됩니다. 연속이라는 조건 하나가 답을 바꿉니다.
+
+아래 표에서 행은 첫 번째 문자열, 열은 두 번째 문자열을 따라갑니다. 예를 들어 C 행과 C 열이 만나는 칸은 `ABC`와 `AC`의 최장 공통 부분 수열(LCS) 길이입니다.
+
+[단계별 실습](https://staro190.github.io/algorithms/dynamic-programming/lcs/)
+
+두 문자열의 끝에서 C가 만났을 때 대각선 왼쪽 위에는 이미 공통 문자 A의 길이 1이 적혀 있습니다. 여기에 C를 이어 붙이면 2가 됩니다.
+
+## 마지막 문자를 쓸지 결정하기
+
+첫 문자열에서 $i$개, 둘째 문자열에서 $j$개를 읽었을 때의 답을 $c_{i,j}$라고 하겠습니다. 어느 한쪽이라도 비어 있으면 길이는 0입니다.
+
+- 두 끝 문자가 같으면 둘 다 한 글자씩 짧게 만든 뒤 공통 문자 하나를 더합니다. $c_{i,j}=c_{i-1,j-1}+1$입니다.
+- 서로 다르면 적어도 한쪽의 끝 문자는 건너뛰어야 합니다. 위쪽과 왼쪽 값 중 큰 값인 $c_{i,j}=\max(c_{i-1,j}, c_{i,j-1})$을 씁니다.
+
+## 길이 3에서 ACD까지 거슬러 올라가기
+
+오른쪽 아래 칸에서 시작합니다. 끝 문자가 같을 때만 문자를 적고 대각선으로 갑니다. 다르면 현재 길이를 유지하는 위쪽 또는 왼쪽 칸으로 갑니다.
+
 ```python
-def lcs_bottom_up(X, Y):
-  """
-  DP(상향식)를 이용한 LCS 길이 계산입니다. (수도코드 수준)
-
-  X, Y: 문자열 (또는 원소의 리스트)
-  반환값: LCS의 길이
-  """
-  m = len(X)
-  n = len(Y)
-
-  # 1. DP 테이블 초기화
-  # c[i][j] = X[1..i]와 Y[1..j]의 LCS 길이
-  # 크기는 (m+1) x (n+1), 테두리(0번 행/열)는 모두 0으로 설정
-  c = [[0] * (n + 1) for _ in range(m + 1)]
-
-  # 2. DP 테이블 채우기
-  for i in range(1, m + 1):
-    for j in range(1, n + 1):
-
-      # 3. 점화식 적용
-      if X[i-1] == Y[j-1]:
-        # 문자 일치: 대각선 값 + 1
-        c[i][j] = c[i-1][j-1] + 1
-      else:
-        # 문자 불일치: 위쪽과 왼쪽 중 큰 값 선택
-        c[i][j] = max(c[i-1][j], c[i][j-1])
-
-  # 4. 최종 LCS 길이 반환
-  return c[m][n]
+def lcs_table(x, y):
+    rows, cols = len(x), len(y)
+    c = [[0] * (cols + 1) for _ in range(rows + 1)]
+    for i, a in enumerate(x, 1):
+        for j, b in enumerate(y, 1):
+            if a == b:
+                c[i][j] = c[i - 1][j - 1] + 1
+            else:
+                c[i][j] = max(c[i - 1][j], c[i][j - 1])
+    return c
 
 
-def lcs_traceback(X, Y, c):
-  """
-  c 테이블을 역추적하여 실제 LCS 문자열을 반환합니다.
-  """
-  i, j = len(X), len(Y)
-  result = []
-
-  while i > 0 and j > 0:
-    if X[i-1] == Y[j-1]:
-      # 일치한 문자 → LCS에 포함, 대각선으로 이동
-      result.append(X[i-1])
-      i -= 1
-      j -= 1
-    elif c[i-1][j] >= c[i][j-1]:
-      i -= 1   # 위쪽으로 이동
-    else:
-      j -= 1   # 왼쪽으로 이동
-
-  return ''.join(reversed(result))
+def lcs_traceback(x, y, c):
+    i, j = len(x), len(y)
+    letters = []
+    while i and j:
+        if x[i - 1] == y[j - 1]:
+            letters.append(x[i - 1])
+            i -= 1
+            j -= 1
+        elif c[i - 1][j] >= c[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+    return "".join(reversed(letters))
 
 
-# --- 예시 사용법 ---
-X = "ABCD"
-Y = "ACDB"
-
-m, n = len(X), len(Y)
-c = [[0] * (n + 1) for _ in range(m + 1)]
-
-for i in range(1, m + 1):
-  for j in range(1, n + 1):
-    if X[i-1] == Y[j-1]:
-      c[i][j] = c[i-1][j-1] + 1
-    else:
-      c[i][j] = max(c[i-1][j], c[i][j-1])
-
-print(f"LCS 길이: {c[m][n]}")           # 3
-print(f"LCS: {lcs_traceback(X, Y, c)}") # ACD
+x, y = "ABCD", "ACDB"
+table = lcs_table(x, y)
+print(table[-1][-1])              # 3
+print(lcs_traceback(x, y, table))  # ACD
 ```
 
-## 알고리즘 동작
+표를 거슬러 올라가면 D, C, A 순서로 만나므로 마지막에 한 번 뒤집습니다. 위와 왼쪽의 값이 같을 때 어느 쪽을 고르느냐에 따라 길이가 같은 다른 답을 얻을 수도 있습니다.
 
-<div class="slideshow-container" data-duration="3000"></div>
-
-## 점화식
-
-- **기저 조건**
-어느 한쪽 수열이 비어 있으면 공통 부분 수열도 존재하지 않습니다.
-$$c[i][0] = 0, \quad c[0][j] = 0$$
-
-- **점화식**
-$c[i][j]$는 $X[1..i]$와 $Y[1..j]$의 LCS 길이입니다.
-문자 $X[i]$와 $Y[j]$가 **일치**하면 대각선 값에 1을 더하고,
-**불일치**하면 위쪽($c[i-1][j]$)과 왼쪽($c[i][j-1]$) 중 큰 값을 선택합니다.
-$$c[i][j] = \begin{cases} c[i-1][j-1] + 1 & \text{if } X[i] = Y[j] \\ \max(c[i-1][j],\; c[i][j-1]) & \text{if } X[i] \neq Y[j] \end{cases}$$
-
-- **역추적(Traceback)**
-$c[m][n]$에서 출발하여 일치 셀을 따라 대각선으로 이동하면 LCS 문자열을 복원할 수 있습니다.
-
-## 시간 복잡도
-
-- **O-notation** = $O(mn)$
-$X$의 길이를 $m$, $Y$의 길이를 $n$이라 할 때,
-DP 테이블 전체 $(m+1) \times (n+1)$을 채우며 각 셀에서 상수 번 연산을 수행합니다.
-따라서 $O(mn)$이고, 역추적은 $O(m+n)$입니다.
-
-## 공간 복잡도 및 특징
-
-- **공간 복잡도**
-전체 테이블을 저장하면 $O(mn)$이 필요합니다.
-LCS 길이만 필요하다면 현재 행과 이전 행 두 줄만 유지하면 되므로 $O(\min(m, n))$으로 줄일 수 있습니다.
-
-- **특징**
-LCS는 문자열 비교, diff 알고리즘, 생물정보학(유전자 배열 비교) 등 다양한 분야에서 핵심 알고리즘으로 활용됩니다.
+길이가 $m$, $n$인 두 문자열의 표를 채우는 데는 $O(mn)$ 시간과 공간이 들고, 역추적에는 $O(m+n)$ 시간이 듭니다. 길이만 필요하면 짧은 문자열을 열에 두고 직전 행과 현재 행만 보관해 공간을 $O(\min(m,n))$으로 줄일 수 있습니다.

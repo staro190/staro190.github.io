@@ -44,15 +44,15 @@
         "isCategory": true,
         "children": [
           {
-            "title": "100만 원을 정말 돌려받았을까?",
+            "title": "답을 비워야 맞히는 독해 문제",
             "href": "/ai-evaluation/squad-2/"
           },
           {
-            "title": "입금 기록이 중간에 있으면 AI가 놓칠까?",
+            "title": "뢴트겐의 이름을 문서 한가운데 놓으면",
             "href": "/ai-evaluation/lost-in-the-middle/"
           },
           {
-            "title": "두 번 다 ‘입금 완료’라면 믿어도 될까?",
+            "title": "목적지를 바꿨더니 감성 판정이 달라졌다",
             "href": "/ai-evaluation/checklist/"
           }
         ]

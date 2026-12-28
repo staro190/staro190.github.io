@@ -67,24 +67,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -93,18 +79,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -114,22 +95,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -159,16 +156,21 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .wrap{max-width:728px}
 .meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
 .intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
 .intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
 .intro .series{letter-spacing:.01em}
-.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.subtitle{text-wrap:pretty;color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
 .meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
 .meta span+span:before{content:'·';margin-right:12px}
 .meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
@@ -197,7 +199,7 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .compare button:hover{border-color:#86a1c9}
 .compare span{font-size:14px;color:var(--muted)}
 .compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
-.compare button:last-child em{color:var(--rust)}
+
 .compare button[aria-pressed=true]{background:var(--focus);color:white}
 .compare button[aria-pressed=true] :is(span,em){color:white}
 .explain{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0;min-height:1.6em}
@@ -287,6 +289,7 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 .legacy li ul{margin:6px 0}
 .legacy li li{font-size:.96em}
 .legacy li::marker{color:var(--navy);font-weight:bold}
+.legacy table:has(th:nth-child(7)) :is(td,th){width:auto;padding-inline:4px;text-align:center;white-space:nowrap}
 .legacy :is(td,th):last-child{font:inherit;white-space:normal;background:none}
 .legacy th:last-child{background:#ebf1f8;font-weight:bold}
 .legacy .formula{display:block;max-width:100%;overflow-x:auto;margin:12px 0;padding:14px 12px;background:var(--tint);border-left:3px solid var(--lime)}
@@ -352,47 +355,11 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
   <p class="subtitle">길이별 판매 가격으로 최대 수익 계산하기</p>
 
  </header>
- <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">파이썬 코드</a><a href="#part-2">알고리즘 동작</a><a href="#part-3">점화식</a><a href="#part-4">시간 복잡도</a><a href="#part-5">공간 복잡도 및 특징</a></nav>
- <div class="copy legacy"><p>길이가 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>인 막대를 여러 조각으로 잘라 팔 때, 각 길이마다 판매 가격이 정해져 있습니다.</p>
-<p>어떻게 자르면 총 판매 수익이 최대가 되는지, DP를 사용하여 점화식 정의 및 메모를 통해 문제를 해결합니다.</p>
-<h2 id="part-1">파이썬 코드</h2>
-<details class="snippet" open><summary>Python</summary><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">rod_cutting_bottom_up</span><span class="p">(</span><span class="n">prices</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
-<span class="w">  </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">  DP(상향식)를 이용한 막대 자르기 문제입니다. (수도코드 수준)</span>
-<span class="sd">  </span>
-<span class="sd">  prices: [길이 1의 가격, 길이 2의 가격, ...] 리스트</span>
-<span class="sd">  n: 막대의 총 길이</span>
-<span class="sd">  &quot;&quot;&quot;</span>
-
-  <span class="c1"># 1. DP 테이블 초기화</span>
-  <span class="c1"># dp[i]는 &quot;길이가 i인 막대의 최대 판매 수익&quot;을 저장합니다.</span>
-  <span class="c1"># 길이는 0부터 n까지 있으므로, 크기는 n+1입니다.</span>
-  <span class="n">dp</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-
-  <span class="c1"># 2. DP 테이블 채우기 (길이 1부터 n까지)</span>
-  <span class="c1"># i: 현재 계산하려는 막대의 길이</span>
-  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-    <span class="n">max_revenue</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="c1"># 현재 길이 i에서의 최대 수익을 찾기 위한 변수</span>
-
-    <span class="c1"># 3. 점화식 계산</span>
-    <span class="c1">#    - 막대 i를 어떻게 자를지 모든 경우를 탐색합니다.</span>
-    <span class="c1">#    - &#39;j&#39;는 첫 번째로 자르는 조각의 길이 (1부터 i까지)</span>
-    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-      <span class="c1"># 옵션: </span>
-      <span class="c1"># 1. (길이 j의 가격) + (길이 i-j의 최대 수익)</span>
-      <span class="c1">#    prices[j-1]은 길이 j의 가격 (인덱스는 0부터 시작하므로)</span>
-      <span class="c1">#    dp[i-j]는 이전에 계산해둔 길이 i-j의 최적해</span>
-      <span class="n">current_revenue</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="n">j</span><span class="p">]</span>
-      <span class="n">max_revenue</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">max_revenue</span><span class="p">,</span> <span class="n">current_revenue</span><span class="p">)</span>
-
-    <span class="c1"># 길이 i에 대한 최적해(최대 수익)를 DP 테이블에 저장</span>
-    <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">max_revenue</span>
-
-  <span class="c1"># 4. 최종 결과 반환</span>
-  <span class="c1"># 테이블의 마지막 값, 즉 길이 n일 때의 최대 수익을 반환</span>
-  <span class="k">return</span> <span class="n">dp</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
-</code></pre></details>
-<h2 id="part-2">알고리즘 동작</h2>
+ <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">길이 4에서 가격과 수익이 갈립니다</a><a href="#part-2">첫 조각만 결정해도 되는 이유</a><a href="#part-3">최대 수익이 같은 두 방법 중에서</a></nav>
+ <div class="copy legacy"><p>길이 5인 막대 한 개를 통째로 팔면 10을 받습니다. 길이 2와 3으로 잘라 팔면 각각 5와 7, 합해서 12를 받습니다. 이보다 더 잘게 자르면 수익도 늘어날까요?</p>
+<p>길이 1부터 5까지의 가격은 차례로 2, 5, 7, 8, 10입니다. 자르는 비용은 없고 모든 조각을 팔 수 있다고 가정합니다.</p>
+<h2 id="part-1">길이 4에서 가격과 수익이 갈립니다</h2>
+<p>길이 4인 막대의 판매 가격은 8입니다. 두 조각으로 나눠 2씩 팔면 10을 받습니다. 그러면 길이 5에서 1만큼 먼저 떼어 팔 때 남은 4의 가치는 얼마로 잡아야 할까요?</p>
 <section class="lab steps" aria-label="막대 자르기 단계별 실습">
 <header><strong>막대 자르기 따라가기</strong><button class="restart">초기화</button></header>
 <div class="grid"></div>
@@ -401,35 +368,27 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 <div class="step-buttons"><button class="prev">← 이전</button><button class="play">재생</button><button class="advance">다음 →</button></div>
 </section>
 
-<h2 id="part-3">점화식</h2>
-<ul>
-<li>
-<p><strong>기저 조건</strong><br />
-막대 길이가 0 일때 최대 가격은 0으로 설정
-<span class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></p>
-</li>
-<li>
-<p><strong>점화식</strong><br />
-길이가 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 일 때 최대 가격인 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>i</mi></msub></mrow></math></span>은 아래 점화식을 따라 계산되며,<br />
-첫 조각의 길이 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>를 1부터 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>까지 바꿔 가며 그 조각의 가격과 남은 길이의 최대 수익을 더합니다. 이 합이 가장 클 때의 값이 전체 길이의 최대 수익입니다.
-<span class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>n</mi></msub><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><mn>1</mn><mo>&#x02264;</mo><mi>i</mi><mo>&#x02264;</mo><mi>n</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>r</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mi>i</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
-</li>
-</ul>
-<h2 id="part-4">시간 복잡도</h2>
-<ul>
-<li><strong>O-notation</strong> = <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span><br />
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> 길이의 막대 최대 가격인 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>n</mi></msub></mrow></math></span>을 구하기 위해서는 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mn>2</mn></msub><mo>&#x02026;</mo><msub><mi>r</mi><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></span>을 모두 계산해 두어야 합니다.<br />
-이때 각 최대 가격은 점화식에 따라 최대 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span> 만큼 비교 연산을 하게 됩니다.<br />
-따라서 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>개의 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>을 구하기 위해 내부에서 최대 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>번 반복되므로 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>입니다.</li>
-</ul>
-<h2 id="part-5">공간 복잡도 및 특징</h2>
-<ul>
-<li><strong>공간 복잡도</strong><br />
-메모 방법(Memoization)을 사용해야 하므로 저장할 공간이 필요하며,<br />
-알고리즘 동작에 나오는 표 처럼 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> 테이블(<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span>)이 필수로 필요합니다.<br />
-또한 어디서 나눠야 하는지 저장해두려면 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span> 배열이 같은 크기로 필요하므로<br />
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></li>
-</ul>
+<p>남은 막대도 자유롭게 자를 수 있으니 10을 써야 합니다. 첫 조각에서 얻은 2까지 더하면 12입니다. 처음에 찾은 2와 3의 조합 외에도 <strong>1, 2, 2로 잘라 같은 수익</strong>을 낼 수 있습니다.</p>
+<h2 id="part-2">첫 조각만 결정해도 되는 이유</h2>
+<p>첫 조각의 길이를 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span>로 정하면 그 가격 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>j</mi></msub></mrow></math></span>는 확정됩니다. 남은 길이에서 더 좋은 방법을 찾을 수 있다면 전체 수익도 그만큼 커집니다. 그래서 남은 부분에는 앞서 계산한 최대 수익을 그대로 씁니다.</p>
+<p>길이 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span>의 최대 수익을 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>i</mi></msub></mrow></math></span>라 쓰고 빈 막대의 수익을 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>으로 둡니다.</p>
+<span class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mo>max</mo><mrow><mn>1</mn><mo>&#x02264;</mo><mi>j</mi><mo>&#x02264;</mo><mi>i</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>&#x02212;</mo><mi>j</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>
+<p><span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi><mo>&#x0003D;</mo><mi>i</mi></mrow></math></span>일 때는 남는 부분이 없습니다. 이 한 항에 자르지 않고 통째로 파는 선택도 포함됩니다.</p>
+<details class="snippet" open><summary>Python</summary><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">rod_cutting_bottom_up</span><span class="p">(</span><span class="n">prices</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">length</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">best</span><span class="p">[</span><span class="n">length</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+            <span class="n">prices</span><span class="p">[</span><span class="n">first</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">best</span><span class="p">[</span><span class="n">length</span> <span class="o">-</span> <span class="n">first</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">first</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">length</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">best</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">rod_cutting_bottom_up</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="mi">5</span><span class="p">))</span>  <span class="c1"># 12</span>
+</code></pre></details>
+<h2 id="part-3">최대 수익이 같은 두 방법 중에서</h2>
+<p>길이 1에서 한 가지, 길이 2에서 두 가지를 확인합니다. 길이 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span>까지 총 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span>개 후보를 계산하므로 시간은 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>입니다. 최대 수익을 저장하는 표에는 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 공간이 필요합니다.</p>
+<p>실제로 조각을 어떻게 나눌지도 알고 싶다면 최대 수익을 만든 첫 조각의 길이를 함께 저장합니다. 수익이 같을 때 절단 횟수가 적은 쪽을 고르려면 남은 부분의 절단 횟수도 같이 비교합니다. 이 예에서는 2와 3으로 한 번만 자르는 쪽을 선택하게 됩니다.</p>
 </div>
 </article>
 <nav class="next" aria-label="이어 읽기"><a href="/algorithms/dynamic-programming/assembly/"><small>← 이전 글</small>공정 스케줄링</a><a href="/algorithms/dynamic-programming/matrix/"><small>다음 글 →</small>행렬 연쇄 곱셈</a></nav>
@@ -465,7 +424,7 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 })();
 
 (()=>{
- const frames=[{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대","·","·","·","·","·"]],"label":"길이별 판매 가격이다. 길이가 0인 막대의 수익은 0이다.","active":[]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,"·","·","·","·"]],"label":"길이 1에서 첫 조각을 1부터 1까지 바꾼다. 후보 중 최대 수익은 max(2) = 2이다.","active":[13]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,5,"·","·","·"]],"label":"길이 2에서 첫 조각을 1부터 2까지 바꾼다. 후보 중 최대 수익은 max(4, 5) = 5이다.","active":[14]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,5,7,"·","·"]],"label":"길이 3에서 첫 조각을 1부터 3까지 바꾼다. 후보 중 최대 수익은 max(7, 7, 7) = 7이다.","active":[15]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,5,7,10,"·"]],"label":"길이 4에서 첫 조각을 1부터 4까지 바꾼다. 후보 중 최대 수익은 max(9, 10, 9, 8) = 10이다.","active":[16]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,5,7,10,12]],"label":"길이 5에서 첫 조각을 1부터 5까지 바꾼다. 후보 중 최대 수익은 max(12, 12, 12, 10, 10) = 12이다.","active":[17]}];
+ const frames=[{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대","·","·","·","·","·"]],"label":"윗줄은 길이, 그 아래는 판매 가격입니다. 길이가 0이면 수익은 0입니다.","active":[]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,"·","·","·","·"]],"label":"길이 1에서 첫 조각을 1부터 1까지 바꿔 봅니다. 후보 중 최대 수익은 max(2) = 2입니다.","active":[13]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,5,"·","·","·"]],"label":"길이 2에서 첫 조각을 1부터 2까지 바꿔 봅니다. 후보 중 최대 수익은 max(4, 5) = 5입니다.","active":[14]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,5,7,"·","·"]],"label":"길이 3에서 첫 조각을 1부터 3까지 바꿔 봅니다. 후보 중 최대 수익은 max(7, 7, 7) = 7입니다.","active":[15]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,5,7,10,"·"]],"label":"길이 4에서 첫 조각을 1부터 4까지 바꿔 봅니다. 후보 중 최대 수익은 max(9, 10, 9, 8) = 10입니다.","active":[16]},{"table":[["길이",1,2,3,4,5],["가격",2,5,7,8,10],["최대",2,5,7,10,12]],"label":"길이 5에서 첫 조각을 1부터 5까지 바꿔 봅니다. 후보 중 최대 수익은 max(12, 12, 12, 10, 10) = 12입니다.","active":[17]}];
  const root=document.querySelector(".steps");
  const $=s=>root.querySelector(s);
  let i=0,timer=null;

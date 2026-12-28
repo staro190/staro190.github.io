@@ -67,24 +67,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -93,18 +79,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -114,22 +95,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -159,16 +156,21 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .wrap{max-width:728px}
 .meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
 .intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
 .intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
 .intro .series{letter-spacing:.01em}
-.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.subtitle{text-wrap:pretty;color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
 .meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
 .meta span+span:before{content:'·';margin-right:12px}
 .meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
@@ -197,7 +199,7 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .compare button:hover{border-color:#86a1c9}
 .compare span{font-size:14px;color:var(--muted)}
 .compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
-.compare button:last-child em{color:var(--rust)}
+
 .compare button[aria-pressed=true]{background:var(--focus);color:white}
 .compare button[aria-pressed=true] :is(span,em){color:white}
 .explain{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0;min-height:1.6em}
@@ -287,6 +289,7 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 .legacy li ul{margin:6px 0}
 .legacy li li{font-size:.96em}
 .legacy li::marker{color:var(--navy);font-weight:bold}
+.legacy table:has(th:nth-child(7)) :is(td,th){width:auto;padding-inline:4px;text-align:center;white-space:nowrap}
 .legacy :is(td,th):last-child{font:inherit;white-space:normal;background:none}
 .legacy th:last-child{background:#ebf1f8;font-weight:bold}
 .legacy .formula{display:block;max-width:100%;overflow-x:auto;margin:12px 0;padding:14px 12px;background:var(--tint);border-left:3px solid var(--lime)}
@@ -352,52 +355,42 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
   <p class="subtitle">값마다 등장 횟수를 세어 최종 위치 계산하기</p>
 
  </header>
- <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">파이썬 코드</a><a href="#part-2">정렬 동작</a><a href="#part-3">시간 복잡도</a><a href="#part-4">공간 복잡도 및 특징</a></nav>
- <div class="copy legacy"><p>데이터의 범위를 유한하게 제한하여 비교를 거의 쓰지 않는 방식으로 선형 실행 횟수를 달성합니다.</p>
-<p>0 ~ k 범위의 정수인 경우 각 값의 빈도를 세고 누적합으로 각 값의 최종 위치를 계산하여 배치합니다.</p>
-<h2 id="part-1">파이썬 코드</h2>
-<p>이 예시는 0 이상의 정수를 입력으로 받습니다.</p>
-<details class="snippet" open><summary>Python</summary><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">counting_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
-<span class="w">  </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">  누적 합계를 사용하여 안정성을 보장하는 계수 정렬입니다. (수도코드 수준)</span>
-<span class="sd">  &quot;&quot;&quot;</span>
-
-  <span class="c1"># 1. 카운트(count) 배열 및 결과(output) 배열 생성</span>
-  <span class="k">if</span> <span class="ow">not</span> <span class="n">arr</span><span class="p">:</span>
-    <span class="k">return</span> <span class="p">[]</span>
-  <span class="n">max_val</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="c1"># k</span>
-  <span class="n">count_arr</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">max_val</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-  <span class="n">output_arr</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
-
-  <span class="c1"># 2. 카운트 배열에 각 원소의 빈도수 기록</span>
-  <span class="c1">#    (이전 방식과 동일)</span>
-  <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">arr</span><span class="p">:</span>
-    <span class="n">count_arr</span><span class="p">[</span><span class="n">num</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
-
-  <span class="c1"># 3. 카운트 배열을 &#39;누적 합계&#39; 배열로 변환</span>
-  <span class="c1">#    - 각 인덱스의 값은 &#39;해당 숫자 이하의 숫자들이 총 몇 개 있는지&#39;를 의미하게 됨</span>
-  <span class="c1">#    - 이는 각 숫자가 정렬될 때 들어갈 &#39;마지막 위치&#39; 정보가 됨</span>
-  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">count_arr</span><span class="p">)):</span>
-    <span class="n">count_arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">count_arr</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-
-  <span class="c1"># 4. 입력 배열을 역순으로 순회하며 결과 배열에 정렬된 값 채우기</span>
-  <span class="c1">#    - 역순으로 순회해야 같은 값일 경우 원본 배열의 뒤에 있던 요소가</span>
-  <span class="c1">#      결과 배열에도 뒤쪽에 위치하게 되어 &#39;안정성&#39;이 보장됨</span>
-  <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
-    <span class="c1"># 누적 합계 배열에서 현재 숫자의 위치를 찾음</span>
-    <span class="c1"># (배열 인덱스는 0부터 시작하므로 1을 빼줌)</span>
-    <span class="n">position</span> <span class="o">=</span> <span class="n">count_arr</span><span class="p">[</span><span class="n">num</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
-
-    <span class="c1"># 결과 배열의 해당 위치에 현재 숫자를 삽입</span>
-    <span class="n">output_arr</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="o">=</span> <span class="n">num</span>
-
-    <span class="c1"># 해당 숫자의 누적 카운트를 1 감소시킴</span>
-    <span class="c1"># (다음에 같은 숫자가 나올 경우 바로 앞 위치에 배치하기 위함)</span>
-    <span class="n">count_arr</span><span class="p">[</span><span class="n">num</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
-
-  <span class="k">return</span> <span class="n">output_arr</span>
-</code></pre></details>
-<h2 id="part-2">정렬 동작</h2>
+ <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">등장 횟수에서 마지막 위치로</a><a href="#part-2">뒤에서부터 읽는 이유</a><a href="#part-3">원소 수보다 값의 범위가 클 때</a></nav>
+ <div class="copy legacy"><p><code>[4, 2, 3, 2, 1, 3]</code>에서 2가 들어갈 자리를 먼저 정해 보겠습니다. 2보다 작은 값은 1 하나이고 2는 두 번 나옵니다. 그러면 정렬을 마쳤을 때 <strong>두 번째와 세 번째 자리</strong>는 이미 정해진 셈입니다.</p>
+<p>계수 정렬은 이런 계산을 모든 값에 적용합니다. 0부터 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span>까지의 정수를 정렬할 때 각 숫자를 배열의 인덱스로 바로 쓸 수 있다는 점을 활용합니다.</p>
+<h2 id="part-1">등장 횟수에서 마지막 위치로</h2>
+<p>표에서 3을 보면 두 번 등장합니다. 여기에 3보다 작은 숫자 세 개를 더하면 다섯 개입니다. 따라서 3이 들어갈 마지막 자리는 앞에서 다섯 번째입니다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">값</th>
+<th style="text-align:right">등장 횟수</th>
+<th style="text-align:right">이 값 이하의 원소 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table>
 <section class="lab steps" aria-label="계수 정렬 단계별 실습">
 <header><strong>계수 정렬 따라가기</strong><button class="restart">초기화</button></header>
 <div class="grid"></div>
@@ -406,40 +399,32 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 <div class="step-buttons"><button class="prev">← 이전</button><button class="play">재생</button><button class="advance">다음 →</button></div>
 </section>
 
-<h2 id="part-3">시간 복잡도</h2>
-<ul>
-<li>
-<p><strong>Θ-notation</strong> = <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span><br />
-알고리즘을 분석해보면 데이터 계수, 누적합 계산, 역순 추출로 나누어 분석할 수 있습니다.</p>
-<ul>
-<li>데이터 계수 부분은 데이터를 순회하므로 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>입니다.</li>
-<li>누적합 계산은 데이터 개수가 저장된 배열을 순회하므로 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>입니다.</li>
-<li>역순 추출은 원본 데이터를 역순으로 순회하므로 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>입니다.</li>
-<li>최종적으로 이 셋을 모두 더해야 하므로 아래와 같습니다.<br />
-<span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>n</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></li>
-</ul>
-</li>
-<li>
-<p><strong>선형 시간 복잡도</strong><br />
-k가 n보다 작거나 비슷한 경우 선형 시간 복잡도에 가까워집니다.</p>
-</li>
-</ul>
-<h2 id="part-4">공간 복잡도 및 특징</h2>
-<ul>
-<li>
-<p><strong>공간 복잡도</strong><br />
-개수를 저장할 배열(C)과 출력 데이터가 저장될 배열(B)가 필요하므로 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 입니다.<br />
-Stable 속성을 위해 출력 데이터 배열을 따로 지정하여 정렬합니다.</p>
-</li>
-<li>
-<p><strong>Not In-place</strong><br />
-출력 데이터 공간이 별도로 필요하므로 In-place 하지 않습니다.</p>
-</li>
-<li>
-<p><strong>Stable</strong><br />
-역순으로 해당 순서에 맞는 위치에 같은 데이터를 이동하므로 Stable 합니다.</p>
-</li>
-</ul>
+<p>원래 배열의 마지막 값인 3이 먼저 다섯 번째 자리를 차지합니다. 누적 개수를 하나 줄여 두면 다음에 만나는 3은 네 번째로 갑니다.</p>
+<h2 id="part-2">뒤에서부터 읽는 이유</h2>
+<p>처음 나온 3에 A, 다음 3에 B라는 이름표가 있다고 가정하겠습니다. 마지막 자리부터 채울 때는 B를 먼저 놓아야 정렬 후에도 A가 B보다 앞에 옵니다. 이 방식이 같은 키끼리의 순서를 지켜 줍니다.</p>
+<details class="snippet" open><summary>Python</summary><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">counting_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">arr</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">arr</span><span class="p">:</span>
+        <span class="n">counts</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="p">)):</span>
+        <span class="n">counts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">counts</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+
+    <span class="n">output</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+        <span class="n">counts</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="n">output</span><span class="p">[</span><span class="n">counts</span><span class="p">[</span><span class="n">value</span><span class="p">]]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">output</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">counting_sort</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span>
+</code></pre></details>
+<p>인덱스는 0부터 시작하므로 다섯 번째 칸이 <code>output[4]</code>입니다. 값을 넣기 직전에 누적 개수를 하나 줄이면 다음에 쓸 위치도 함께 갱신됩니다.</p>
+<h2 id="part-3">원소 수보다 값의 범위가 클 때</h2>
+<p>입력을 세고 결과를 채우는 데 각각 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>, 개수 배열을 만들고 누적하는 데 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>이 듭니다. 전체 시간과 보조 공간은 모두 <span class="inline-math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>입니다.</p>
+<p>이 방법을 고르기 전에 저는 최댓값부터 확인합니다. 여섯 숫자 중 하나가 10억이면 개수 배열에만 10억 칸 넘게 필요합니다. <a href="/algorithms/sorting/radix/">기수 정렬</a>은 한 번에 한 자리씩 다뤄서 한 단계에서 필요한 분류 칸 수를 줄입니다.</p>
 </div>
 </article>
 <nav class="next" aria-label="이어 읽기"><a href="/algorithms/sorting/quick/"><small>← 이전 글</small>퀵 정렬</a><a href="/algorithms/sorting/radix/"><small>다음 글 →</small>기수 정렬</a></nav>
@@ -475,7 +460,7 @@ Stable 속성을 위해 출력 데이터 배열을 따로 지정하여 정렬합
 })();
 
 (()=>{
- const frames=[{"table":[[4,2,3,2,1,3]],"label":"처음 배열이다. 연두색은 이번 단계에서 살펴볼 원소를 표시한다.","active":[]},{"table":[[4,2,3,2,1,3]],"label":"1부터 4까지 등장 횟수는 각각 1, 2, 2, 1회다.","active":[]},{"table":[[4,2,3,2,1,3]],"label":"누적 개수는 1, 3, 5, 6개다. 각 값이 들어갈 마지막 위치를 알려 준다.","active":[]},{"table":[["·","·","·","·",3,"·"]],"label":"값 3의 위치는 출력 배열의 5번째다. 누적 개수를 하나 줄인다.","active":[4]},{"table":[[1,"·","·","·",3,"·"]],"label":"값 1의 위치는 출력 배열의 1번째다. 누적 개수를 하나 줄인다.","active":[0]},{"table":[[1,"·",2,"·",3,"·"]],"label":"값 2의 위치는 출력 배열의 3번째다. 누적 개수를 하나 줄인다.","active":[2]},{"table":[[1,"·",2,3,3,"·"]],"label":"값 3의 위치는 출력 배열의 4번째다. 누적 개수를 하나 줄인다.","active":[3]},{"table":[[1,2,2,3,3,"·"]],"label":"값 2의 위치는 출력 배열의 2번째다. 누적 개수를 하나 줄인다.","active":[1]},{"table":[[1,2,2,3,3,4]],"label":"값 4의 위치는 출력 배열의 6번째다. 누적 개수를 하나 줄인다.","active":[5]},{"table":[[1,2,2,3,3,4]],"label":"정렬을 마쳤다. 작은 값부터 큰 값까지 순서대로 놓였다.","active":[0,1,2,3,4,5]}];
+ const frames=[{"table":[[4,2,3,2,1,3]],"label":"처음 배열입니다. 단계가 바뀌면 움직인 자리나 새로 정해진 위치가 연두색으로 표시됩니다.","active":[]},{"table":[[4,2,3,2,1,3]],"label":"1부터 4까지 등장 횟수는 각각 1, 2, 2, 1회입니다.","active":[]},{"table":[[4,2,3,2,1,3]],"label":"누적 개수는 1, 3, 5, 6개입니다. 이 숫자가 각 값이 들어갈 마지막 자리입니다.","active":[]},{"table":[["·","·","·","·",3,"·"]],"label":"값 3의 위치는 출력 배열의 5번째입니다. 누적 개수를 하나 줄였습니다.","active":[4]},{"table":[[1,"·","·","·",3,"·"]],"label":"값 1의 위치는 출력 배열의 1번째입니다. 누적 개수를 하나 줄였습니다.","active":[0]},{"table":[[1,"·",2,"·",3,"·"]],"label":"값 2의 위치는 출력 배열의 3번째입니다. 누적 개수를 하나 줄였습니다.","active":[2]},{"table":[[1,"·",2,3,3,"·"]],"label":"값 3의 위치는 출력 배열의 4번째입니다. 누적 개수를 하나 줄였습니다.","active":[3]},{"table":[[1,2,2,3,3,"·"]],"label":"값 2의 위치는 출력 배열의 2번째입니다. 누적 개수를 하나 줄였습니다.","active":[1]},{"table":[[1,2,2,3,3,4]],"label":"값 4의 위치는 출력 배열의 6번째입니다. 누적 개수를 하나 줄였습니다.","active":[5]},{"table":[[1,2,2,3,3,4]],"label":"정렬을 마쳤습니다. 모든 값이 오름차순으로 놓였습니다.","active":[0,1,2,3,4,5]}];
  const root=document.querySelector(".steps");
  const $=s=>root.querySelector(s);
  let i=0,timer=null;

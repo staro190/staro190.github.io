@@ -63,24 +63,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -89,18 +75,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -110,22 +91,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -155,9 +152,14 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .lead{display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:22px;text-decoration:none;color:inherit;padding:48px 0 54px}
 .lead h1{font-size:clamp(36px,4.45vw,48px);margin:19px 0 14px}
@@ -245,78 +247,61 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 <a class="lead" href="/ai-evaluation/squad-2/">
  <div>
   <div class="series">AI 평가 방법론 <i></i> 03</div>
-  <h1>100만 원을 정말 <span>돌려받았을까?</span></h1>
-  <p>SQuAD 2.0으로 살펴보는 답변과 보류의 기준</p>
+  <h1>답을 비워야 <span>맞히는 독해 문제</span></h1>
+  <p>SQuAD 2.0으로 살펴본 답변 보류와 그럴듯한 오답</p>
   <div class="more">글 읽기 <svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></div>
  </div>
- <div class="drawing graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" class="wallet" aria-hidden="true">
+ <div class="drawing graph"><svg class="treaty" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <style>.treaty .known,.treaty .focus40 rect{display:none}</style>
  <defs>
-  <linearGradient id="edge" x2="1" y2=".2"><stop stop-color="#6086b5"/><stop offset=".65" stop-color="#b7cee2"/><stop offset="1" stop-color="#5175a0"/></linearGradient>
-  <linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf1fb"/></linearGradient>
-  <linearGradient id="blue" x2="1" y2=".35"><stop stop-color="#184c8c"/><stop offset="1" stop-color="#062e67"/></linearGradient>
-  <linearGradient id="chip" x2="0" y2="1"><stop stop-color="#f9fff1"/><stop offset="1" stop-color="#bad390"/></linearGradient>
-  <g id="token">
-   <path d="M-31 0v8a31 14 0 0 0 62 0V0Z" fill="#7a9c41" stroke="#3b6120"/>
-   <path d="M-26 8v7m4 -5v7m5 -5v7m5 -6v7m5 -6v7m5 -7v7m5 -7v7m5 -8v7m5 -8v7m5 -9v7m5 -9v7m4 -11v7" stroke="#cfdfac" fill="none"/>
-   <ellipse rx="31" ry="14" fill="#e2efc5" stroke="#436629"/>
-   <ellipse rx="26" ry="11" fill="#c4db92" stroke="#76953e"/>
-   <path d="M-13 -6 -6 6 0 -6 6 6 13 -6M-15 -1H15M-15 2H15" stroke="#547322" stroke-width="1.65" fill="none"/>
-  </g>
+  <linearGradient id="spine" x2=".8" y2=".6"><stop stop-color="#1a528d"/><stop offset="1" stop-color="#052f6b"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#eef7fb"/><stop offset="1" stop-color="#c7deec"/></linearGradient>
  </defs>
- <path d="M35 266 184 333 390 264 323 214 155 228Z" fill="#284d76" opacity=".22" style="filter:blur(9px)"/>
- <g transform="matrix(1 .29 0 1 73 10)" stroke="#15375f" stroke-linejoin="round">
-  <rect x="14" width="170" height="259" rx="20" fill="url(#edge)" stroke-width="1.5"/>
-  <path d="M8 15 21 5Q27 0 36 0H164Q180 0 184 17V240Q184 250 175 256L161 267 151 23Z" fill="url(#edge)" stroke-width="1.3"/>
-  <path d="M170 248V37Q169 20 151 18L15 17M178 33V229" fill="none" stroke="white"/>
-  <path d="M172 68l8 -5v34l-8 5Z" fill="#6081a8"/>
-  <path d="M171 38l13 -10M171 222l13 -10" fill="none" stroke-width="2"/>
-  <rect y="11" width="170" height="259" rx="21" fill="#0b2951" stroke-width="2"/>
-  <rect x="3" y="14" width="164" height="253" rx="19" fill="none" stroke="#6d92bc"/>
-  <rect x="8" y="19" width="154" height="242" rx="15" fill="url(#glass)"/>
-  <rect x="62" y="26" width="46" height="10" rx="5" fill="#0c2a55"/>
-  <circle cx="100" cy="31" r="2.3" fill="#5980ab"/>
-  <path d="M23 35v-2m4 2v-4m4 4v-6m4 6v-8" stroke-width="2.3"/>
-  <rect x="132" y="29" width="14" height="7" fill="#78a22f" rx="2"/>
-  <path d="M149 31v3" stroke-width="1.5"/>
-  <path d="M18 49H152M18 192H152M18 219H152" stroke="#c7d7e7"/>
-  <circle cx="85" cy="81" r="22" fill="#dfeaca" stroke="#92af56"/>
-  <path d="M75 68h16l6 6v19H75Z" fill="#fff" stroke="#497229" stroke-width="1.3"/>
-  <path d="M91 68v7h6M79 78h13m-13 5h13m-13 5h8" fill="none" stroke="#608329" stroke-width="1.4"/>
-  <g stroke="none" fill="#103669" text-anchor="middle">
-   <text x="85" y="125" font-size="14" font-weight="bold" class="request">환불 신청</text>
-   <text x="85" y="125" font-size="14" font-weight="bold" class="deposit">환불 입금</text>
-   <text class="amount" x="84" y="147" font-size="20" font-weight="bold">₩1,000,000</text>
+ <g transform="rotate(6 207 156)">
+  <rect x="74" y="46" width="278" height="222" rx="9" fill="#7994b1" opacity=".19"/>
+  <rect x="72" y="39" width="278" height="222" rx="9" fill="url(#spine)" stroke="#0c3972"/>
+  <path d="M89 47v207m6-207v207" stroke="#5782ad" fill="none"/>
+  <rect x="344" y="70" width="21" height="48" rx="4" fill="#81a83c"/>
+  <path d="M348 84h11m-11 8h11m-11 8h11" stroke="white" stroke-width="1.8"/>
+ </g>
+ <g transform="rotate(-6 196 150)">
+  <rect x="55" y="37" width="269" height="224" rx="7" fill="#b8c9da" stroke="#7493b6"/>
+  <rect x="51" y="32" width="269" height="224" rx="7" fill="white" stroke="#8ba7c5"/>
+  <path fill="#06357a" d="M51 39q0-7 7-7h255q7 0 7 7v32H51Z"/>
+  <text x="70" y="57" fill="#fff" font-weight="700" font-size="14" letter-spacing="2">WILDLIFE  /  ARCHIVE</text>
+  <path d="M279 32v57l12-9 12 9V32Z" fill="#81aa37"/>
+  <rect x="67" y="83" width="200" height="92" fill="url(#sea)" rx="4"/>
+  <g fill="none" stroke="#8bb3ce" stroke-linecap="round"><path d="M80 156h119m-54 8h102M79 119h30m44-25h44M90 165h28"/></g>
+  <path fill="#10477e" d="M84 133c15-25 52-28 78-16 22 11 44 17 58-2-10-2-14-12-16-21 10 1 20 6 23 13 8-8 18-9 29-6-9 12-15 16-26 17-7 19-26 30-55 30-23 0-32-5-46-5-23 0-42-1-45-10Z"/>
+  <path fill="#729bc0" d="M84 133q28 6 51 1c25-5 29 11 54 13-20 11-56 8-82 1q-21-7-23-15Z"/>
+  <path d="M90 136q10 9 28 10m-18-8q13 9 28 9m-13-10q9 7 20 9" stroke="#cee2ee" fill="none"/>
+  <path d="M143 135q9 26 40 23-13-13-22-25Z" fill="#06357a"/>
+  <circle cx="124" cy="126" r="2.4" fill="white"/>
+  <g stroke="#6795b8" stroke-width="2" fill="none" stroke-linecap="round"><path d="M126 104q-3-14-15-11m19 10q3-12 10-11"/></g>
+  <g font-size="16" fill="#06357a" font-weight="bold">
+   <g class="focus37"><rect x="67" y="183" width="237" height="28" rx="3" fill="#e3efc8"/><text x="76" y="203">1937</text><text x="143" y="203">고래 사냥 금지</text></g>
+   <g class="focus40"><rect x="67" y="215" width="237" height="28" rx="3" fill="#e3efc8"/><text x="76" y="235">1940</text><text x="143" y="235">흰머리수리 보호법</text></g>
   </g>
-  <path d="M49 166h72M65 173h40M22 203h42m-42 6h21M22 231h34m-34 6h24" stroke="#99afc7" stroke-width="3"/>
-  <path d="M63 254h46" stroke-linecap="round" stroke-width="3"/>
  </g>
- <g transform="matrix(1 -.32 0 1 214 217)" stroke="#123966" stroke-linejoin="round">
-  <rect x="-6" y="-6" width="182" height="113" rx="11" fill="#8da7c9" stroke-width="1.5"/>
-  <rect width="182" height="113" rx="10" fill="url(#blue)" stroke-width="1.5"/>
-  <path d="M5 3H171Q179 3 179 12V101" stroke="#89a9cc" fill="none"/>
-  <path d="M109 112 152 1H172Q180 1 181 11V25L148 112Z" fill="#3d6da2" stroke="none" opacity=".7"/>
-  <path d="M154 112 181 40V66L164 112Z" fill="#9bbd4c" stroke="none"/>
-  <path d="M15 16h38m-38 5h22" stroke="#bfd4f0" stroke-width="2.4"/>
-  <rect x="16" y="35" width="32" height="25" rx="5" fill="url(#chip)" stroke="#6b873c"/>
-  <path d="M16 43h11l3 -3v-5m5 0v5l3 3h10M16 52h11l3 3v5m5 0v-5l3 -3h10M27 43v9m11 -9v9" fill="none" stroke="#708c3c"/>
-  <path d="M56 44q3 4 0 8m4 -11q6 7 0 14m4 -17q9 10 0 20" fill="none" stroke="#f1f8ff" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M18 77h23m9 0h23m9 0h23m9 0h23" stroke="#e0ebfc" stroke-width="4.5" stroke-dasharray="3 3"/>
-  <path d="M17 94h40m9 0h13" stroke="#a3bddc" stroke-width="3.5"/>
-  <circle cx="151" cy="91" r="10" stroke="none" fill="#9cbc53"/><circle cx="162" cy="91" r="10" stroke="none" fill="#d9eab3" opacity=".87"/>
+ <g transform="translate(344 165) rotate(13) scale(.94)">
+  <rect x="-10" y="35" width="20" height="81" rx="9" fill="#052f6b"/><rect x="-7" y="54" width="3" height="54" rx="2" fill="#4274a9"/>
+  <rect x="-12" y="40" width="24" height="12" rx="2" fill="#78a22f"/>
+  <circle r="44" fill="#f8fcff" stroke="#052f6b" stroke-width="7"/>
+  <circle r="36" fill="none" stroke="#9ab9d8" stroke-width="1.4"/>
+  <g transform="rotate(-34)" text-anchor="middle" font-size="45" font-weight="bold" fill="#06357a"><text class="unknown" y="16">?</text><path class="known" d="M-18 0l12 13 25-28" fill="none" stroke="#648e23" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
  </g>
- <use href="#token" x="67" y="282"/><use href="#token" x="67" y="272"/><use href="#token" x="67" y="262"/><use href="#token" x="116" y="295"/>
 </svg>
 </div>
 </a>
 
 <section id="archive" aria-label="글 목록">
 <header><h2>글 목록 <small id="count" aria-live="polite">18편</small></h2><div class="filters" role="group" aria-label="주제 선택"><button value="" aria-pressed="true">전체</button><button value="AI 평가 방법론" aria-pressed="false">AI 평가 방법론</button><button value="논문 리뷰" aria-pressed="false">논문 리뷰</button><button value="알고리즘" aria-pressed="false">알고리즘</button></div></header>
-<ul id="articles"><li data-group="AI 평가 방법론"><a href="/ai-evaluation/squad-2/" data-old=""><span>AI 평가 방법론 · 03</span><b>100만 원을 정말 돌려받았을까?</b><svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
+<ul id="articles"><li data-group="AI 평가 방법론"><a href="/ai-evaluation/squad-2/" data-old=""><span>AI 평가 방법론 · 03</span><b>답을 비워야 맞히는 독해 문제</b><svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
-<li data-group="AI 평가 방법론"><a href="/ai-evaluation/lost-in-the-middle/" data-old=""><span>AI 평가 방법론 · 02</span><b>입금 기록이 중간에 있으면 AI가 놓칠까?</b><svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
+<li data-group="AI 평가 방법론"><a href="/ai-evaluation/lost-in-the-middle/" data-old=""><span>AI 평가 방법론 · 02</span><b>뢴트겐의 이름을 문서 한가운데 놓으면</b><svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
-<li data-group="AI 평가 방법론"><a href="/ai-evaluation/checklist/" data-old=""><span>AI 평가 방법론 · 01</span><b>두 번 다 ‘입금 완료’라면 믿어도 될까?</b><svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
+<li data-group="AI 평가 방법론"><a href="/ai-evaluation/checklist/" data-old=""><span>AI 평가 방법론 · 01</span><b>목적지를 바꿨더니 감성 판정이 달라졌다</b><svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></li>
 <li data-group="논문 리뷰"><a href="/papers/rag-survey/" data-old="/page/blog.html?post=/blog/papers/396a0fadeb4cd40f"><span>논문 리뷰</span><b>RAG가 엉뚱한 답을 내놓으면 어디부터 살펴볼까?</b><svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></li>

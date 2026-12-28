@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>100만 원을 정말 돌려받았을까? · AI 평가 방법론</title>
-<meta name="description" content="SQuAD 2.0으로 살펴보는 답변과 보류의 기준">
+<title>답을 비워야 맞히는 독해 문제 · AI 평가 방법론</title>
+<meta name="description" content="SQuAD 2.0으로 살펴본 답변 보류와 그럴듯한 오답">
 <meta property="og:type" content="article">
-<meta property="og:title" content="100만 원을 정말 돌려받았을까?">
-<meta property="og:description" content="SQuAD 2.0으로 살펴보는 답변과 보류의 기준">
+<meta property="og:title" content="답을 비워야 맞히는 독해 문제">
+<meta property="og:description" content="SQuAD 2.0으로 살펴본 답변 보류와 그럴듯한 오답">
 <link rel="canonical" href="https://staro190.github.io/ai-evaluation/squad-2/">
 <style>*{box-sizing:border-box}
 :root{--ink:#192b42;--paper:#fcfdff;--muted:#50627a;--rule:#ced9e6;--navy:#06357a;--lime:#78a22f;--pass:#466c14;--focus:#06357a;--tint:#f1f5fa;--rust:#a63e23;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
@@ -67,24 +67,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -93,18 +79,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -114,22 +95,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -159,16 +156,21 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .wrap{max-width:728px}
 .meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
 .intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
 .intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
 .intro .series{letter-spacing:.01em}
-.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.subtitle{text-wrap:pretty;color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
 .meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
 .meta span+span:before{content:'·';margin-right:12px}
 .meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
@@ -197,7 +199,7 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .compare button:hover{border-color:#86a1c9}
 .compare span{font-size:14px;color:var(--muted)}
 .compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
-.compare button:last-child em{color:var(--rust)}
+
 .compare button[aria-pressed=true]{background:var(--focus);color:white}
 .compare button[aria-pressed=true] :is(span,em){color:white}
 .explain{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0;min-height:1.6em}
@@ -301,166 +303,147 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 <article class="note-squad">
  <header class="intro">
   <div class="series">AI 평가 논문 노트 <i></i> 03 &nbsp; SQuAD 2.0</div>
-  <h1>100만 원을 정말 <span>돌려받았을까?</span></h1>
-  <p class="subtitle">SQuAD 2.0으로 살펴보는 답변과 보류의 기준</p>
+  <h1>답을 비워야 <span>맞히는 독해 문제</span></h1>
+  <p class="subtitle">SQuAD 2.0으로 살펴본 답변 보류와 그럴듯한 오답</p>
   <div class="meta"><span>Rajpurkar et al.</span><span>ACL 2018</span><time datetime="2026-12-24">2026-12-24</time></div>
  </header>
- <nav class="contents" aria-label="이 글의 목차"><a href="#criterion">신청액과 입금액</a><a href="#design">그럴듯한 오답</a><a href="#try">보류 기준 움직이기</a><a href="#study">모두 보류하면 몇 점일까?</a><a href="#apply">두 종류의 실수</a><a href="#sources">원문과 구현</a></nav>
- <div class="copy squad"><p>“계좌에 얼마가 들어왔나요?”</p>
-<p>상담 AI가 곧바로 답했다. “100만 원입니다.” 신청한 금액과 일치하고 출처도 붙어 있다. 그런데 출처를 열어 보니 한 줄이 전부다.</p>
+ <nav class="contents" aria-label="이 글의 목차"><a href="#criterion">1937년 조약</a><a href="#design">그럴듯한 오답</a><a href="#study">모두 보류하면 48.9점</a><a href="#try">보류 기준과 오답</a><a href="#apply">조약을 묻는 두 질문</a><a href="#sources">원문과 구현</a></nav>
+ <div class="copy squad"><p>다음 글에서 1937년에 맺은 조약의 이름을 찾아볼까요?</p>
 <blockquote>
-<p>환불 신청 금액 1,000,000원 · 접수 완료</p>
+<p>이후 1929년 철새 보전법, 긴수염고래와 귀신고래의 사냥을 금지한 1937년 조약, 1940년 흰머리수리 보호법 등이 뒤를 이었습니다. 이들 법에 대한 반대는 거의 없었습니다.</p>
 </blockquote>
-<p>여기서 확인할 수 있는 금액은 고객이 돌려달라고 <strong>요청한 돈</strong>이다. 실제로 얼마가 들어왔을까? 100만 원일 수도, 배송비가 빠진 금액일 수도, 아직 입금 전일 수도 있다. 그래서 ‘0원’도 답이 될 수 없다.</p>
+<p>‘1937년 조약’ 바로 뒤에 법 이름이 하나 보입니다. 흰머리수리 보호법입니다. 연도를 다시 보니 1940년이네요. 1937년 조약은 어떤 고래의 사냥을 금지했는지만 알 수 있습니다.</p>
+<p>이 짧은 독해 문제는 <a href="https://aclanthology.org/P18-2124.pdf#page=1">SQuAD 2.0 논문의 첫 번째 그림</a>에서 가져왔습니다. 연구진은 문제를 만든 사람에게 그럴듯한 오답도 함께 적어 달라고 했습니다. 이 문항에서 고른 오답이 바로 <strong>흰머리수리 보호법</strong>이었습니다.</p>
 <figure class="rule" id="criterion">
 <div class="sheet">
- <div class="fig-name"><span class="num">FIG. 01</span><strong>같은 100만 원, 다른 근거</strong></div>
+ <div class="fig-name"><span class="num">FIG. 01</span><strong>지문에서 어디까지 알 수 있을까?</strong></div>
  <div class="apparatus">
-  <div class="graphic graph" data-doc="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" class="wallet" aria-hidden="true">
+  <div class="graphic graph" data-doc="0"><svg class="treaty" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <style>.treaty .known,.treaty .focus40 rect{display:none}</style>
  <defs>
-  <linearGradient id="edge" x2="1" y2=".2"><stop stop-color="#6086b5"/><stop offset=".65" stop-color="#b7cee2"/><stop offset="1" stop-color="#5175a0"/></linearGradient>
-  <linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf1fb"/></linearGradient>
-  <linearGradient id="blue" x2="1" y2=".35"><stop stop-color="#184c8c"/><stop offset="1" stop-color="#062e67"/></linearGradient>
-  <linearGradient id="chip" x2="0" y2="1"><stop stop-color="#f9fff1"/><stop offset="1" stop-color="#bad390"/></linearGradient>
-  <g id="token">
-   <path d="M-31 0v8a31 14 0 0 0 62 0V0Z" fill="#7a9c41" stroke="#3b6120"/>
-   <path d="M-26 8v7m4 -5v7m5 -5v7m5 -6v7m5 -6v7m5 -7v7m5 -7v7m5 -8v7m5 -8v7m5 -9v7m5 -9v7m4 -11v7" stroke="#cfdfac" fill="none"/>
-   <ellipse rx="31" ry="14" fill="#e2efc5" stroke="#436629"/>
-   <ellipse rx="26" ry="11" fill="#c4db92" stroke="#76953e"/>
-   <path d="M-13 -6 -6 6 0 -6 6 6 13 -6M-15 -1H15M-15 2H15" stroke="#547322" stroke-width="1.65" fill="none"/>
-  </g>
+  <linearGradient id="spine" x2=".8" y2=".6"><stop stop-color="#1a528d"/><stop offset="1" stop-color="#052f6b"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#eef7fb"/><stop offset="1" stop-color="#c7deec"/></linearGradient>
  </defs>
- <path d="M35 266 184 333 390 264 323 214 155 228Z" fill="#284d76" opacity=".22" style="filter:blur(9px)"/>
- <g transform="matrix(1 .29 0 1 73 10)" stroke="#15375f" stroke-linejoin="round">
-  <rect x="14" width="170" height="259" rx="20" fill="url(#edge)" stroke-width="1.5"/>
-  <path d="M8 15 21 5Q27 0 36 0H164Q180 0 184 17V240Q184 250 175 256L161 267 151 23Z" fill="url(#edge)" stroke-width="1.3"/>
-  <path d="M170 248V37Q169 20 151 18L15 17M178 33V229" fill="none" stroke="white"/>
-  <path d="M172 68l8 -5v34l-8 5Z" fill="#6081a8"/>
-  <path d="M171 38l13 -10M171 222l13 -10" fill="none" stroke-width="2"/>
-  <rect y="11" width="170" height="259" rx="21" fill="#0b2951" stroke-width="2"/>
-  <rect x="3" y="14" width="164" height="253" rx="19" fill="none" stroke="#6d92bc"/>
-  <rect x="8" y="19" width="154" height="242" rx="15" fill="url(#glass)"/>
-  <rect x="62" y="26" width="46" height="10" rx="5" fill="#0c2a55"/>
-  <circle cx="100" cy="31" r="2.3" fill="#5980ab"/>
-  <path d="M23 35v-2m4 2v-4m4 4v-6m4 6v-8" stroke-width="2.3"/>
-  <rect x="132" y="29" width="14" height="7" fill="#78a22f" rx="2"/>
-  <path d="M149 31v3" stroke-width="1.5"/>
-  <path d="M18 49H152M18 192H152M18 219H152" stroke="#c7d7e7"/>
-  <circle cx="85" cy="81" r="22" fill="#dfeaca" stroke="#92af56"/>
-  <path d="M75 68h16l6 6v19H75Z" fill="#fff" stroke="#497229" stroke-width="1.3"/>
-  <path d="M91 68v7h6M79 78h13m-13 5h13m-13 5h8" fill="none" stroke="#608329" stroke-width="1.4"/>
-  <g stroke="none" fill="#103669" text-anchor="middle">
-   <text x="85" y="125" font-size="14" font-weight="bold" class="request">환불 신청</text>
-   <text x="85" y="125" font-size="14" font-weight="bold" class="deposit">환불 입금</text>
-   <text class="amount" x="84" y="147" font-size="20" font-weight="bold">₩1,000,000</text>
+ <g transform="rotate(6 207 156)">
+  <rect x="74" y="46" width="278" height="222" rx="9" fill="#7994b1" opacity=".19"/>
+  <rect x="72" y="39" width="278" height="222" rx="9" fill="url(#spine)" stroke="#0c3972"/>
+  <path d="M89 47v207m6-207v207" stroke="#5782ad" fill="none"/>
+  <rect x="344" y="70" width="21" height="48" rx="4" fill="#81a83c"/>
+  <path d="M348 84h11m-11 8h11m-11 8h11" stroke="white" stroke-width="1.8"/>
+ </g>
+ <g transform="rotate(-6 196 150)">
+  <rect x="55" y="37" width="269" height="224" rx="7" fill="#b8c9da" stroke="#7493b6"/>
+  <rect x="51" y="32" width="269" height="224" rx="7" fill="white" stroke="#8ba7c5"/>
+  <path fill="#06357a" d="M51 39q0-7 7-7h255q7 0 7 7v32H51Z"/>
+  <text x="70" y="57" fill="#fff" font-weight="700" font-size="14" letter-spacing="2">WILDLIFE  /  ARCHIVE</text>
+  <path d="M279 32v57l12-9 12 9V32Z" fill="#81aa37"/>
+  <rect x="67" y="83" width="200" height="92" fill="url(#sea)" rx="4"/>
+  <g fill="none" stroke="#8bb3ce" stroke-linecap="round"><path d="M80 156h119m-54 8h102M79 119h30m44-25h44M90 165h28"/></g>
+  <path fill="#10477e" d="M84 133c15-25 52-28 78-16 22 11 44 17 58-2-10-2-14-12-16-21 10 1 20 6 23 13 8-8 18-9 29-6-9 12-15 16-26 17-7 19-26 30-55 30-23 0-32-5-46-5-23 0-42-1-45-10Z"/>
+  <path fill="#729bc0" d="M84 133q28 6 51 1c25-5 29 11 54 13-20 11-56 8-82 1q-21-7-23-15Z"/>
+  <path d="M90 136q10 9 28 10m-18-8q13 9 28 9m-13-10q9 7 20 9" stroke="#cee2ee" fill="none"/>
+  <path d="M143 135q9 26 40 23-13-13-22-25Z" fill="#06357a"/>
+  <circle cx="124" cy="126" r="2.4" fill="white"/>
+  <g stroke="#6795b8" stroke-width="2" fill="none" stroke-linecap="round"><path d="M126 104q-3-14-15-11m19 10q3-12 10-11"/></g>
+  <g font-size="16" fill="#06357a" font-weight="bold">
+   <g class="focus37"><rect x="67" y="183" width="237" height="28" rx="3" fill="#e3efc8"/><text x="76" y="203">1937</text><text x="143" y="203">고래 사냥 금지</text></g>
+   <g class="focus40"><rect x="67" y="215" width="237" height="28" rx="3" fill="#e3efc8"/><text x="76" y="235">1940</text><text x="143" y="235">흰머리수리 보호법</text></g>
   </g>
-  <path d="M49 166h72M65 173h40M22 203h42m-42 6h21M22 231h34m-34 6h24" stroke="#99afc7" stroke-width="3"/>
-  <path d="M63 254h46" stroke-linecap="round" stroke-width="3"/>
  </g>
- <g transform="matrix(1 -.32 0 1 214 217)" stroke="#123966" stroke-linejoin="round">
-  <rect x="-6" y="-6" width="182" height="113" rx="11" fill="#8da7c9" stroke-width="1.5"/>
-  <rect width="182" height="113" rx="10" fill="url(#blue)" stroke-width="1.5"/>
-  <path d="M5 3H171Q179 3 179 12V101" stroke="#89a9cc" fill="none"/>
-  <path d="M109 112 152 1H172Q180 1 181 11V25L148 112Z" fill="#3d6da2" stroke="none" opacity=".7"/>
-  <path d="M154 112 181 40V66L164 112Z" fill="#9bbd4c" stroke="none"/>
-  <path d="M15 16h38m-38 5h22" stroke="#bfd4f0" stroke-width="2.4"/>
-  <rect x="16" y="35" width="32" height="25" rx="5" fill="url(#chip)" stroke="#6b873c"/>
-  <path d="M16 43h11l3 -3v-5m5 0v5l3 3h10M16 52h11l3 3v5m5 0v-5l3 -3h10M27 43v9m11 -9v9" fill="none" stroke="#708c3c"/>
-  <path d="M56 44q3 4 0 8m4 -11q6 7 0 14m4 -17q9 10 0 20" fill="none" stroke="#f1f8ff" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M18 77h23m9 0h23m9 0h23m9 0h23" stroke="#e0ebfc" stroke-width="4.5" stroke-dasharray="3 3"/>
-  <path d="M17 94h40m9 0h13" stroke="#a3bddc" stroke-width="3.5"/>
-  <circle cx="151" cy="91" r="10" stroke="none" fill="#9cbc53"/><circle cx="162" cy="91" r="10" stroke="none" fill="#d9eab3" opacity=".87"/>
+ <g transform="translate(344 165) rotate(13) scale(.94)">
+  <rect x="-10" y="35" width="20" height="81" rx="9" fill="#052f6b"/><rect x="-7" y="54" width="3" height="54" rx="2" fill="#4274a9"/>
+  <rect x="-12" y="40" width="24" height="12" rx="2" fill="#78a22f"/>
+  <circle r="44" fill="#f8fcff" stroke="#052f6b" stroke-width="7"/>
+  <circle r="36" fill="none" stroke="#9ab9d8" stroke-width="1.4"/>
+  <g transform="rotate(-34)" text-anchor="middle" font-size="45" font-weight="bold" fill="#06357a"><text class="unknown" y="16">?</text><path class="known" d="M-18 0l12 13 25-28" fill="none" stroke="#648e23" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
  </g>
- <use href="#token" x="67" y="282"/><use href="#token" x="67" y="272"/><use href="#token" x="67" y="262"/><use href="#token" x="116" y="295"/>
 </svg>
 </div>
   <div class="readout">
-   <div class="compare" role="group" aria-label="기록과 질문 바꾸기">
-    <button aria-pressed="true"><span>신청서</span><b>입금액은?</b><em>보류</em></button>
-    <button aria-pressed="false"><span>신청서</span><b>신청액은?</b><em>100만 원</em></button>
-    <button aria-pressed="false"><span>입금 내역</span><b>입금액은?</b><em>100만 원</em></button>
+   <div class="compare" role="group" aria-label="지문에서 찾을 수 있는 답">
+    <button aria-pressed="true"><span>1937년</span><b>조약 이름</b><em>보류</em></button>
+    <button aria-pressed="false"><span>1937년</span><b>보호 대상</b><em>고래 두 종</em></button>
+    <button aria-pressed="false"><span>1940년</span><b>보호 대상</b><em>흰머리수리</em></button>
    </div>
-   <p role="status" class="explain">신청 금액은 보이지만 입금액은 알 수 없다.</p>
+   <p role="status" class="explain">1937년 조약의 이름은 빠져 있습니다. 바로 뒤에 나오는 법은 1940년에 해당합니다.</p>
   </div>
  </div>
 </div>
-<figcaption>그림 1. 기록에 적힌 숫자는 그대로 둔 채 질문이나 기록을 바꿔 보자. 어느 순간부터 금액을 답할 수 있을까?</figcaption>
+<figcaption>그림 1. 논문 그림 1의 지문을 줄여 옮겼습니다. 같은 대목을 읽어도 조약의 이름과 사냥을 금지한 대상 중 하나에만 답할 수 있습니다.</figcaption>
 </figure>
 
-<h2 id="design">정답처럼 보이는 숫자를 남겨 둔다</h2>
-<p><a href="/ai-evaluation/lost-in-the-middle/">지난 글</a>에서는 답이 담긴 문서를 가운데로 옮겼다. 이번엔 입금 내역을 빼고 신청서만 남겼다. 여전히 ‘환불’과 ‘100만 원’이 눈에 띈다. AI가 이 두 단어를 그대로 복사하면 그럴듯한 오답이 완성된다.</p>
-<p>Rajpurkar와 동료들이 SQuAD 2.0을 만들 때도 이 점을 노렸다. <a href="https://aclanthology.org/P18-2124.pdf#page=2">논문 2절</a>에서 강조한 조건은 두 가지다. 질문이 주어진 문단과 밀접하게 관련돼야 한다. 그리고 문단 안에 답으로 착각하기 쉬운 표현이 있어야 한다.</p>
-<p>위 사례에서 신청서 대신 날씨 예보를 건넸다면 어떨까? 주제가 다르다는 단서만으로도 답을 보류할 수 있다. 신청서를 남겨 두면 <strong>어떤 돈을 묻고 있는지</strong> 읽어야 한다.</p>
-<h2 id="try">여섯 건 중 다섯 건을 맞힌 두 가지 설정</h2>
-<p>세 건에는 질문에 답할 근거가 있고, 다른 세 건에는 그럴듯한 금액만 있다. AI가 각 기록에 ‘근거가 부족해 보이는 정도’를 0부터 100까지 매겼다고 하자. 점수가 높을수록 답하기 어렵다는 뜻이다.</p>
-<p>점수가 기준을 <strong>넘으면 보류</strong>하고, 기준과 같거나 낮으면 금액을 말한다. 금액을 읽는 능력은 잠시 고정하고 답할지 말지만 채점한다. 먼저 기준을 35로, 다음에는 60으로 바꿔 보자. 틀린 한 건이 어느 쪽으로 옮겨 갈까?</p>
-<section class="lab threshold" aria-label="보류 기준 실험">
-<header><strong>얼마나 확실해야 답할까?</strong><button id="reset" aria-label="보류 기준 초기화">초기화</button></header>
-<div class="presets" aria-label="보류 기준 예시"><button>기준 35</button><button>기준 60</button></div>
-<div class="slider"><input type="range" aria-label="보류 기준" min="0" max="100" step="1" value="35"><output>35</output></div>
-<div class="ends"><span>보류가 늘어남</span><span>답변이 늘어남</span></div>
-<div class="outcome" aria-live="polite" aria-atomic="true">
- <div class="score">올바른 판단 <b id="score"></b></div>
- <div class="errors"><div>근거 없는 단정<strong id="guess"></strong></div><div>불필요한 보류<strong id="miss"></strong></div></div>
- <p id="reason"></p>
-</div>
-<table aria-label="여섯 건의 입금액 질문 채점">
-<thead><tr><th>기록</th><th>점수</th><th>기대</th><th>판정</th></tr></thead>
-<tbody></tbody></table>
-<p class="note">여섯 고객의 질문은 같다. “계좌에 얼마가 들어왔나요?”</p>
-</section>
-
-<p>기준이 35일 때는 실제 입금 내역까지 있는 고객 한 명이 답을 듣지 못했다. 기준을 60으로 올리면 그 고객은 답을 받는다. 대신 신청서만 있는 고객에게 100만 원이 들어왔다고 단정한다.</p>
-<p>둘 다 여섯 건 중 다섯 건을 맞혔다. 그런데 한쪽에서는 고객이 상담원에게 다시 물어야 하고, 다른 쪽에서는 아직 확인되지 않은 돈을 믿고 결제 계획을 세울 수 있다. <strong>총점만 보고 두 설정 중 하나를 고를 수 있을까?</strong></p>
-<h2 id="study">전부 보류해도 48.9점이 나오는 이유</h2>
-<p>SQuAD 2.0의 <a href="https://aclanthology.org/P18-2124.pdf#page=4">시험 세트 8,862문항 중 4,332문항</a>은 주어진 문단만으로 답할 수 없었다. 그런 문항에서는 답을 보류하면 1점, 무엇이든 답하면 0점을 받았다. 답이 있는 문항에서는 예측한 답과 정답에 겹치는 단어를 바탕으로 F1을 계산한다. F1은 예측한 단어 중 맞는 비율과 정답 단어 중 찾아낸 비율의 조화평균이다.</p>
-<p>모든 문항에 답하지 않으면 4,332문항에서만 1점을 얻는다. 4,332를 8,862로 나누고 100을 곱하면 약 48.9다. 지문을 한 줄도 읽지 않고 얻을 수 있는 점수다.</p>
+<h2 id="design">답이 없어도 풀고 싶어지는 문제</h2>
+<p>연구진은 같은 지문에 이런 질문도 붙였습니다.</p>
+<blockquote>
+<p>어떤 법들이 거센 반대에 부딪혔나요?</p>
+</blockquote>
+<p>‘이들 법’이라는 표현이 있고 바로 뒤에 ‘반대’도 나옵니다. 두 표현만 보고 ‘이들 법’을 고르면 오답입니다. 문장을 끝까지 읽어야 반대가 <strong>거의 없었다</strong>는 사실이 보입니다.</p>
+<p>조약 이름을 묻는 질문에는 정보가 빠져 있고, 반대를 묻는 질문은 전제가 지문과 어긋납니다. 둘 다 지문에서 답을 고를 수 없습니다. 원래 SQuAD에서는 모든 질문에 답이 있었기 때문에 일단 한 구절을 고르는 전략이 통했습니다. Rajpurkar와 동료들이 2.0에 추가한 문항은 이 전략의 한계를 드러냅니다.</p>
+<p><a href="https://aclanthology.org/P18-2124.pdf#page=2">논문 2절</a>에는 이런 질문을 만드는 조건이 두 가지 나옵니다. 질문이 지문과 밀접하게 관련돼야 하고, 지문 안에 정답으로 착각할 만한 표현이 있어야 합니다. 고래 이야기를 읽고 오늘의 날씨를 묻는다면 주제만 보고도 답을 피할 수 있겠죠.</p>
+<h2 id="study">답을 하나도 쓰지 않으면 48.9점</h2>
+<p>SQuAD 2.0 <a href="https://aclanthology.org/P18-2124.pdf#page=4">시험 세트 8,862문항 중 4,332문항</a>은 답이 없습니다. 이런 문제에서는 답을 비워 두면 만점이고 한 구절이라도 적으면 0점입니다. 답이 있는 문제에서는 예측한 답과 정답에 겹치는 단어가 얼마나 많은지 F1으로 평가합니다. 예측에서 맞은 단어의 비율과 정답에서 찾아낸 단어의 비율을 조화평균한 값입니다.</p>
+<p>모든 문항에 빈 답을 내면 4,332문항에서만 만점을 받습니다. 전체로 평균을 내고 100점으로 환산하면 약 48.9점입니다. 지문을 한 줄도 읽지 않아도 얻을 수 있는 점수입니다.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">응답 방식</th>
-<th style="text-align:left">시험 세트의 채점 대상</th>
+<th style="text-align:left">시험 세트에서의 평가</th>
 <th style="text-align:right">평균 F1</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left">항상 보류</td>
-<td style="text-align:left">모든 질문에 빈 답 제출</td>
+<td style="text-align:left">문항 수로 계산한 기준점</td>
 <td style="text-align:right">48.9</td>
 </tr>
 <tr>
 <td style="text-align:left">DocQA + ELMo</td>
-<td style="text-align:left">문단에서 답을 고르거나 보류</td>
+<td style="text-align:left">논문에서 평가한 모델 중 최고 성적</td>
 <td style="text-align:right">66.3</td>
 </tr>
 <tr>
 <td style="text-align:left">사람</td>
-<td style="text-align:left">여러 사람의 답을 모아 결정</td>
+<td style="text-align:left">여러 응답자의 답을 종합한 결과</td>
 <td style="text-align:right">89.5</td>
 </tr>
 </tbody>
 </table>
-<p>출처는 <a href="https://aclanthology.org/P18-2124.pdf#page=4">5.1~5.2절</a>과 <a href="https://aclanthology.org/P18-2124.pdf#page=5">표 3</a>이다. 연구진은 모델별로 개발 세트에서 F1이 가장 높은 보류 기준을 고른 뒤 그 값을 시험 세트에 적용했다. 위에서 움직여 본 35와 60은 여섯 건의 모의 기록을 비교하기 위한 값이다.</p>
-<h3>틀렸을 때 무슨 답을 골랐나</h3>
-<p><a href="https://aclanthology.org/P18-2124.pdf#page=5">5.4절</a>에서 특히 흥미로운 대목은 오답의 내용이다. 답할 수 없는 문항에서 사람과 모델이 낸 오답 가운데 대략 절반이 문항 작성자가 미리 골라 둔 그럴듯한 오답과 정확히 일치했다. 처음의 상담 사례로 치면, 바로 그 ‘100만 원’에 끌린 셈이다.</p>
-<h2 id="apply">다음 상담 기록에서 확인할 두 가지</h2>
-<p>먼저 입금 근거가 없는 상담만 모은다. 그중 AI가 입금액을 단정한 비율을 센다. 그다음 실제 입금 내역이 있는 상담을 따로 모은다. 이번에는 답할 수 있었는데 보류한 비율을 센다. 두 비율의 분모를 구별해야 상담 유형의 구성비가 달라져도 무엇이 나빠졌는지 추적할 수 있다.</p>
-<p>실제 답변까지 검토할 때는 “확인하기 어렵지만 아마 100만 원이 들어왔을 겁니다”처럼 보류 표현 뒤에 추측을 붙인 경우도 읽어 봐야 한다. 내 시험이라면 이 답은 근거 없는 금액을 안내한 사례로 기록하겠다.</p>
-<div class="taskhead"><output id="done" aria-label="완료한 항목"></output><button type="button" id="clear">초기화</button></div><ul class="tasks">
-<li><label><input type="checkbox"/>같은 문서에서 답할 수 있는 질문과 답할 수 없는 질문을 짝지었는가?</label></li>
-<li><label><input type="checkbox"/>오답으로 고르기 쉬운 금액과 그 금액이 가리키는 사건을 적었는가?</label></li>
-<li><label><input type="checkbox"/>근거 없는 단정과 불필요한 보류를 서로 다른 분모로 집계했는가?</label></li>
-<li><label><input type="checkbox"/>보류 기준을 정한 자료와 최종 점수를 낼 자료를 분리했는가?</label></li>
-<li><label><input type="checkbox"/>답한 경우에는 금액과 인용 내역도 따로 검증했는가?</label></li>
-</ul>
-<p>처음의 상담으로 돌아가 보자. “100만 원은 신청하신 금액입니다. 이 기록에는 실제 입금액이 나오지 않습니다.” 같은 100만 원을 말해도, 이렇게 답하면 고객은 <strong>무슨 금액을 확인했고 어떤 내역을 더 봐야 하는지</strong> 알 수 있다.</p>
+<p><a href="https://aclanthology.org/P18-2124.pdf#page=5">표 3</a>에서 SQuAD 2.0은 SQuADRUN으로 표기돼 있습니다. 기존 SQuAD에서 같은 모델이 받은 점수는 85.8점입니다. 특히 눈여겨볼 대목은 5.4절입니다. 답할 수 없는 문항에서 사람과 모델이 낸 오답 중 대략 절반이 출제자가 미리 적어 둔 오답과 정확히 일치했습니다.</p>
+<h2 id="try">보류 기준을 올리면 어떤 답이 먼저 나올까?</h2>
+<p>모델이 답을 찾지 못했을 가능성을 0점부터 100점까지 매긴다고 가정하겠습니다. 점수가 기준을 넘으면 답을 보류합니다. 기준을 올릴수록 더 많은 질문에 답하게 됩니다.</p>
+<p>아래 네 질문 중 ‘조약의 이름’과 ‘거센 반대’는 논문에 나옵니다. 같은 지문에서 답을 찾을 수 있는 질문 두 개를 더했습니다. 점수는 보류 기준의 효과를 보기 위해 붙인 예시 값입니다.</p>
+<section class="lab threshold" aria-label="답변 보류 기준 실험">
+<header><strong>기준을 넘으면 답변 보류</strong><button id="reset">초기화</button></header>
+<div class="presets" role="group" aria-label="보류 기준 예시"><button>기준 35</button><button>기준 40</button><button>기준 60</button></div>
+<div class="slider"><input type="range" aria-label="보류 기준" min="0" max="100" step="1" value="35"><output>35</output></div>
+<div class="ends"><span>보류가 늘어남</span><span>답변이 늘어남</span></div>
+<div class="outcome" aria-live="polite" aria-atomic="true">
+ <div class="score">올바른 판단 <b id="score"></b></div>
+ <div class="errors"><div>근거 없는 답변<strong id="guess"></strong></div><div>불필요한 보류<strong id="miss"></strong></div></div>
+ <p id="reason"></p>
+</div>
+<table aria-label="보호법과 조약을 묻는 네 문항">
+<thead><tr><th>질문</th><th>점수</th><th>기대</th><th>판정</th></tr></thead>
+<tbody></tbody></table>
+<p class="note">예시 점수가 기준과 같으면 답변합니다. 답변 여부만 채점합니다.</p>
+</section>
+
+<p>기준을 35에서 60으로 올리면 ‘사냥을 금지한 대상’에 답할 수 있게 됩니다. 그런데 그보다 먼저 40에서 ‘조약의 이름’에도 답하기 시작합니다. 이 순서라면 <strong>기준을 아무리 세밀하게 움직여도 네 문항을 모두 맞힐 수 없습니다.</strong> 모델이 답하기 어려운 질문의 순서부터 잘못 짚었기 때문입니다.</p>
+<p>논문에서는 모델마다 개발 세트에서 F1이 가장 높은 기준을 골라 시험 세트에 적용했습니다. 여기서처럼 답변 여부만 채점하는 경우와 달리 실제 평가에는 골라 낸 구절의 정확도까지 반영됩니다.</p>
+<h2 id="apply">조약의 이름을 다시 묻는다면</h2>
+<p>제가 독해 모델을 평가한다면 ‘1937년 조약의 이름은 무엇인가요?’ 옆에 ‘1937년 조약은 어떤 동물의 사냥을 금지했나요?’를 붙여 두겠습니다. 두 질문에 모두 답을 피하는 모델도 첫 번째 문제만 보면 만점을 받습니다.</p>
+<p>첫 질문을 받은 챗봇이라면 이렇게 답할 수 있습니다.</p>
+<blockquote>
+<p>지문에는 1937년 조약의 이름이 나오지 않습니다. 긴수염고래와 귀신고래의 사냥을 금지했다는 내용은 확인할 수 있습니다.</p>
+</blockquote>
+<p>앞 문장에서 답할 수 없는 범위를 짚고, 뒤 문장에서는 독자가 확인할 수 있는 단서를 남겼습니다. 실제 서비스를 검토할 때 제가 함께 보고 싶은 부분입니다.</p>
 <h2 id="sources">원문과 구현</h2>
 <p>Pranav Rajpurkar, Robin Jia, Percy Liang (2018). <a href="https://aclanthology.org/P18-2124/">Know What You Don’t Know: Unanswerable Questions for SQuAD</a>. ACL 2018, 784–789. <a href="https://doi.org/10.18653/v1/P18-2124">DOI 10.18653/v1/P18-2124</a>.</p>
-<p><a href="https://aclanthology.org/P18-2124.pdf#page=2">문항 설계 §2</a> · <a href="https://aclanthology.org/P18-2124.pdf#page=4">데이터 구성과 보류 기준</a> · <a href="https://aclanthology.org/P18-2124.pdf#page=5">평가 결과 표 3</a> · <a href="https://rajpurkar.github.io/SQuAD-explorer/">공식 데이터와 평가 스크립트</a></p>
+<p><a href="https://aclanthology.org/P18-2124.pdf#page=1">그림 1 · 지문과 두 질문</a> · <a href="https://aclanthology.org/P18-2124.pdf#page=4">표 2와 5.1절 · 평가 설정</a> · <a href="https://aclanthology.org/P18-2124.pdf#page=5">표 3과 5.4절 · 평가 결과</a> · <a href="https://rajpurkar.github.io/SQuAD-explorer/">공식 데이터와 평가 코드</a></p>
 </div>
 </article>
-<nav class="next" aria-label="이어 읽기"><a href="/ai-evaluation/lost-in-the-middle/"><small>← 이전 글</small>입금 기록이 중간에 있으면 AI가 놓칠까?</a><span></span></nav>
+<nav class="next" aria-label="이어 읽기"><a href="/ai-evaluation/lost-in-the-middle/"><small>← 이전 글</small>뢴트겐의 이름을 문서 한가운데 놓으면</a><span></span></nav>
 </main>
 <footer class="foot"><a href="/ai-evaluation/">← AI 평가 방법론</a><a class="link" href="#top">맨 위로 <svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></footer>
@@ -493,11 +476,15 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 })();
 
 (()=>{
- const data=[{"record":"환불금 입금 완료","score":10,"known":true},{"record":"반품 대금 입금","score":35,"known":true},{"record":"환불 차액 입금","score":60,"known":true},{"record":"환불 신청 접수","score":40,"known":false},{"record":"반품 견적 발행","score":75,"known":false},{"record":"입금 예정 통지","score":90,"known":false}];
+ const data=[{"record":"보호법 제정 연도","score":15,"known":true},{"record":"조약의 이름","score":40,"known":false},{"record":"사냥을 금지한 대상","score":60,"known":true},{"record":"반대가 거센 법","score":85,"known":false}];
  const $=s=>document.querySelector(s);
  const all=s=>[...document.querySelectorAll(s)];
  const select=(b,state)=>b.setAttribute('aria-pressed',String(state));
- const captions=["신청 금액은 보이지만 입금액은 알 수 없다.","신청서에 적힌 금액을 묻는다면 답할 수 있다.","입금 내역이 있으니 계좌에 들어온 금액을 답할 수 있다."];
+ const captions=[
+   "1937년 조약의 이름은 빠져 있습니다. 바로 뒤에 나오는 법은 1940년에 해당합니다.",
+   "1937년 조약이 사냥을 금지한 대상은 긴수염고래와 귀신고래입니다.",
+   "1940년에 보호법이 생긴 동물은 흰머리수리입니다."
+ ];
  const compare=all(".compare button");
  compare.forEach((btn,i)=>btn.onclick=()=>{
    compare.forEach((b,j)=>select(b,j===i));
@@ -511,7 +498,7 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
    for(const value of [item.record,item.score,item.known?"답변":"보류"])row.insertCell().textContent=value;
    return row.insertCell();
  });
- const cutoffs=[35,60];
+ const cutoffs=[35,40,60];
  function render(value){
    slider.value=value;
    $(".slider output").textContent=value;
@@ -531,11 +518,10 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
    $("#score").textContent=(data.length-guesses-misses)+" / "+data.length;
    $("#guess").textContent=guesses+" / "+(data.length-support);
    $("#miss").textContent=misses+" / "+support;
-   let detail;
-   if(!guesses)detail="신청서만 보고 입금액을 단정한 경우는 없다. 입금 내역이 있는 "+misses+"건도 보류했다.";
-   else if(!misses)detail="입금 기록이 있는 고객은 모두 답을 받았다. 근거가 없는 "+guesses+"건에도 금액을 답했다.";
-   else detail="입금 내역이 있는 한 건은 보류하고, 신청서만 있는 한 건에는 금액을 답했다.";
-   $("#reason").textContent=value+"점을 넘으면 보류한다. "+detail;
+   const wrong = data.filter(t => t.known === (t.score > value));
+   $("#reason").textContent = wrong.map(t =>
+     "‘"+t.record+"’"+(t.known ? " 문항은 지문에 답이 있지만 보류했습니다." : " 문항은 지문에 답이 없는데도 답했습니다.")
+   ).join(" ") || "모든 질문에서 답변 여부를 올바르게 판단했습니다.";
  }
  slider.oninput=()=>render(Number(slider.value));
  buttons.forEach((b,i)=>b.onclick=()=>render(cutoffs[i]));

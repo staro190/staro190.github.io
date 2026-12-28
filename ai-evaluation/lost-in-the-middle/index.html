@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>입금 기록이 중간에 있으면 AI가 놓칠까? · AI 평가 방법론</title>
-<meta name="description" content="Lost in the Middle로 살펴보는 문서 순서와 답변 정확도">
+<title>뢴트겐의 이름을 문서 한가운데 놓으면 · AI 평가 방법론</title>
+<meta name="description" content="Lost in the Middle이 문서 순서와 길이를 따로 시험한 이유">
 <meta property="og:type" content="article">
-<meta property="og:title" content="입금 기록이 중간에 있으면 AI가 놓칠까?">
-<meta property="og:description" content="Lost in the Middle로 살펴보는 문서 순서와 답변 정확도">
+<meta property="og:title" content="뢴트겐의 이름을 문서 한가운데 놓으면">
+<meta property="og:description" content="Lost in the Middle이 문서 순서와 길이를 따로 시험한 이유">
 <link rel="canonical" href="https://staro190.github.io/ai-evaluation/lost-in-the-middle/">
 <style>*{box-sizing:border-box}
 :root{--ink:#192b42;--paper:#fcfdff;--muted:#50627a;--rule:#ced9e6;--navy:#06357a;--lime:#78a22f;--pass:#466c14;--focus:#06357a;--tint:#f1f5fa;--rust:#a63e23;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
@@ -67,24 +67,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -93,18 +79,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -114,22 +95,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -159,16 +156,21 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .wrap{max-width:728px}
 .meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
 .intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
 .intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
 .intro .series{letter-spacing:.01em}
-.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.subtitle{text-wrap:pretty;color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
 .meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
 .meta span+span:before{content:'·';margin-right:12px}
 .meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
@@ -197,7 +199,7 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .compare button:hover{border-color:#86a1c9}
 .compare span{font-size:14px;color:var(--muted)}
 .compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
-.compare button:last-child em{color:var(--rust)}
+
 .compare button[aria-pressed=true]{background:var(--focus);color:white}
 .compare button[aria-pressed=true] :is(span,em){color:white}
 .explain{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0;min-height:1.6em}
@@ -301,18 +303,19 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 <article class="note-middle">
  <header class="intro">
   <div class="series">AI 평가 논문 노트 <i></i> 02 &nbsp; LOST IN THE MIDDLE</div>
-  <h1>입금 기록이 중간에 있으면 <span>AI가 놓칠까?</span></h1>
-  <p class="subtitle">Lost in the Middle로 살펴보는 문서 순서와 답변 정확도</p>
+  <h1>뢴트겐의 이름을 <span>문서 한가운데 놓으면</span></h1>
+  <p class="subtitle">Lost in the Middle이 문서 순서와 길이를 따로 시험한 이유</p>
   <div class="meta"><span>Liu et al.</span><span>TACL 2024</span><time datetime="2026-12-23">2026-12-23</time></div>
  </header>
- <nav class="contents" aria-label="이 글의 목차"><a href="#criterion">입금 기록 옮기기</a><a href="#input">최종 입력 확인하기</a><a href="#try">여섯 문항 비교하기</a><a href="#study">논문의 실험 조건</a><a href="#apply">다음 시험의 기록</a><a href="#sources">원문과 구현</a></nav>
- <div class="copy middle"><p>상담원이 반품 건을 확인하려고 기록 다섯 건을 AI에 건넸다. “이 고객에게 환불금이 들어왔다는 기록이 있나요?” AI는 “네, 어제 오후 2시에 입금됐습니다”라고 답했다.</p>
-<p>이번에는 똑같은 기록을 다른 순서로 건넸다. 돌아온 답은 “입금된 내역을 찾을 수 없습니다.” 상담원이 이 답만 믿는다면 이미 끝난 환불 건을 다시 조사할지도 모른다. <strong>달라진 것은 입금 기록의 위치뿐이다.</strong></p>
+ <nav class="contents" aria-label="이 글의 목차"><a href="#criterion">수상자 명단의 위치</a><a href="#input">순서와 길이</a><a href="#try">위치별 정답률</a><a href="#study">비교 기준 두 가지</a><a href="#apply">남겨 둘 검색 기록</a><a href="#sources">원문과 구현</a></nav>
+ <div class="copy middle"><p>“첫 노벨 물리학상은 누가 받았나요?”</p>
+<p>검색 결과 세 건을 펼쳐 보니 물리학자들의 업적을 소개하는 글과 과학자에 관한 글 사이에 노벨 물리학상 수상자 명단이 있습니다. 첫 문장에 이미 답이 나옵니다. 1901년 첫 수상자는 <strong>빌헬름 콘라트 뢴트겐</strong>입니다.</p>
+<p>Liu와 동료들의 <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=4">논문 그림 2</a>에 나오는 질문입니다. 이쯤이면 검색은 제 역할을 다한 것 같습니다. 그런데 모델이 수상자 명단을 첫 번째로 읽었을 때와 두 번째로 읽었을 때, 정답을 맞힐 가능성은 같을까요?</p>
 <figure class="rule" id="criterion">
 <div class="sheet">
- <div class="fig-name"><span class="num">FIG. 01</span><strong>입금 기록 옮기기</strong></div>
+ <div class="fig-name"><span class="num">FIG. 01</span><strong>첫 노벨 물리학상 수상자를 찾는다면</strong></div>
  <div class="apparatus">
-  <div class="graphic graph" data-pos="1"><svg class="files" viewBox="0 0 420 346" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <div class="graphic graph" data-pos="3"><svg class="files" viewBox="0 0 420 346" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <defs>
   <g id="binder" stroke-width="1.05" stroke="var(--edge)" stroke-linejoin="round">
    <path d="M3 1 121 -66 161 -56 161 89 43 156 3 146Z" fill="var(--side)"/>
@@ -361,86 +364,72 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 </svg>
 </div>
   <div class="readout">
-   <div class="compare" role="group" aria-label="기록이 놓인 위치와 모의 답변">
-    <button aria-pressed="true"><span>맨 앞</span><b>1번째</b><em>있음</em></button>
-    <button aria-pressed="false"><span>가운데</span><b>3번째</b><em>확인 불가</em></button>
-    <button aria-pressed="false"><span>맨 뒤</span><b>5번째</b><em>있음</em></button>
+   <div class="compare" role="group" aria-label="수상자 명단의 위치와 정답">
+    <button aria-pressed="false"><span>맨 앞</span><b>1번째</b><em>뢴트겐</em></button>
+    <button aria-pressed="true"><span>가운데</span><b>3번째</b><em>뢴트겐</em></button>
+    <button aria-pressed="false"><span>맨 뒤</span><b>5번째</b><em>뢴트겐</em></button>
    </div>
-   <p role="status" class="explain">첫 문서에서 입금 내역을 찾아 답했다.</p>
+   <p role="status" class="explain">두 문서를 읽고 나면 세 번째 문서에 1901년 수상자의 이름이 나옵니다.</p>
   </div>
  </div>
- <p class="legend">입금 기록은 연두색이다. 정답은 항상 ‘있음’이다.</p>
+ <p class="legend">노벨 물리학상 수상자 명단</p>
 </div>
-<figcaption>그림 1. 연두색 문서에 ‘어제 오후 2시, 환불금 100만 원 입금 완료’라고 적혀 있다. 위치를 바꿔 가며 모의 답변을 비교해 보자.</figcaption>
+<figcaption>그림 1. 논문 그림 4의 다섯 문서에서 수상자 명단만 옮겨 본 예입니다. 연두색은 수상자 명단입니다. 명단을 옮겨도 정답은 뢴트겐입니다.</figcaption>
 </figure>
 
-<h2 id="input">검색에 성공한 다음부터 살펴보자</h2>
-<p><a href="/ai-evaluation/checklist/">1편</a>에서는 신청 접수와 실제 입금을 구별했다. 이번에는 실제 입금 기록을 세 입력에 모두 넣는다. 질문은 ‘입금된 기록이 한 건이라도 있는가’다. 기록을 어떤 순서로 읽든 정답은 ‘있음’이다.</p>
-<p>먼저 모델이 실제로 받은 문장을 확인한다. <a href="/papers/rag-survey/">검색 증강 생성(RAG)</a> 시스템은 문서를 찾은 다음에도 문단을 자르고, 중복을 지우고, 입력 길이에 맞춰 뒷부분을 덜어낼 수 있다. 그 과정에서 입금 기록이 빠졌다면 모델이 기록을 보고도 놓쳤는지 판단할 수 없다.</p>
-<p>그래서 검색 결과를 한 번 저장해 둔다. 주문, 배송, 반품 신청, 수거 기록의 상대 순서를 고정하고 그 사이에 입금 기록을 끼워 넣는다. 각각 새 대화에서 같은 질문을 하고 최종 입력에 근거가 온전히 남아 있는지 확인한다. <strong>검색을 다시 실행하지 않아야 문서 순서만 바꾼 비교가 된다.</strong></p>
-<h2 id="try">여섯 질문에서 네 개씩 맞히면 안심해도 될까?</h2>
-<p>주문부터 입금까지 서로 다른 사건을 묻는 질문 여섯 개를 만들었다. 각 질문의 근거를 앞, 가운데, 뒤로 옮겨 시험했더니 위치마다 네 문항을 맞혔다. 위치별 정답률은 똑같다. 그렇다면 첫 문서에서 맞힌 질문은 가운데 문서에서도 맞혔을까?</p>
-<p>먼저 ‘같은 문항에서 실패’를 보고 ‘실패 문항이 바뀜’을 눌러 보자. 열의 합계를 확인한 뒤 한 행을 왼쪽에서 오른쪽으로 읽어 본다. 셀을 누르면 직접 채점 결과를 바꿀 수 있다.</p>
-<div class="lab position" role="group" aria-label="위치별 모의 평가">
-<header><strong>정답 수가 같은 두 기록</strong><button id="reset">초기화</button></header>
-<div class="presets" role="group" aria-label="모의 기록 선택"><button>같은 문항에서 실패</button><button>실패 문항이 바뀜</button></div>
+<h2 id="input">순서를 바꾸는 실험과 길이를 늘리는 실험</h2>
+<p>원문의 그림 2, 3, 4를 나란히 보면 실험을 어떻게 설계했는지 한눈에 들어옵니다.</p>
+<ul>
+<li><strong>그림 3</strong>에서는 문서 세 건 중 두 번째에 있던 수상자 명단을 맨 앞으로 옮깁니다. 모델이 읽을 내용은 그대로입니다.</li>
+<li><strong>그림 4</strong>에서는 명단을 두 번째에 둔 채 뒤에 문서 두 건을 덧붙입니다. 정답을 찾는 데 필요하지 않은 글을 더 읽게 됩니다.</li>
+</ul>
+<p>두 조건을 한꺼번에 바꾸면 모델이 뒤에 붙은 문서 때문에 헷갈렸는지, 명단의 위치에 영향을 받았는지 구별하기 어렵습니다.</p>
+<p>연구진은 <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=3">NaturalQuestions-Open에서 고른 질문 2,655개</a>로 이 비교를 반복했습니다. 질문마다 정답을 담은 위키백과 문단 하나를 준비하고, 나머지는 질문과 관련이 있지만 등록된 정답이 없는 문단으로 채웠습니다. 모델의 답변에 등록된 정답 중 하나가 들어 있으면 맞힌 것으로 셌습니다.</p>
+<h2 id="try">문서 20건 중 열 번째에서 생긴 일</h2>
+<p>가장 먼저 눈에 들어온 건 <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=5">논문 그림 5</a> 가운데 그래프였습니다. GPT-3.5-Turbo 16K에 문서 20건을 줬을 때, 정답 문서가 맨 앞에 있으면 약 76%를 맞혔습니다. 열 번째에 두면 약 54%까지 떨어졌다가 맨 뒤로 옮기면 약 63%로 올라옵니다.</p>
+<section class="lab position" aria-label="논문 그림 5의 문서 위치별 정답률">
+<header><strong>정답 문서 위치별 정답률</strong><button id="reset">초기화</button></header>
+<div class="presets" role="group" aria-label="전체 문서 수"><button>10건</button><button>20건</button><button>30건</button></div>
+<div class="result-bars" role="list" aria-label="정답 문서의 순번과 정답률"></div>
+<p id="reason" role="status"></p>
+<p class="note">Liu 외(2024), 그림 5의 GPT-3.5-Turbo-16K-0613 곡선을 읽어 정수로 표시한 근삿값입니다. 점선은 문서 없이 얻은 정답률 56.0%입니다.</p>
+</section>
 
-<div class="outcome" aria-live="polite" aria-atomic="true">
-<div class="score">세 위치 모두 정답 <b id="score"></b></div>
-<p id="reason"></p></div>
-<table aria-label="문항별 모의 채점 결과"><thead><tr><th scope="col">질문</th><th scope="col">맨 앞</th><th scope="col">가운데</th><th scope="col">맨 뒤</th></tr></thead>
-<tbody></tbody>
-<tfoot><tr><th scope="row">정답 수</th><td></td><td></td><td></td></tr></tfoot></table>
-<p class="note">✓ 정답　× 오답　·　칸을 누르면 정오가 바뀐다. 교육용 모의 기록이며 실제 모델을 호출하지 않는다.</p>
-</div>
-
-<p>첫 기록에서는 네 질문을 어디에서나 맞히고, 나머지 둘은 매번 틀린다. 두 번째 기록에서는 여섯 질문이 각자 한 번씩 틀린다. 전체 정답 수는 둘 다 18회 중 12회다. 그런데 <strong>세 위치에서 모두 맞힌 문항은 4개에서 0개로 줄어든다.</strong></p>
-<p>첫 기록에서는 두 문항의 정답 기준이나 근거 문장부터 다시 읽어 볼 만하다. 두 번째 기록에서는 같은 질문의 답이 어느 순서에서 바뀌는지 추적하는 편이 낫다. 어느 쪽도 이 여섯 문항만으로 원인을 확정할 수는 없다.</p>
-<h2 id="study">논문에서는 문서를 어떻게 옮겼을까?</h2>
-<p>Liu와 동료들은 <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=3">NaturalQuestions-Open에서 뽑은 질문 2,655개</a>를 사용했다. 질문마다 정답이 담긴 위키백과 문단 하나를 두고, 나머지 자리는 주제와 관련이 있지만 등록된 정답이 없는 문단으로 채웠다. 생성한 답에 등록된 정답 중 하나라도 들어 있으면 정답으로 셌다.</p>
-<p><a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=4">그림 3과 4</a>를 나란히 보면 두 실험의 차이가 드러난다. 하나는 문서 수를 유지한 채 정답 문서를 옮긴다. 다른 하나는 정답이 없는 문서를 추가해 입력을 늘린다. 한 번에 둘 다 바꾸면 어떤 변화가 영향을 주었는지 가려내기 어렵다.</p>
-<h3>문서가 한 건일 때와 스무 건일 때</h3>
-<p>연구진은 문서가 10건, 20건, 30건인 조건에서 위치에 따른 변화를 살폈다. <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=5">그림 5와 표 1</a>에서 GPT-3.5-Turbo의 결과를 읽을 때는 두 기준점을 먼저 잡아 두면 좋다.</p>
+<p>문서가 30건일 때는 열 번째 부근에서 이미 정답률이 약 50%까지 내려갑니다. ‘가운데’가 늘 정확히 절반 지점이라는 뜻은 아닙니다. 또 이 곡선은 질문 전체를 모아 그렸습니다. 뢴트겐을 묻는 한 질문에서 실제로 어떤 답을 받았는지는 이 그림으로 알 수 없습니다.</p>
+<h2 id="study">문서를 주지 않았을 때와 비교해 보면</h2>
+<p>저라면 검색을 붙인 효과를 보고 싶을 때 같은 질문을 두 번 더 던져 보겠습니다. 한 번은 질문만, 또 한 번은 답이 있는 문단 하나만 건네는 겁니다. 논문의 표 1에는 두 조건의 결과가 모두 있습니다.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">질문에 함께 준 자료</th>
-<th style="text-align:left">확인할 수 있는 것</th>
+<th style="text-align:left">GPT-3.5-Turbo 16K</th>
+<th style="text-align:left">뢴트겐 질문에 대입한 입력</th>
 <th style="text-align:right">정답률</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left">문서 없음</td>
-<td style="text-align:left">질문만으로 맞힌 비율</td>
-<td style="text-align:right;--value:56.1%">56.1%</td>
+<td style="text-align:left">질문만 제공</td>
+<td style="text-align:right;--value:56.0%">56.0%</td>
 </tr>
 <tr>
 <td style="text-align:left">정답 문서 한 건</td>
-<td style="text-align:left">다른 문서가 없을 때 맞힌 비율</td>
-<td style="text-align:right;--value:88.3%">88.3%</td>
+<td style="text-align:left">질문과 수상자 명단만 제공</td>
+<td style="text-align:right;--value:88.6%">88.6%</td>
 </tr>
 </tbody>
 </table>
-<p>이 두 수치는 문서의 위치를 옮겨 얻은 차이가 아니다. 위치별 비교는 그림 5의 같은 곡선 위에서 해야 한다. 여러 모델에서 정답 문서가 처음이나 끝에 있을 때 높고 가운데에서 낮아지는 경향이 보였다. 특히 당시 GPT-3.5-Turbo는 <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=6">20건과 30건 조건에서 가장 낮은 정답률</a>이 문서를 전혀 주지 않았을 때의 56.1%보다도 낮았다.</p>
-<p>이 시험은 영어 위키백과 문단과 당시 모델을 사용했다. 정답 문자열을 포함하면서 틀린 설명을 덧붙인 답도 통과할 수 있다. 상담 기록에서 같은 경향을 확인하려면 실제 질문과 문서로 위치별 결과를 다시 비교해야 한다.</p>
-<h2 id="apply">다음 시험에는 무엇을 남길까?</h2>
-<p>“환불 신청이 완료됐습니다”라는 문장을 인용하면서 결론은 ‘입금 완료’라고 적은 답변을 상상해 보자. 정답 문구는 들어 있다. 하지만 상담원이 해당 기록을 열어 보면 신청 내역만 나온다. <strong>답의 정확성과 인용한 문장의 적절성</strong>을 따로 채점해야 이 실수가 드러난다.</p>
-<p>순서를 바꿔도 되는 질문인지도 살펴야 한다. ‘입금 기록이 있는가’와 ‘목록 맨 위에 있는 기록은 무엇인가’는 다르다. 두 번째 질문은 순서를 바꾸면 정답도 바뀔 수 있으므로 이번 시험에서는 뺀다.</p>
-<div class="taskhead"><output id="done" aria-label="완료한 항목"></output><button type="button" id="clear">초기화</button></div><ul class="tasks">
-<li><label><input type="checkbox"/>세 입력에서 질문, 문서 집합, 지시문과 모델 설정을 같게 두었는가?</label></li>
-<li><label><input type="checkbox"/>최종 입력에서 근거 문서의 순번과 문장의 실제 위치를 확인했는가?</label></li>
-<li><label><input type="checkbox"/>답변과 인용한 문장을 따로 채점했는가?</label></li>
-<li><label><input type="checkbox"/>위치별 정답률과 세 위치에서 모두 맞힌 문항 수를 함께 계산했는가?</label></li>
-<li><label><input type="checkbox"/>같은 순서로 반복해도 답이 흔들리는 정도를 측정했는가?</label></li>
-</ul>
-<p>다음에는 입금 기록을 통째로 빼 보자. ‘찾을 수 없습니다’라는 똑같은 답이 이번엔 정답이 된다. <a href="/ai-evaluation/squad-2/">3편</a>에서는 이 차이를 어떻게 채점할지 살펴본다.</p>
+<p>가장 뜻밖인 대목은 정답 문서가 열 번째에 있을 때의 결과입니다. <strong>답이 있는 자료를 분명히 줬는데도 질문만 줬을 때보다 정답률이 낮았습니다.</strong> 같은 모델도 자료를 어떻게 배치하느냐에 따라 검색으로 얻은 이점이 사라질 수 있습니다.</p>
+<h2 id="apply">검색 결과를 저장해 두는 이유</h2>
+<p><a href="/papers/rag-survey/">검색 증강 생성(RAG)</a> 서비스에서 이 실험을 해 본다면 가장 먼저 모델에 보낸 최종 입력을 저장하겠습니다. 검색 결과에는 수상자 명단이 있어도 문단을 자르거나 중복을 제거하는 과정에서 첫 문장이 빠질 수 있기 때문입니다.</p>
+<p>그다음에는 검색을 다시 하지 않고 저장한 문단의 순서만 바꿉니다. 저는 위치별 평균과 함께 <strong>어느 질문의 답이 바뀌었는지</strong>도 남겨 두고 싶습니다. 앞에서 맞힌 문제를 가운데서 틀리고, 다른 문제에서 그 반대가 일어나면 평균에는 아무런 차이가 남지 않으니까요.</p>
+<p>수상자 명단을 끝까지 남겨 둔 데는 이유가 있습니다. 아예 그 문단을 빼면 이제 정답을 말해도 괜찮은지부터 따져야 합니다. <a href="/ai-evaluation/squad-2/">SQuAD 2.0</a>은 이 문제를 다룹니다.</p>
 <h2 id="sources">원문과 구현</h2>
-<p>Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang. 2024. <a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle: How Language Models Use Long Contexts</a>. Transactions of the Association for Computational Linguistics, 12, 157–173. <a href="https://doi.org/10.1162/tacl_a_00638">DOI 10.1162/tacl_a_00638</a>.</p>
-<p><a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=3">실험 설계 §2.1</a> · <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=5">위치별 정답률과 대조 조건 §2.3</a> · <a href="https://github.com/nelson-liu/lost-in-the-middle">저자 공개 코드와 평가 데이터</a></p>
+<p>Nelson F. Liu 외 (2024). <a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle: How Language Models Use Long Contexts</a>. Transactions of the Association for Computational Linguistics, 12, 157–173. <a href="https://doi.org/10.1162/tacl_a_00638">DOI 10.1162/tacl_a_00638</a>.</p>
+<p><a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=4">그림 2~4 · 노벨상 질문과 문서 배치</a> · <a href="https://aclanthology.org/2024.tacl-1.9.pdf#page=5">그림 5와 표 1 · 정답률</a> · <a href="https://github.com/nelson-liu/lost-in-the-middle">저자 공개 코드와 데이터</a></p>
 </div>
 </article>
-<nav class="next" aria-label="이어 읽기"><a href="/ai-evaluation/checklist/"><small>← 이전 글</small>두 번 다 ‘입금 완료’라면 믿어도 될까?</a><a href="/ai-evaluation/squad-2/"><small>다음 글 →</small>100만 원을 정말 돌려받았을까?</a></nav>
+<nav class="next" aria-label="이어 읽기"><a href="/ai-evaluation/checklist/"><small>← 이전 글</small>목적지를 바꿨더니 감성 판정이 달라졌다</a><a href="/ai-evaluation/squad-2/"><small>다음 글 →</small>답을 비워야 맞히는 독해 문제</a></nav>
 </main>
 <footer class="foot"><a href="/ai-evaluation/">← AI 평가 방법론</a><a class="link" href="#top">맨 위로 <svg class="arr" aria-hidden="true" viewBox="0 0 20 20">
 <path d="M5 15 15 5M5 5h10v10"/></svg></a></footer>
@@ -473,70 +462,50 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 })();
 
 (() => {
-  const data = {"labels":["입금 확인","주문일","배송지","반품 사유","수거 일시","결제 수단"],"presets":[["111","111","111","111","000","000"],["101","011","110","101","011","110"]]};
-  const get = selector => document.querySelector(selector);
-  const all = selector => [...document.querySelectorAll(selector)];
-  const select = (button,yes) => button.setAttribute("aria-pressed",String(yes));
-  const places = ["맨 앞","가운데","맨 뒤"];
+  const data = [{"count":10,"positions":[1,5,10],"rates":[77,61,63]},{"count":20,"positions":[1,5,10,15,20],"rates":[76,57,54,55,63]},{"count":30,"positions":[1,5,10,15,20,25,30],"rates":[73,55,50,51,52,55,64]}];
+  const get = s => document.querySelector(s);
+  const all = s => [...document.querySelectorAll(s)];
+  const select = (b,on) => b.setAttribute("aria-pressed",String(on));
   const explanations = [
-    "첫 문서에서 입금 내역을 찾아 답했다.",
-    "입금 기록이 있는데도 찾지 못했다.",
-    "맨 뒤로 옮기자 입금 내역을 다시 찾았다."
+    "첫 문서에서 바로 1901년 수상자의 이름을 만납니다.",
+    "두 문서를 읽고 나면 세 번째 문서에 1901년 수상자의 이름이 나옵니다.",
+    "다른 글 네 건을 지나 마지막 문서에 이르러야 뢴트겐이 등장합니다."
   ];
   const moves = all(".compare button");
-  moves.forEach((button,i)=>button.onclick=()=>{
-    moves.forEach((other,j)=>select(other,j===i));
-    get(".graphic").dataset.pos=String(i*2+1);
-    get(".explain").textContent=explanations[i];
+  moves.forEach((button,i) => button.onclick = () => {
+    moves.forEach((other,j) => select(other,j===i));
+    get(".graphic").dataset.pos = i*2+1;
+    get(".explain").textContent = explanations[i];
   });
-  const presets=all(".presets button");
-  let results;
-  const cells=data.labels.map((name,i)=>{
-    const row=get(".position tbody").insertRow();
-    const head=document.createElement("th");
-    head.scope="row";
-    head.textContent=name;
-    row.append(head);
-    return places.map((place,j)=>{
-      const button=document.createElement("button");
-      button.onclick=()=>{
-        results[i][j]=1-results[i][j];
-        show();
-      };
-      row.insertCell().append(button);
-      return button;
+  const buttons = all(".presets button");
+  function show(index) {
+    const {count, positions, rates} = data[index];
+    buttons.forEach((b,j) => select(b,index===j));
+    const lowest = Math.min(...rates);
+    const location = positions[rates.indexOf(lowest)];
+    const nodes = rates.map((rate,i) => {
+      const row = document.createElement("div");
+      row.setAttribute("role","listitem");
+      const label = document.createElement("span");
+      label.textContent = positions[i]+"번째";
+      const track = document.createElement("span");
+      track.className = "track";
+      const bar = document.createElement("i");
+      bar.style.width = rate+"%";
+      bar.classList.toggle("low",rate === lowest);
+      track.append(bar);
+      const pct = document.createElement("b");
+      pct.textContent = "약 "+rate+"%";
+      row.append(label,track,pct);
+      return row;
     });
-  });
-  function show(){
-    const count=results.length;
-    const totals=[0,0,0];
-    let perfect=0, unstable=0;
-    results.forEach((row,i)=>{
-      if(row.every(Boolean))perfect++;
-      if(row.some(v=>v!==row[0]))unstable++;
-      row.forEach((v,j)=>{
-        totals[j]+=v;
-        const b=cells[i][j];
-        b.textContent=v?"✓":"×";
-        select(b,!!v);
-        b.setAttribute("aria-label",data.labels[i]+" "+places[j]+" "+(v?"정답":"오답"));
-      });
-    });
-    all(".position tfoot td").forEach((td,j)=>td.textContent=totals[j]+" / "+count);
-    presets.forEach((b,i)=>select(b,data.presets[i].every((s,k)=>results[k].join("")===s)));
-    get("#score").textContent=perfect+" / "+count;
-    const sum=totals.reduce((a,b)=>a+b);
-    const summary=new Set(totals).size===1?"세 위치의 정답 수는 같다. ":"위치에 따라 정답 수가 다르다. ";
-    const change=unstable===0?"정오가 달라진 문항은 없다.":unstable+"개 문항에서 위치에 따라 정오가 바뀌었다.";
-    get("#reason").textContent="총 "+(count*3)+"회 중 "+sum+"회 정답. "+summary+change;
+    get(".result-bars").replaceChildren(...nodes);
+    get("#reason").textContent = "문서 "+count+"건에서 정답률이 가장 낮은 위치는 "+location+
+      "번째입니다. 맨 앞에 뒀을 때보다 약 "+(rates[0]-lowest)+"%p 낮습니다.";
   }
-  function load(i){
-    results=data.presets[i].map(pattern=>[...pattern].map(Number));
-    show();
-  }
-  presets.forEach((b,i)=>b.onclick=()=>load(i));
-  get("#reset").onclick=()=>load(0);
-  load(0);
+  buttons.forEach((b,i) => b.onclick = () => show(i));
+  get("#reset").onclick = () => show(1);
+  show(1);
 })();
 </script>
 </body>

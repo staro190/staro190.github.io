@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RAG가 엉뚱한 답을 내놓으면 어디부터 살펴볼까? · 논문 리뷰</title>
-<meta name="description" content="검색한 문장과 생성한 답을 따로 평가하는 법">
+<meta name="description" content="샘 올트먼의 복귀를 다룬 기사 세 건으로 살펴보는 검색과 답변의 관계">
 <meta property="og:type" content="article">
 <meta property="og:title" content="RAG가 엉뚱한 답을 내놓으면 어디부터 살펴볼까?">
-<meta property="og:description" content="검색한 문장과 생성한 답을 따로 평가하는 법">
+<meta property="og:description" content="샘 올트먼의 복귀를 다룬 기사 세 건으로 살펴보는 검색과 답변의 관계">
 <link rel="canonical" href="https://staro190.github.io/papers/rag-survey/">
 <style>*{box-sizing:border-box}
 :root{--ink:#192b42;--paper:#fcfdff;--muted:#50627a;--rule:#ced9e6;--navy:#06357a;--lime:#78a22f;--pass:#466c14;--focus:#06357a;--tint:#f1f5fa;--rust:#a63e23;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
@@ -67,24 +67,10 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .lead:hover .files{transform:translateY(-4px)}
 .series{flex-wrap:wrap;row-gap:4px}
 .middle .compare button{grid-template-columns:1fr 1fr 1.2fr}
-.middle .compare button:last-child em{color:var(--pass)}
-.middle .compare button:nth-child(2) em{color:var(--rust)}
-.middle .compare button[aria-pressed=true] em{color:#fff}
+
 .middle .explain{min-height:3.2em}
 .legend{color:var(--muted);font-size:14px;padding:0 16px 16px;text-align:center}
 .legend:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--lime)}
-.position table{margin:0 0 15px;text-align:center;background:#fff;table-layout:fixed}
-.position tr>:first-child{text-align:left;width:32%;padding-left:14px}
-.position tbody th{background:transparent;font-weight:500}
-.position :is(th,td){border-color:var(--rule);font:inherit;padding:7px 0}
-.position thead th,.position tfoot th{color:var(--navy);font-weight:bold}
-.position tfoot td{background:#ebf1f8;font:bold 14px var(--mono)}
-.position tbody td{padding:3px 2px;background:none}
-.position td button{display:block;width:100%;min-height:40px;border-radius:4px;font:bold 20px/1 var(--mono);background:#fff1ee;color:var(--rust)}
-.position td button[aria-pressed=true]{background:#eef5de;color:var(--pass)}
-.position td button:hover{box-shadow:0 0 0 1px var(--navy) inset}
-.position .score{margin-bottom:6px}
-.position .note{margin-top:8px}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--rule);padding-top:22px;margin-top:50px}
 .next a{display:block;line-height:1.55;font-size:16px;text-decoration:none;font-weight:600}
 .next a:last-child{text-align:right;grid-column:2}
@@ -93,18 +79,13 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 @media(max-width:660px){
  .middle .compare button{display:flex}
  .middle .explain{min-height:auto}
- .position tr>:first-child{padding-left:6px}
- .position .presets button{font-size:13px;padding:7px 3px}
  .next a{font-size:14px}
  .intro .series{font-size:12px}
- .position tfoot td{font-size:12px}
+
 }
-@media(max-width:385px){.middle .intro .series i{display:none}.position table{font-size:13px}}
+@media(max-width:385px){.middle .intro .series i{display:none}}
 
 @media(max-width:575px){
- .position .outcome{order:0;margin:0 0 12px}
- .position table{order:1;margin-bottom:4px}
- .position #reason{font-size:14px;min-height:3.4em}
  .note-middle .intro .series{gap:7px;font-size:11px}
  .note-middle .intro h1{font-size:clamp(25px,7.7vw,34px);text-wrap:wrap}
 }
@@ -114,22 +95,38 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 .intro h1 span{display:block}
 
-
-.receipt,.wallet{display:block;width:100%;height:auto;overflow:visible}
-.receipt text,.wallet text{letter-spacing:0;font-family:"Malgun Gothic",sans-serif}
-.versions>g,.wallet .deposit{display:none}
-[data-case="0"] .v0,[data-case="1"] .v1,[data-case="2"] .v2,[data-doc="2"] .deposit{display:block}
-[data-doc="2"] .request{display:none}
-[data-doc="1"] .amount,[data-doc="2"] .amount{fill:#4f7417}
-.note-checklist .compare button{grid-template-columns:.2fr 1fr .3fr;font-size:15px;padding-inline:10px}
-.note-checklist .compare button:last-child em,.squad .compare button:last-child em{color:var(--pass)}
+.ticket,.treaty{display:block;width:100%;height:auto;overflow:visible}
+.ticket text,.treaty text{font-family:"Malgun Gothic",sans-serif}
+[data-case="1"] .ticket{--chicago:none;--dallas:inline}
+[data-doc="1"] .unknown,[data-doc="2"] .unknown,[data-doc="2"] .focus37 rect{display:none}
+[data-doc="1"] .treaty .known,[data-doc="2"] .treaty .known,[data-doc="2"] .treaty .focus40 rect{display:block}
+.note-checklist .compare button{grid-template-columns:25px 1fr 40px}
+.note-checklist .compare button:last-child em,.middle .compare button em,.middle .compare button:nth-child(2) em{color:var(--navy)}
+.note-checklist .compare button[aria-pressed=true] em,.middle .compare button[aria-pressed=true] em{color:white}
+.note-checklist .presets{flex-wrap:wrap}
+.note-checklist .choices button{padding-inline:10px}
+.result-bars{display:grid;gap:10px;margin:20px 0;background:#fff;border:1px solid var(--rule);padding:18px 12px;border-radius:8px}
+.result-bars>div{display:grid;grid-template-columns:3.4em 1fr 4.5em;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.result-bars b{color:var(--navy)}
+.track{height:15px;background:#edf2f8;border-radius:3px;position:relative}
+.track i{display:block;background:var(--navy);height:100%;border-radius:3px}
+.track .low{background:var(--lime)}
+.track:after{content:"";position:absolute;left:56%;inset-block:-6px;border-left:2px dotted #56677b;box-shadow:-1px 0 #fff}
+.position #reason{font-size:16px;line-height:1.7;margin:0 0 12px}
+@media(max-width:575px){
+ .position .presets,.threshold .presets{grid-template-columns:repeat(3,1fr)}
+ .threshold .presets button{padding:7px 2px}
+ .result-bars>div{font-size:13px;gap:6px}
+ .result-bars{padding:14px 7px;margin:0 0 15px}
+}
+@media(max-width:660px){.checklist .compare{grid-template-columns:1fr 1fr}}
 .squad .compare button{grid-template-columns:1fr 1.15fr 1fr;font-size:15px;padding-inline:9px}
 .squad .compare button:first-child em{color:#8a4b12}
 .note-checklist .compare button[aria-pressed=true] em,.squad .compare button[aria-pressed=true] em{color:white}
 .squad .explain,.checklist .explain{min-height:3.2em}
 .note-squad .intro h1,.note-checklist .intro h1{text-wrap:wrap}
-.drawing .wallet{transition:transform .25s ease}
-.lead:hover .wallet{transform:translateY(-4px)}
+.drawing .treaty{transition:transform .25s ease}
+.lead:hover .treaty{transform:translateY(-4px)}
 .copy blockquote{margin:21px 0;padding:13px 15px 13px 20px;border-left:3px solid var(--lime);color:var(--navy);background:#f1f5fa;font-weight:600}
 .threshold .presets{margin-bottom:8px}
 .slider,.ends,.errors{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -159,16 +156,21 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 }
 @media(max-width:375px){.threshold table{font-size:12px}.threshold td:first-child{font-size:12px}}
 
-
 .fig-name .num{white-space:nowrap}
 @media(max-width:660px){.note-checklist .compare button b{text-align:center}}
+.squad .compare button:last-child em{color:var(--pass)}
+.squad .compare button[aria-pressed=true] em{color:#fff}
+.threshold :is(td,th):first-child{white-space:normal}
+@media(max-width:575px){.lab.threshold .presets button{padding:7px 2px}}
+@media(max-width:390px){.note-squad .intro h1{font-size:clamp(24px,7.8vw,30px)}}
+.lead h2 span{display:block}
 
 .wrap{max-width:728px}
 .meter{height:2px;position:fixed;top:0;left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--navy);z-index:2}
 .intro{padding:48px 0 25px;border-bottom:1px solid var(--rule);margin-bottom:26px}
 .intro h1{font-size:clamp(34px,5.65vw,46px);margin:14px 0 6px}
 .intro .series{letter-spacing:.01em}
-.subtitle{color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
+.subtitle{text-wrap:pretty;color:#405a78;font-size:20px;line-height:1.6;letter-spacing:-.04em}
 .meta{margin-top:19px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:14px/1.5 var(--mono);color:var(--muted)}
 .meta span+span:before{content:'·';margin-right:12px}
 .meta time{border-left:1px solid var(--rule);padding-left:13px;line-height:1.1}
@@ -197,7 +199,7 @@ small,.mono,time,.series,.num{font-family:var(--mono);font-variant-numeric:tabul
 .compare button:hover{border-color:#86a1c9}
 .compare span{font-size:14px;color:var(--muted)}
 .compare em{font-size:14px;font-weight:700;text-align:right;color:var(--navy);font-style:normal}
-.compare button:last-child em{color:var(--rust)}
+
 .compare button[aria-pressed=true]{background:var(--focus);color:white}
 .compare button[aria-pressed=true] :is(span,em){color:white}
 .explain{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0;min-height:1.6em}
@@ -287,6 +289,7 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
 .legacy li ul{margin:6px 0}
 .legacy li li{font-size:.96em}
 .legacy li::marker{color:var(--navy);font-weight:bold}
+.legacy table:has(th:nth-child(7)) :is(td,th){width:auto;padding-inline:4px;text-align:center;white-space:nowrap}
 .legacy :is(td,th):last-child{font:inherit;white-space:normal;background:none}
 .legacy th:last-child{background:#ebf1f8;font-weight:bold}
 .legacy .formula{display:block;max-width:100%;overflow-x:auto;margin:12px 0;padding:14px 12px;background:var(--tint);border-left:3px solid var(--lime)}
@@ -350,32 +353,50 @@ td:last-child{background:linear-gradient(to right,#abc970 var(--value),transpare
  <header class="intro">
   <div class="series">논문 리뷰 <i></i> 01 &nbsp; RAG</div>
   <h1>RAG가 엉뚱한 답을 내놓으면 어디부터 살펴볼까?</h1>
-  <p class="subtitle">검색한 문장과 생성한 답을 따로 평가하는 법</p>
+  <p class="subtitle">샘 올트먼의 복귀를 다룬 기사 세 건으로 살펴보는 검색과 답변의 관계</p>
   <div class="meta"><span>Gao et al.</span><span>arXiv · v5</span></div>
  </header>
- <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">먼저 모델이 실제로 읽은 문장을 찾는다</a><a href="#part-2">문서를 더 가져오기 전에 질문을 구체화한다</a><a href="#part-3">답을 맞혔어도 근거를 따로 평가한다</a><a href="#part-4">자료에 답이 없는 질문도 테스트에 넣는다</a><a href="#part-5">원문</a></nav>
- <div class="copy legacy"><p>“이 실험에서 검색할 문서 수를 몇 개로 정했나요?”</p>
-<p>논문을 읽는 챗봇이 “다섯 개입니다”라고 답하고 출처까지 붙였다고 해봅시다. 링크를 열어 보니 해당 쪽에는 질문과 가장 가까운 문서 조각을 <strong>k개</strong> 고른다고만 쓰여 있습니다. 다섯이라는 숫자는 어디서 왔을까요?</p>
-<p>Yunfan Gao와 동료들의 RAG 서베이를 읽으면서 떠올린 가상의 사례입니다. 이 논문에서 특히 유용했던 건 잘못된 답을 추적할 때 펼쳐 볼 두 곳이었습니다. 하나는 3쪽의 그림 2이고 다른 하나는 12쪽의 평가 기준입니다.</p>
-<h2 id="part-1">먼저 모델이 실제로 읽은 문장을 찾는다</h2>
-<p>검색 증강 생성(RAG)은 질문에 답할 때 외부 문서를 찾아 모델에 함께 건네는 방식입니다. 그림 2의 기본형에서는 문서를 잘게 나누고 각 조각의 의미를 숫자 배열로 표현해 저장합니다. 질문도 같은 방식으로 바꾼 다음 의미가 가까운 조각을 골라 질문과 함께 모델에 보냅니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=3">[p.3]</a></p>
-<p>이 흐름을 거꾸로 따라가면 첫 번째 점검 항목이 나옵니다. 모델에 전달한 문장 안에 실험 설정값이 있었을까요? 원문에는 수치가 있는데 검색 결과에서 빠졌다면 검색 과정을 먼저 봐야 합니다. 반대로 근거에 없는 숫자를 모델이 채워 넣었다면 답을 쓰는 과정도 점검해야 합니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=3">[p.3]</a></p>
-<h2 id="part-2">문서를 더 가져오기 전에 질문을 구체화한다</h2>
-<p>예를 들어 ‘문서 몇 개’라는 질문을 ‘실험 설정에서 검색한 문서 조각 수’로 바꾸면 어떨까요? 원래 질문과 바꾼 질문으로 각각 검색해 실험 설정 단락이 상위에 올라오는지 비교할 수 있습니다.</p>
-<p>이런 질문 재작성은 저자들이 정리한 검색 전 개선책 중 하나입니다. 검색 뒤에도 손볼 곳이 있습니다. 후보의 순위를 다시 매기거나 필요한 대목만 남겨 모델이 읽을 분량을 줄일 수 있습니다. 관련 자료를 한꺼번에 건네면 정작 중요한 단서가 묻힐 수 있기 때문입니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=4">[p.4]</a></p>
-<h2 id="part-3">답을 맞혔어도 근거를 따로 평가한다</h2>
-<p>논문은 검색한 내용이 질문과 관련 있는지, 답이 그 내용에 충실한지, 답이 질문에 제대로 응했는지를 구분합니다. 세 기준을 앞의 사례에 적용해 보면 차이가 선명합니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=12">[p.12]</a></p>
-<ul>
-<li><strong>검색 결과의 관련성</strong> — 검색 원리를 설명하는 문단은 주제와 관련이 있지만, 특정 실험의 설정값을 확인하기에는 부족합니다.</li>
-<li><strong>답변의 충실성</strong> — 우연히 실제 설정이 다섯 개였어도 전달한 문장에 그 숫자가 없으면 근거가 비어 있습니다.</li>
-<li><strong>답변의 관련성</strong> — 질문자가 원하는 건 실험 설정값입니다. 검색 알고리즘을 길게 설명해도 궁금증은 남습니다.</li>
-</ul>
-<h2 id="part-4">자료에 답이 없는 질문도 테스트에 넣는다</h2>
-<p>제가 이 챗봇을 평가한다면 같은 질문에 대해 두 가지 자료를 준비하겠습니다. 하나에는 설정표를 넣고 다른 하나에는 검색 원리만 남깁니다. 두 번째 상황에서 기대하는 답은 “제공된 자료에는 k의 값이 적혀 있지 않습니다”입니다. 저자들도 근거가 부족할 때 답변을 보류하는 능력을 별도로 평가합니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=12">[p.12]</a></p>
-<p>이 서베이가 소개한 여러 지표는 당시에도 평가 방식이 충분히 표준화되지 않았다는 한계가 있습니다. 그래서 제 첫 실험은 점수 하나를 고르는 일보다 단순합니다. 질문과 함께 <strong>모델이 읽은 문장, 실제 답, 답을 뒷받침하는 구절</strong>을 나란히 남기는 겁니다. 그러면 다음에 ‘다섯 개’라는 숫자가 나왔을 때 어디서부터 확인할지 알 수 있습니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=14">[p.14]</a></p>
-<h2 id="part-5">원문</h2>
-<p><a href="https://arxiv.org/abs/2312.10997v5">Retrieval-Augmented Generation for Large Language Models: A Survey</a></p>
-<p>쪽수는 PDF 첫 장을 1쪽으로 센 번호입니다.</p>
+ <nav class="contents" aria-label="이 글의 목차"><a href="#part-1">검색 결과에서 답변까지 거슬러 올라가기</a><a href="#part-2">기사 세 건을 찾아도 남는 세 가지 질문</a><a href="#part-3">제가 먼저 바꿔 볼 검색어</a><a href="#part-4">원문</a></nav>
+ <div class="copy legacy"><p>“샘 올트먼이 OpenAI 이사회에서 해임됐다가 다시 CEO로 돌아온 일을 어떻게 봐야 할까요?”</p>
+<p>Gao와 동료들이 검색 증강 생성(RAG)을 설명하기 위해 고른 질문입니다. 논문 속 모델은 처음에는 이 사건에 관한 정보가 없다고 답합니다. 검색한 기사 세 건을 질문과 함께 건네자 답이 달라집니다. 회사의 방향과 전략을 둘러싼 내부 갈등을 짚기 시작합니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=3">[p.3]</a></p>
+<p>여기까지 읽고 저는 그림 2의 오른쪽으로 다시 눈이 갔습니다. 검색 결과에는 올트먼의 복귀와 이사회 개편을 다룬 기사 제목이 보입니다. 그런데 <strong>경영 전략을 둘러싼 갈등이라는 해석은 어느 문장에서 나왔을까요?</strong></p>
+<h2 id="part-1">검색 결과에서 답변까지 거슬러 올라가기</h2>
+<p>그림 2의 기본형 RAG는 문서를 짧은 단위로 나누고, 각 조각의 의미를 숫자 배열인 벡터로 바꿔 저장합니다. 질문이 들어오면 같은 방식으로 질문을 벡터로 만들고, 이와 가까운 문서 조각을 몇 개 고릅니다. 모델은 질문과 이 조각들을 함께 읽고 답을 씁니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=3">[p.3]</a></p>
+<p>이 과정을 거꾸로 따라가면 어디를 확인할지 분명해집니다. 먼저 답변에서 ‘CEO 복귀’와 ‘전략을 둘러싼 갈등’을 따로 떼어 봅니다. 복귀 소식은 그림에 보이는 기사 제목만으로도 확인됩니다. 반면 갈등의 구체적인 이유를 판단하려면 모델이 실제로 읽은 기사 본문까지 필요합니다.</p>
+<p>그림에는 기사 일부만 보입니다. 그래서 이 그림만으로 모델이 갈등의 원인을 지어냈다고 단정하기도 어렵습니다. 실제 시스템을 점검할 때 검색 결과 링크와 함께 <strong>모델에 전달한 문단</strong>을 저장해 두고 싶은 이유입니다.</p>
+<h2 id="part-2">기사 세 건을 찾아도 남는 세 가지 질문</h2>
+<p>논문 6장에서는 RAG의 답을 평가할 때 자주 쓰는 세 가지 기준을 정리합니다. 앞의 질문에 적용해 보면 각 기준이 잡아내는 문제가 다릅니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=12">[p.12]</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">평가 기준</th>
+<th style="text-align:left">올트먼의 복귀 사례에서 확인할 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">검색 결과의 관련성</td>
+<td style="text-align:left">검색한 문단이 해임과 복귀의 경위를 다루고 있나요?</td>
+</tr>
+<tr>
+<td style="text-align:left">답변의 충실성</td>
+<td style="text-align:left">경영 전략을 둘러싼 이견을 뒷받침할 대목이 문단에 있나요?</td>
+</tr>
+<tr>
+<td style="text-align:left">답변의 관련성</td>
+<td style="text-align:left">사건을 어떻게 해석할지 묻는 독자에게 판단할 근거를 줬나요?</td>
+</tr>
+</tbody>
+</table>
+<p>복귀 날짜만 정확히 알려 주는 답을 떠올려 보겠습니다. 기사 내용에는 충실할 수 있지만, 사건의 의미가 궁금했던 독자는 여전히 답답할 겁니다. 반대로 그럴듯한 해설이 질문에 꼭 맞더라도 출처에서 근거를 찾지 못할 수 있습니다.</p>
+<h2 id="part-3">제가 먼저 바꿔 볼 검색어</h2>
+<p>검색된 기사 세 건이 모두 복귀 소식만 반복한다면 ‘샘 올트먼 복귀’를 ‘해임 당시 이사회의 설명’과 ‘복귀 이후 이사회 구성 변화’로 나눠 검색해 보겠습니다. 처음 검색했을 때 없던 근거가 추가되는지 비교하기 위해서입니다.</p>
+<p>서베이에서 다루는 검색 전 질문 재작성과 검색 후 순위 조정은 이때 구분해 둘 만합니다. 후보 문서에 필요한 설명이 아예 없으면 질문을 다시 써 볼 수 있습니다. 후보에 이미 있는 설명이 최종 입력에서 빠졌다면 순위를 매기거나 문단을 추리는 과정을 먼저 살펴보겠습니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=4">[p.4]</a></p>
+<p>문단을 전달한 뒤에도 <a href="/ai-evaluation/lost-in-the-middle/">자료를 읽는 순서</a>에 따라 모델이 단서를 놓칠 수 있습니다. 필요한 근거가 끝내 나오지 않으면 <a href="/ai-evaluation/squad-2/">어디까지 답할 수 있는지</a>를 판단하는 능력도 중요합니다. 저자들이 별도로 다룬 답변 보류 능력입니다. <a class="num" href="https://arxiv.org/pdf/2312.10997v5#page=12">[p.12]</a></p>
+<p>처음 질문으로 돌아가면, 제가 확인하고 싶은 건 답변에서 ‘복귀했다’와 ‘이런 사정 때문으로 보인다’ 사이에 놓인 근거입니다. 그 두 문장을 나눠 기록해 두면 다음에 같은 문제가 생겼을 때 검색어부터 바꿀지, 모델이 내린 해석부터 검토할지 결정하기가 한결 쉬워집니다.</p>
+<h2 id="part-4">원문</h2>
+<p>Yunfan Gao 외. <a href="https://arxiv.org/abs/2312.10997v5">Retrieval-Augmented Generation for Large Language Models: A Survey</a>.</p>
+<p><a href="https://arxiv.org/pdf/2312.10997v5#page=3">그림 2 · 질문과 기사 세 건</a> · <a href="https://arxiv.org/pdf/2312.10997v5#page=4">그림 3 · 검색 전후 처리</a> · <a href="https://arxiv.org/pdf/2312.10997v5#page=12">6장 · 평가 기준</a></p>
 </div>
 </article>
 
